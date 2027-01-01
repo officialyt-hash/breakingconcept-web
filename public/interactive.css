@@ -353,20 +353,90 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
 }
 
 /* BC-FOOTER-RICH-v1 */
+@keyframes bcFooterBarFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes bcFooterOrbDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -16px, 0) scale(1.08); }
+}
+@keyframes bcFooterOrbDriftAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-22px, 14px, 0) scale(1.06); }
+}
 .bc-footer.bc-footer-rich {
   position: relative;
-  background: linear-gradient(135deg, #0b1620 0%, #0f2933 52%, #131c36 100%) !important;
-  color: #cbd5e1 !important;
-  border-top: none !important;
+  background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 50%, #fff7ed 100%) !important;
+  color: var(--ink-muted) !important;
+  border-top: 1px solid rgba(15, 118, 110, 0.14) !important;
   padding: 0 0 32px !important;
   margin-top: 64px;
   overflow: hidden;
+  isolation: isolate;
+}
+[data-theme="dark"] .bc-footer.bc-footer-rich {
+  background: linear-gradient(135deg, #0b1620 0%, #0f2430 50%, #15182e 100%) !important;
+  color: #cbd5e1 !important;
+  border-top: 1px solid rgba(45, 212, 191, 0.18) !important;
 }
 .bc-footer-accent-bar {
+  position: relative;
+  z-index: 2;
   height: 4px;
   width: 100%;
-  background: linear-gradient(90deg, #14b8a6 0%, #6366f1 35%, #f59e0b 68%, #f43f5e 100%);
+  background: linear-gradient(90deg, #14b8a6, #6366f1, #f59e0b, #f43f5e, #14b8a6);
+  background-size: 260% 100%;
+  animation: bcFooterBarFlow 10s ease infinite;
   margin-bottom: 44px;
+}
+.bc-footer-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bc-orb {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0.42;
+  will-change: transform;
+}
+.bc-orb-1 {
+  width: 280px;
+  height: 280px;
+  top: -80px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(20, 184, 166, 0) 70%);
+  animation: bcFooterOrbDrift 14s ease-in-out infinite;
+}
+.bc-orb-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
+  right: 12%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0) 70%);
+  animation: bcFooterOrbDriftAlt 16s ease-in-out infinite;
+}
+.bc-orb-3 {
+  width: 220px;
+  height: 220px;
+  top: 10px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.18) 0%, rgba(244, 63, 94, 0) 70%);
+  animation: bcFooterOrbDrift 18s ease-in-out infinite;
+}
+[data-theme="dark"] .bc-orb {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-footer-accent-bar, .bc-orb { animation: none !important; }
+}
+.bc-footer.bc-footer-rich .bc-container {
+  position: relative;
+  z-index: 2;
 }
 .bc-footer.bc-footer-rich .bc-footer-grid {
   display: grid;
@@ -384,7 +454,7 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   }
 }
 .bc-footer.bc-footer-rich .bc-footer-logo {
-  color: #f8fafc !important;
+  color: var(--ink) !important;
   font-weight: 800;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
@@ -394,9 +464,9 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   text-decoration: none;
 }
 .bc-footer.bc-footer-rich .bc-footer-logo span {
-  color: #2dd4bf !important;
-  background: rgba(45, 212, 191, 0.14);
-  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+  border: 1px solid rgba(15, 118, 110, 0.2);
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 0.68rem;
@@ -404,7 +474,7 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   letter-spacing: 0.06em;
 }
 .bc-footer.bc-footer-rich .bc-footer-brand p {
-  color: #94a3b8 !important;
+  color: var(--ink-muted) !important;
   margin: 14px 0 20px;
   font-size: 0.9rem;
   line-height: 1.65;
@@ -425,27 +495,27 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   font-weight: 700;
   color: #ffffff !important;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 .bc-soc-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
+  filter: brightness(1.06);
 }
 .bc-soc-ig {
   background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
-  box-shadow: 0 6px 16px rgba(221, 42, 123, 0.28);
+  box-shadow: 0 6px 14px rgba(221, 42, 123, 0.24);
 }
 .bc-soc-yt {
   background: #dc2626;
-  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.24);
 }
 .bc-soc-fb {
   background: #1877f2;
-  box-shadow: 0 6px 16px rgba(24, 119, 242, 0.28);
+  box-shadow: 0 6px 14px rgba(24, 119, 242, 0.24);
 }
 .bc-footer.bc-footer-rich .bc-footer-col h4 {
-  color: #2dd4bf !important;
+  color: var(--accent) !important;
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -454,14 +524,16 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
 }
 .bc-footer.bc-footer-rich .bc-footer-col a {
   display: block;
-  color: #cbd5e1 !important;
+  color: var(--ink) !important;
+  opacity: 0.84;
   font-size: 0.9rem;
   padding: 5px 0;
   text-decoration: none;
-  transition: color 0.16s ease, transform 0.16s ease;
+  transition: color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
 }
 .bc-footer.bc-footer-rich .bc-footer-col a:hover {
-  color: #5eead4 !important;
+  color: var(--accent) !important;
+  opacity: 1;
   transform: translateX(3px);
 }
 .bc-footer.bc-footer-rich .bc-footer-bottom {
@@ -471,14 +543,17 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   justify-content: space-between;
   gap: 12px;
   padding-top: 20px;
-  border-top: 1px solid rgba(148, 163, 184, 0.18) !important;
-  color: #94a3b8 !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: var(--ink-muted) !important;
   font-size: 0.82rem;
 }
+[data-theme="dark"] .bc-footer.bc-footer-rich .bc-footer-bottom {
+  border-top-color: rgba(148, 163, 184, 0.18) !important;
+}
 .bc-footer-badge {
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.76rem;
