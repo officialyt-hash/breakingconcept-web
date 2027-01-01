@@ -74,12 +74,27 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
 
-    <footer class="bc-footer">
+    <footer class="bc-footer bc-footer-rich">
+  <div class="bc-footer-accent-bar" aria-hidden="true"></div>
   <div class="bc-container">
     <div class="bc-footer-grid">
       <div class="bc-footer-brand">
         <a href="/" class="bc-footer-logo">BreakingConcept <span>PHARMA</span></a>
-        <p>An independent pharmacy learning hub built for B.Pharm &amp; GPAT students &mdash; mechanism-first notes, active recall, practicals, and concise revision eBooks.</p>
+        <p>An independent pharmacy learning hub built for B.Pharm &amp; GPAT students &mdash; mechanism-first notes, active recall, practicals, 3D anatomy, and concise revision eBooks.</p>
+        <div class="bc-footer-socials" aria-label="Follow BreakingConcept">
+          <a class="bc-soc-btn bc-soc-ig" href="https://www.instagram.com/breakingconcept_67/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="bc-soc-btn bc-soc-yt" href="https://www.youtube.com/channel/UCauUmqKeorcdMPKKqJYgmug" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a class="bc-soc-btn bc-soc-fb" href="https://www.facebook.com/share/1G5QQ6H6z7/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>
+            <span>Facebook</span>
+          </a>
+        </div>
       </div>
       <div class="bc-footer-col">
         <h4>Learning Hub</h4>
@@ -100,7 +115,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </div>
     <div class="bc-footer-bottom">
       <span>&copy; 2027 BreakingConcept. Educational use only &mdash; not medical advice.</span>
-      <span>Built for fast study</span>
+      <span class="bc-footer-badge">Built for fast study</span>
     </div>
   </div>
 </footer>
