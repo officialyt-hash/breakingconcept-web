@@ -265,3 +265,18 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   z-index: 9999;
   will-change: transform, opacity;
 }
+
+/* BC-MOBILE-3D-NAV-v1 */
+.mobile-nav {
+  grid-template-columns: repeat(5, 1fr) !important;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mobile-nav a {
+  font-size: 0.7rem;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+.mobile-nav a.mobile-nav-3d {
+  color: var(--accent);
+  font-weight: 700;
+}
