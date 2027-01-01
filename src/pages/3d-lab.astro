@@ -656,7 +656,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     let activeAbort = null;
     let activeLoadSeq = 0;
     const modelBufferCache = new Map();
-    const CACHE_NAME = "bc-3d-models-v1";
+    const CACHE_NAME = "bc-3d-models-v2";
 
     async function loadModelById(id) {
       const meta = models.find((m) => m.id === id) || models[0];
@@ -718,7 +718,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
           }
         }
 
-        const res = await fetch(meta.modelUrl, { signal: controller.signal, cache: "force-cache" });
+        const res = await fetch(meta.modelUrl, { signal: controller.signal, mode: "cors" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const total = Number(res.headers.get("content-length") || 0);
         let buffer;
