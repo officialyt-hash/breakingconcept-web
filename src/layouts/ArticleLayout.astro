@@ -72,8 +72,14 @@ const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { 
     </div>
   </section>
 
-  <section class="bc-main-band bc-art-shell">
-    <div class="bc-container">
+  <section class="bc-main-band bc-art-shell bc-art-animated">
+    <div class="bc-art-ambient" aria-hidden="true">
+      <span class="bc-amb-orb bc-amb-orb-1"></span>
+      <span class="bc-amb-orb bc-amb-orb-2"></span>
+      <span class="bc-amb-orb bc-amb-orb-3"></span>
+      <div class="bc-amb-grid"></div>
+    </div>
+    <div class="bc-container" style="position: relative; z-index: 1;">
       <details class="bc-toc-mobile" id="bc-toc-mobile">
         <summary>On This Page (Table of Contents)</summary>
         <nav id="bc-toc-mobile-list" aria-label="Table of contents"></nav>
@@ -93,9 +99,20 @@ const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { 
           </div>
         </article>
         <aside class="bc-toc-aside" aria-label="Table of contents">
-          <div class="bc-toc-card">
-            <div class="bc-toc-heading">On This Page</div>
-            <nav id="bc-toc-desktop-list"></nav>
+          <div class="bc-toc-card bc-toc-enhanced">
+            <div class="bc-toc-accent-line"></div>
+            <div class="bc-toc-top">
+              <div class="bc-toc-heading"><span class="bc-toc-pulse"></span>On This Page</div>
+              <span class="bc-toc-pct" id="bc-toc-pct">0%</span>
+            </div>
+            <div class="bc-toc-progress-track" aria-hidden="true">
+              <div class="bc-toc-progress-fill" id="bc-toc-progress-fill"></div>
+            </div>
+            <nav id="bc-toc-desktop-list" class="bc-toc-rail"></nav>
+            <div class="bc-toc-footer">
+              <button type="button" class="bc-toc-chip bc-toc-chip-quiz" id="bc-jump-quiz" style="display:none;">&#9889; Practice Quiz</button>
+              <button type="button" class="bc-toc-chip" id="bc-jump-top">&#8593; Top</button>
+            </div>
           </div>
         </aside>
       </div>
@@ -333,31 +350,81 @@ const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { 
         if (aside) aside.style.display = 'none';
       } else {
         var links = [];
+        var h2Step = 0;
         headings.forEach(function (h, idx) {
           if (!h.id) {
             h.id = 'sec-' + idx + '-' + (h.textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
           }
-          var cls = h.tagName === 'H3' ? 'bc-toc-link bc-toc-h3' : 'bc-toc-link';
-          links.push({ id: h.id, text: h.textContent, cls: cls, el: h });
+          var isH3 = h.tagName === 'H3';
+          var stepNum = isH3 ? '' : String(++h2Step).padStart(2, '0');
+          var cls = isH3 ? 'bc-toc-link bc-toc-h3' : 'bc-toc-link bc-toc-h2';
+          links.push({ id: h.id, text: h.textContent, cls: cls, el: h, step: stepNum, isH3: isH3 });
         });
         var html = links.map(function (l) {
-          return '<a class="' + l.cls + '" href="#' + l.id + '" data-toc="' + l.id + '">' + l.text + '</a>';
+          var marker = l.isH3
+            ? '<span class="bc-toc-subdot"></span>'
+            : '<span class="bc-toc-step">' + l.step + '</span>';
+          return '<a class="' + l.cls + '" href="#' + l.id + '" data-toc="' + l.id + '">' + marker + '<span class="bc-toc-label">' + l.text + '</span></a>';
         }).join('');
         if (deskNav) deskNav.innerHTML = html;
         if (mobNav) mobNav.innerHTML = html;
 
+        var setActive = function (activeId) {
+          if (!deskNav) return;
+          var passed = true;
+          deskNav.querySelectorAll('.bc-toc-link').forEach(function (a) {
+            var isCur = a.getAttribute('data-toc') === activeId;
+            a.classList.toggle('bc-toc-active', isCur);
+            if (isCur) {
+              passed = false;
+              a.classList.remove('bc-toc-done');
+            } else {
+              a.classList.toggle('bc-toc-done', passed);
+            }
+          });
+        };
+        if (links.length) setActive(links[0].id);
+
         if ('IntersectionObserver' in window && deskNav) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                deskNav.querySelectorAll('.bc-toc-link').forEach(function (a) {
-                  a.classList.toggle('bc-toc-active', a.getAttribute('data-toc') === en.target.id);
-                });
-              }
+              if (en.isIntersecting) setActive(en.target.id);
             });
           }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
           links.forEach(function (l) { io.observe(l.el); });
         }
+
+        var quizTarget = body.querySelector('.bc-quiz-shell') || mcqHeading;
+        var jumpQuiz = document.getElementById('bc-jump-quiz');
+        if (jumpQuiz && quizTarget) {
+          jumpQuiz.style.display = 'inline-flex';
+          jumpQuiz.addEventListener('click', function () {
+            quizTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        var jumpTop = document.getElementById('bc-jump-top');
+        if (jumpTop) {
+          jumpTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        var pctEl = document.getElementById('bc-toc-pct');
+        var fillEl = document.getElementById('bc-toc-progress-fill');
+        var rafLock = false;
+        function updateReadingProgress() {
+          rafLock = false;
+          var rect = body.getBoundingClientRect();
+          var total = Math.max(1, body.offsetHeight - window.innerHeight * 0.65);
+          var scrolled = Math.min(total, Math.max(0, -rect.top + 120));
+          var pct = Math.round((scrolled / total) * 100);
+          if (pctEl) pctEl.textContent = pct + '%';
+          if (fillEl) fillEl.style.width = pct + '%';
+        }
+        window.addEventListener('scroll', function () {
+          if (!rafLock) { rafLock = true; requestAnimationFrame(updateReadingProgress); }
+        }, { passive: true });
+        updateReadingProgress();
       }
 
       var size = parseFloat(localStorage.getItem("bc_font_scale") || "1") || 1;
