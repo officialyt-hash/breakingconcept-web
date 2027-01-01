@@ -389,7 +389,8 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     function updateExplode() {
       const factor = Number(explodeSlider.value) / 100;
       explodeVal.textContent = explodeSlider.value + "%";
-      const spread = modelRadius * 1.15 * factor;
+      const rootScale = currentRoot ? Math.max(currentRoot.scale.x, 0.0001) : 1;
+      const spread = (modelRadius * 0.48 * factor) / rootScale;
       partEntries.forEach((entry) => {
         entry.mesh.position.copy(entry.origPos).addScaledVector(entry.explodeDir, spread);
       });
