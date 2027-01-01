@@ -559,3 +559,71 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   font-size: 0.76rem;
   font-weight: 600;
 }
+
+/* BC-PARTS-TREE-COLOR-v1 */
+.part-row {
+  border-left: 4px solid var(--row-accent, #0f766e) !important;
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.04) 0%, var(--surface) 38%) !important;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+[data-theme="dark"] .part-row {
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.09) 0%, var(--surface) 42%) !important;
+}
+.part-row:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border-color: var(--row-accent, #0f766e) !important;
+}
+.part-row.is-selected {
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.16) 0%, rgba(79, 70, 229, 0.08) 100%) !important;
+  border-color: #0f766e !important;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.16);
+}
+[data-theme="dark"] .part-row.is-selected {
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.22) 0%, rgba(99, 102, 241, 0.16) 100%) !important;
+  border-color: #2dd4bf !important;
+}
+.part-name-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+}
+.part-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+.part-vis-btn {
+  background: rgba(225, 29, 72, 0.08) !important;
+  color: #be123c !important;
+  border: 1px solid rgba(225, 29, 72, 0.22) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  padding: 4px 11px !important;
+}
+.part-vis-btn:hover {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+.part-row.is-hidden-part .part-vis-btn {
+  background: rgba(15, 118, 110, 0.12) !important;
+  color: #0f766e !important;
+  border-color: rgba(15, 118, 110, 0.32) !important;
+}
+.part-row.is-hidden-part .part-vis-btn:hover {
+  background: #0f766e !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .part-vis-btn {
+  background: rgba(244, 63, 94, 0.16) !important;
+  color: #fda4af !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+[data-theme="dark"] .part-row.is-hidden-part .part-vis-btn {
+  background: rgba(45, 212, 191, 0.16) !important;
+  color: #5eead4 !important;
+  border-color: rgba(45, 212, 191, 0.32) !important;
+}

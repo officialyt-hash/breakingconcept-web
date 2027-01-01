@@ -521,14 +521,23 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       }
 
       partsListEl.innerHTML = "";
-      filtered.forEach((entry) => {
+      const rowPalette = ["#0f766e", "#4f46e5", "#d97706", "#e11d48", "#059669", "#0284c7"];
+      filtered.forEach((entry, idx) => {
         const row = document.createElement("div");
+        const rowColor = rowPalette[idx % rowPalette.length];
+        row.style.setProperty("--row-accent", rowColor);
         row.className = "part-row" + (selectedEntry === entry ? " is-selected" : "") + (!entry.mesh.visible ? " is-hidden-part" : "");
 
         const nameBtn = document.createElement("button");
         nameBtn.type = "button";
         nameBtn.className = "part-name-btn";
-        nameBtn.textContent = entry.label;
+        const dot = document.createElement("span");
+        dot.className = "part-color-dot";
+        dot.style.background = rowColor;
+        const lbl = document.createElement("span");
+        lbl.textContent = entry.label;
+        nameBtn.appendChild(dot);
+        nameBtn.appendChild(lbl);
         nameBtn.addEventListener("click", () => {
           if (!entry.mesh.visible) entry.mesh.visible = true;
           selectPart(entry);
@@ -646,6 +655,8 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
 
     let activeAbort = null;
     let activeLoadSeq = 0;
+    const modelBufferCache = new Map();
+    const CACHE_NAME = "bc-3d-models-v1";
 
     async function loadModelById(id) {
       const meta = models.find((m) => m.id === id) || models[0];
@@ -662,11 +673,52 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       });
       updatePharmaPanel(meta);
       showBanner("");
+
+      function parseBuffer(buf) {
+        if (mySeq !== activeLoadSeq) return;
+        setLoaderProgress(100);
+        loaderText.textContent = "Rendering 3D anatomy...";
+        gltfLoader.parse(
+          buf.slice(0),
+          "",
+          (gltf) => {
+            if (mySeq !== activeLoadSeq) return;
+            mountSceneRoot(gltf.scene);
+            setLoading(false);
+          },
+          () => {
+            if (mySeq !== activeLoadSeq) return;
+            mountSceneRoot(buildDemoMultiPartModel(meta));
+            setLoading(false);
+            showBanner("Could not parse " + meta.fileName + ". Showing demo model.");
+          }
+        );
+      }
+
+      if (modelBufferCache.has(meta.modelUrl)) {
+        setLoading(true, "Opening " + meta.name + " from memory...");
+        parseBuffer(modelBufferCache.get(meta.modelUrl));
+        return;
+      }
+
       setLoaderProgress(0);
-      setLoading(true, "Connecting to " + meta.fileName + "...");
+      setLoading(true, "Loading " + meta.fileName + "...");
 
       try {
-        const res = await fetch(meta.modelUrl, { signal: controller.signal });
+        if ("caches" in window) {
+          const cache = await caches.open(CACHE_NAME);
+          const hit = await cache.match(meta.modelUrl);
+          if (hit) {
+            loaderText.textContent = "Opening " + meta.name + " from local cache...";
+            const cachedBuf = await hit.arrayBuffer();
+            if (mySeq !== activeLoadSeq) return;
+            modelBufferCache.set(meta.modelUrl, cachedBuf);
+            parseBuffer(cachedBuf);
+            return;
+          }
+        }
+
+        const res = await fetch(meta.modelUrl, { signal: controller.signal, cache: "force-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const total = Number(res.headers.get("content-length") || 0);
         let buffer;
@@ -683,9 +735,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
             if (total > 0) {
               const pct = Math.min(100, Math.round((loaded / total) * 100));
               setLoaderProgress(pct);
-              const mbDone = (loaded / 1048576).toFixed(1);
-              const mbTotal = (total / 1048576).toFixed(1);
-              loaderText.textContent = "Downloading " + meta.fileName + " (" + mbDone + " / " + mbTotal + " MB)...";
+              loaderText.textContent = "Downloading " + meta.fileName + " (" + (loaded / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(1) + " MB)...";
             } else {
               loaderText.textContent = "Downloading " + meta.fileName + " (" + (loaded / 1048576).toFixed(1) + " MB)...";
             }
@@ -698,32 +748,17 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
           buffer = await res.arrayBuffer();
         }
         if (mySeq !== activeLoadSeq) return;
-        setLoaderProgress(100);
-        loaderText.textContent = "Rendering 3D anatomy...";
-        gltfLoader.parse(
-          buffer,
-          "",
-          (gltf) => {
-            if (mySeq !== activeLoadSeq) return;
-            mountSceneRoot(gltf.scene);
-            setLoading(false);
-            if (partEntries.length <= 1) {
-              showBanner("Single-mesh .glb loaded. Use MRI Cross-Section Slice to inspect inside, or upload a multi-part .glb for Split/Explode.");
-            }
-          },
-          () => {
-            if (mySeq !== activeLoadSeq) return;
-            const demo = buildDemoMultiPartModel(meta);
-            mountSceneRoot(demo);
-            setLoading(false);
-            showBanner("Could not parse " + meta.fileName + ". Showing interactive demo model.");
-          }
-        );
+        modelBufferCache.set(meta.modelUrl, buffer);
+        if ("caches" in window) {
+          caches.open(CACHE_NAME).then((c) => {
+            c.put(meta.modelUrl, new Response(buffer.slice(0), { headers: { "Content-Type": "model/gltf-binary" } })).catch(() => {});
+          }).catch(() => {});
+        }
+        parseBuffer(buffer);
       } catch (err) {
         if (err && err.name === "AbortError") return;
         if (mySeq !== activeLoadSeq) return;
-        const demo = buildDemoMultiPartModel(meta);
-        mountSceneRoot(demo);
+        mountSceneRoot(buildDemoMultiPartModel(meta));
         setLoading(false);
         showBanner("Interactive Demo Mode: Upload " + meta.fileName + " to your Cloudflare R2 bucket (breakingconcept-models), or click \"+ Load Local .GLB\" to test your own file.");
       }
