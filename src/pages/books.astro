@@ -18,7 +18,18 @@ import { BOOKS } from '../data/books';
   <section class="books-sec">
     <div class="container">
       {BOOKS.length > 0 ? (
-        <div class="book-grid">
+        {BOOKS.length === 0 && (
+        <div class="bc-books-empty" style="text-align:center; padding: 48px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 640px; margin: 12px auto 32px;">
+          <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:12px;">Refreshing Catalog</span>
+          <h2 style="font-family:var(--font-serif); margin:0 0 10px;">New Revision eBooks Coming Soon</h2>
+          <p style="color:var(--ink-muted); margin:0 0 22px; line-height:1.6;">We are building brand-new, updated B.Pharm &amp; GPAT revision PDFs from scratch. Meanwhile, explore our free study notes and interactive 3D Anatomy Lab.</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <a href="/bpharm/" class="btn-primary">Explore B.Pharm Notes</a>
+            <a href="/3d-lab/" class="btn-ghost">Open 3D Lab</a>
+          </div>
+        </div>
+      )}
+      <div class="book-grid">
           {BOOKS.map((book) => (
             <article class="book-card">
               <div class="cover-wrap">
