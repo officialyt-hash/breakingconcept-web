@@ -107,6 +107,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
             </div>
 
             <div class="ctrl-actions">
+              <button type="button" class="act-btn" id="btnPeelCover">Peel Outer Cover: Off</button>
               <button type="button" class="act-btn" id="btnXray">X-Ray Mode: Off</button>
               <button type="button" class="act-btn" id="btnShowAll">Show All Parts</button>
               <button type="button" class="act-btn" id="btnAutoRotate">Auto-Rotate: Off</button>
@@ -191,6 +192,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     const explodeSlider = document.getElementById("explodeSlider");
     const explodeVal = document.getElementById("explodeVal");
     const sliceSlider = document.getElementById("sliceSlider");
+    const btnPeelCover = document.getElementById("btnPeelCover");
     const btnXray = document.getElementById("btnXray");
     const btnShowAll = document.getElementById("btnShowAll");
     const btnAutoRotate = document.getElementById("btnAutoRotate");
@@ -258,6 +260,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     let selectedLocalAnchor = null;
     const tmpWorldPos = new THREE.Vector3();
     let xrayEnabled = false;
+    let coverPeeled = false;
     let sliceAxis = "off";
     let modelRadius = 1.0;
     let modelCenter = new THREE.Vector3();
@@ -596,6 +599,9 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       xrayEnabled = false;
       btnXray.textContent = "X-Ray Mode: Off";
       btnXray.classList.remove("is-on");
+      coverPeeled = false;
+      btnPeelCover.textContent = "Peel Outer Cover: Off";
+      btnPeelCover.classList.remove("is-on");
 
       resetCamera();
       applyMaterialStates();
@@ -686,6 +692,38 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       });
     });
 
+    function isOuterCoverPart(entry) {
+      const s = entry.label.toLowerCase();
+      return s.includes("capsule") || s.includes("outer cortex") || s.includes("skin") || s.includes("pericardium") || s.includes("pleura");
+    }
+
+    btnPeelCover.addEventListener("click", () => {
+      coverPeeled = !coverPeeled;
+      btnPeelCover.textContent = "Peel Outer Cover: " + (coverPeeled ? "On" : "Off");
+      btnPeelCover.classList.toggle("is-on", coverPeeled);
+      let matched = 0;
+      partEntries.forEach((e) => {
+        if (isOuterCoverPart(e)) {
+          e.mesh.visible = !coverPeeled;
+          matched += 1;
+        }
+      });
+      if (matched === 0 && partEntries.length > 1) {
+        let largest = partEntries[0];
+        let maxVol = -1;
+        partEntries.forEach((e) => {
+          const b = new THREE.Box3().setFromObject(e.mesh);
+          const sz = new THREE.Vector3();
+          b.getSize(sz);
+          const v = sz.x * sz.y * sz.z;
+          if (v > maxVol) { maxVol = v; largest = e; }
+        });
+        if (largest) largest.mesh.visible = !coverPeeled;
+      }
+      if (selectedEntry && !selectedEntry.mesh.visible) selectPart(null);
+      renderPartsList();
+    });
+
     btnXray.addEventListener("click", () => {
       xrayEnabled = !xrayEnabled;
       btnXray.textContent = "X-Ray Mode: " + (xrayEnabled ? "On" : "Off");
@@ -695,6 +733,9 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
 
     btnShowAll.addEventListener("click", () => {
       partEntries.forEach((e) => { e.mesh.visible = true; });
+      coverPeeled = false;
+      btnPeelCover.textContent = "Peel Outer Cover: Off";
+      btnPeelCover.classList.remove("is-on");
       explodeSlider.value = "0";
       updateExplode();
       renderPartsList();
