@@ -27,7 +27,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
 
       <div class="lab-selector-wrap">
         <div class="lab-selector-group">
-          <span class="lab-group-label">Full Bodies</span>
+          <span class="lab-group-label">Body Systems</span>
           <div class="lab-pills" id="bodyPills">
             {ANATOMY_MODELS.filter((m) => m.category === "body").map((m) => (
               <button type="button" class="lab-pill" data-model-id={m.id}>{m.name}</button>
@@ -902,7 +902,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       updateCalloutLeader();
     }
     animate();
-    loadModelById("male-body");
+    loadModelById("heart");
   </script>
 
   <style is:global>

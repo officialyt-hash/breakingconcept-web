@@ -12,43 +12,62 @@ export interface AnatomyModel {
 
 export const R2_BASE_URL = "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev";
 
-export const ANATOMY_MODELS: AnatomyModel[] = [
+export const ANATOMY_MODELS: AnatomyModel[
   {
-    id: "male-body",
-    name: "Full Male Body",
+    id: "skeletal",
+    name: "Skeletal System",
     category: "body",
-    system: "Whole-Body Multi-System Atlas",
-    fileName: "male-body.glb",
-    modelUrl: R2_BASE_URL + "/male-body.glb",
-    summary: "Complete male anatomical assembly. Use Split/Explode, Peel, and X-Ray to inspect deep organs, vasculature, and skeletal landmarks.",
+    system: "Skeletal & Bone Remodeling",
+    fileName: "skeletal-system.glb",
+    modelUrl: "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/skeletal-system.glb",
+    summary: "Axial and appendicular skeleton for studying bone mineral homeostasis, osteoclast/osteoblast drug targets, and joint pharmacology.",
     drugTargets: [
-      "Autonomic Nervous System: Alpha-1/2, Beta-1/2, Muscarinic (M1-M3)",
-      "Cardiovascular & Renal Axis: RAAS (ACE, AT1), Na+/K+-ATPase",
-      "Endocrine Axis: HPG axis, Insulin receptors, Thyroid hormone receptors"
+      "Osteoclasts: Bisphosphonates (Alendronate, Zoledronate) inhibit farnesyl pyrophosphate synthase",
+      "RANKL Pathway: Denosumab (monoclonal antibody) blocks osteoclast maturation",
+      "Parathyroid & Vitamin D Axis: Teriparatide (PTH 1-34), Calcitriol, SERMs (Raloxifene)"
     ],
     vivaPoints: [
-      "Volume of distribution (Vd) is higher for lipophilic drugs in adipose-rich compartments.",
-      "First-pass hepatic metabolism occurs via the portal vein before systemic circulation.",
-      "Blood-brain barrier tight junctions restrict polar and ionized molecules."
+      "Bisphosphonates must be taken on an empty stomach with plain water while staying upright for 30 minutes to prevent esophagitis.",
+      "Intermittent low-dose PTH (Teriparatide) is anabolic, whereas continuous high PTH causes bone resorption.",
+      "Tetracyclines and fluoroquinolones chelate Ca2+ and deposit in developing bones and teeth."
     ]
   },
   {
-    id: "female-body",
-    name: "Full Female Body",
+    id: "muscular",
+    name: "Muscular System",
     category: "body",
-    system: "Whole-Body Multi-System Atlas",
-    fileName: "female-body.glb",
-    modelUrl: R2_BASE_URL + "/female-body.glb",
-    summary: "Complete female anatomical assembly for exploring multi-system organ topography, pelvic anatomy, and pharmacokinetic compartments.",
+    system: "Neuromuscular & Smooth Muscle",
+    fileName: "muscular-system.glb",
+    modelUrl: "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/muscular-system.glb",
+    summary: "Skeletal muscle groups for visualizing neuromuscular junction (NMJ) transmission, excitation-contraction coupling, and muscle relaxants.",
     drugTargets: [
-      "Endocrine & Reproductive: Estrogen (ER-alpha/beta), Progesterone, GnRH",
-      "Bone Remodeling: RANKL, Osteoclasts (Bisphosphonates, SERMs)",
-      "Uterine Smooth Muscle: Oxytocin receptors, Beta-2 tocolytics, Prostaglandins"
+      "Nicotinic NM Receptors (NMJ): Depolarizing (Succinylcholine) vs Non-depolarizing (Vecuronium, Atracurium)",
+      "Sarcoplasmic Reticulum RyR1: Dantrolene blocks Ca2+ release (drug of choice in malignant hyperthermia)",
+      "Central GABA-B & Alpha-2: Baclofen and Tizanidine reduce spinal polysynaptic reflexes"
     ],
     vivaPoints: [
-      "Pregnancy alters GFR (increases up to 50%), plasma volume, and CYP enzyme activity.",
-      "SERMs (Tamoxifen, Raloxifene) show tissue-selective agonist/antagonist activity.",
-      "Teratogenicity risk is highest during organogenesis (weeks 3 to 8 of gestation)."
+      "Atracurium undergoes Hofmann elimination (spontaneous non-enzymatic breakdown), making it safe in renal/hepatic failure.",
+      "Succinylcholine causes Phase I block (not reversed by Neostigmine) and can trigger hyperkalemia in burn/trauma patients.",
+      "HMG-CoA reductase inhibitors (Statins) can cause myopathy and rhabdomyolysis, especially with fibrates."
+    ]
+  },
+  {
+    id: "nervous",
+    name: "Nervous System",
+    category: "body",
+    system: "Central & Peripheral Nervous System",
+    fileName: "nervous-system.glb",
+    modelUrl: "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/nervous-system.glb",
+    summary: "Brain, spinal cord, and major peripheral nerve pathways for mapping autonomic (SNS/PNS) transmission, local anesthetics, and neuropharmacology.",
+    drugTargets: [
+      "Voltage-Gated Na+ Channels: Local anesthetics (Lignocaine, Bupivacaine) & Antiepileptics (Phenytoin, Carbamazepine)",
+      "Autonomic Ganglia & Effectors: Nicotinic (NN), Muscarinic (M1-M3), Alpha/Beta adrenergic receptors",
+      "Spinal Dorsal Horn: Mu-opioid agonists (Morphine), Alpha-2 agonists, Gabapentinoids (alpha-2-delta Ca2+)"
+    ],
+    vivaPoints: [
+      "Local anesthetics block small unmyelinated pain fibers (C, A-delta) before large myelinated motor fibers (A-alpha).",
+      "Preganglionic fibers of both sympathetic and parasympathetic systems release Acetylcholine (ACh).",
+      "Adding adrenaline (1:200,000) to lignocaine prolongs block duration and reduces systemic toxicity via vasoconstriction."
     ]
   },
   {
