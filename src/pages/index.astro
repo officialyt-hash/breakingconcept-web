@@ -14,132 +14,134 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
   title="BreakingConcept | Pharmacy Science, B.Pharm Notes & GPAT Prep"
   description="Clear, mechanism-first B.Pharm study notes, Concept Library guides, Practicals & Viva prep, and concise pharmacy eBooks."
 >
-  <section class="bc-hero-wrap">
-    <div class="bc-hero-grid">
-      <div>
-        <div class="bc-eyebrow">
-          <span class="bc-dot" aria-hidden="true"></span>
-          B.Pharm &middot; GPAT &middot; Pharmacy Science
+  <section class="bc-hero-band">
+    <div class="bc-container">
+      <div class="bc-hero-grid">
+        <div>
+          <div class="bc-eyebrow">
+            <span class="bc-dot" aria-hidden="true"></span>
+            B.Pharm &middot; GPAT &middot; Pharmacy Science
+          </div>
+          <h1 class="bc-hero-title">
+            Understand the <span>Mechanism.</span><br />
+            Master the Exam.
+          </h1>
+          <p class="bc-hero-sub">
+            Textbook-grade B.Pharm semester notes, visual pharmacology breakdowns, practical viva guides, and focused revision eBooks &mdash; built for fast, distraction-free study.
+          </p>
+          <div class="bc-hero-actions">
+            <a href="/bpharm/" class="bc-btn-solid">Explore B.Pharm Notes &#8594;</a>
+            <a href="/concepts/" class="bc-btn-outline">Concept Library</a>
+          </div>
+          <div class="bc-stat-pills">
+            <span class="bc-stat-pill">PCI Sem 1&ndash;8</span>
+            <span class="bc-stat-pill">Mechanism-First</span>
+            <span class="bc-stat-pill">4G Mobile Fast</span>
+          </div>
         </div>
-        <h1 class="bc-hero-title">
-          Understand the <span>Mechanism.</span><br />
-          Master the Exam.
-        </h1>
-        <p class="bc-hero-sub">
-          Textbook-grade B.Pharm semester notes, visual pharmacology breakdowns, practical viva guides, and focused revision eBooks &mdash; built for fast, distraction-free study.
-        </p>
-        <div class="bc-hero-actions">
-          <a href="/bpharm/" class="bc-btn-solid">Explore B.Pharm Notes &#8594;</a>
-          <a href="/concepts/" class="bc-btn-outline">Concept Library</a>
-        </div>
-        <div class="bc-trust-row">
-          <span>PCI Sem 1&ndash;8</span>
-          <span>&bull;</span>
-          <span>Mechanism-First</span>
-          <span>&bull;</span>
-          <span>Mobile Fast</span>
-        </div>
-      </div>
-      <div class="bc-widget" aria-label="Interactive Study Preview">
-        <div class="bc-widget-tabs" role="tablist">
-          <button class="bc-wtab" role="tab" aria-selected="true" data-tab="moa">MOA Flow</button>
-          <button class="bc-wtab" role="tab" aria-selected="false" data-tab="sem">Sem Map</button>
-          <button class="bc-wtab" role="tab" aria-selected="false" data-tab="quiz">GPAT Check</button>
-        </div>
-        <div class="bc-wpanel bc-active" data-panel="moa">
-          <div class="bc-wlabel">Interactive Mechanism Card</div>
-          <h2 class="bc-wtitle">How Loop Diuretics Work (Furosemide)</h2>
-          <div class="bc-steps">
-            <div class="bc-step bc-step-on">
-              <span class="bc-step-num">1</span>
-              <div><strong>Target Site</strong><span>Thick ascending limb of Loop of Henle</span></div>
+        <div class="bc-widget" aria-label="Interactive Study Preview">
+          <div class="bc-widget-tabs" role="tablist">
+            <button class="bc-wtab" role="tab" aria-selected="true" data-tab="moa">MOA Flow</button>
+            <button class="bc-wtab" role="tab" aria-selected="false" data-tab="sem">Sem Map</button>
+            <button class="bc-wtab" role="tab" aria-selected="false" data-tab="quiz">GPAT Check</button>
+          </div>
+          <div class="bc-wpanel bc-active" data-panel="moa">
+            <div class="bc-wlabel">Interactive Mechanism Card</div>
+            <h2 class="bc-wtitle">How Loop Diuretics Work (Furosemide)</h2>
+            <div class="bc-steps">
+              <div class="bc-step bc-step-on">
+                <div class="bc-step-num">1</div>
+                <div><strong>Target Site</strong><p>Thick ascending limb of Loop of Henle</p></div>
+              </div>
+              <div class="bc-step">
+                <div class="bc-step-num">2</div>
+                <div><strong>Molecular Block</strong><p>Inhibits Na&#8314;-K&#8314;-2Cl&#8315; (NKCC2) cotransporter</p></div>
+              </div>
+              <div class="bc-step">
+                <div class="bc-step-num">3</div>
+                <div><strong>Clinical Outcome</strong><p>High-ceiling diuresis + reduced medullary gradient</p></div>
+              </div>
             </div>
-            <div class="bc-step">
-              <span class="bc-step-num">2</span>
-              <div><strong>Molecular Block</strong><span>Inhibits Na&#8314;-K&#8314;-2Cl&#8315; (NKCC2) cotransporter</span></div>
+          </div>
+          <div class="bc-wpanel" data-panel="sem">
+            <div class="bc-wlabel">PCI Curriculum Navigator</div>
+            <h2 class="bc-wtitle">Pick a B.Pharm Semester</h2>
+            <div class="bc-sem-pills">
+              {semesters.map((s) => (
+                <button type="button" class={s === 1 ? "bc-spill bc-on" : "bc-spill"} data-sem={s}>Sem {s}</button>
+              ))}
             </div>
-            <div class="bc-step">
-              <span class="bc-step-num">3</span>
-              <div><strong>Clinical Outcome</strong><span>High-ceiling diuresis + reduced medullary gradient</span></div>
+            <div class="bc-sem-preview" id="bc-sem-box">
+              <strong>Semester 1 Core:</strong> Human Anatomy &amp; Physiology I, Pharmaceutical Analysis, Pharmaceutics I, Inorganic Chemistry.
+              <br />
+              <a id="bc-sem-link" href="/bpharm/#sem-1">Open Semester 1 Notes &#8594;</a>
             </div>
           </div>
-        </div>
-        <div class="bc-wpanel" data-panel="sem">
-          <div class="bc-wlabel">PCI Curriculum Navigator</div>
-          <h2 class="bc-wtitle">Pick a B.Pharm Semester</h2>
-          <div class="bc-sem-pills">
-            {semesters.map((s) => (
-              <button type="button" class={s === 1 ? "bc-spill bc-on" : "bc-spill"} data-sem={s}>Sem {s}</button>
-            ))}
+          <div class="bc-wpanel" data-panel="quiz">
+            <div class="bc-wlabel">1-Tap Active Recall</div>
+            <h2 class="bc-wtitle">Which receptor mediates bronchoconstriction in asthma?</h2>
+            <div class="bc-qopts">
+              <button type="button" class="bc-qopt" data-ok="false">A. Beta-2 adrenergic receptor</button>
+              <button type="button" class="bc-qopt" data-ok="true">B. M3 muscarinic receptor</button>
+              <button type="button" class="bc-qopt" data-ok="false">C. Alpha-1 adrenergic receptor</button>
+            </div>
+            <div class="bc-qfeedback" id="bc-qfeedback">Tap an option to check your answer.</div>
           </div>
-          <div class="bc-sem-preview" id="bc-sem-box">
-            <strong>Semester 1 Core:</strong> Human Anatomy &amp; Physiology I, Pharmaceutical Analysis, Pharmaceutics I, Inorganic Chemistry.
-            <br />
-            <a id="bc-sem-link" href="/bpharm/#sem-1">Open Semester 1 Notes &#8594;</a>
-          </div>
-        </div>
-        <div class="bc-wpanel" data-panel="quiz">
-          <div class="bc-wlabel">1-Tap Active Recall</div>
-          <h2 class="bc-wtitle">Which receptor mediates bronchoconstriction in asthma?</h2>
-          <div class="bc-qopts">
-            <button type="button" class="bc-qopt" data-ok="false">A. Beta-2 adrenergic receptor</button>
-            <button type="button" class="bc-qopt" data-ok="true">B. M3 muscarinic receptor</button>
-            <button type="button" class="bc-qopt" data-ok="false">C. Alpha-1 adrenergic receptor</button>
-          </div>
-          <div class="bc-qfeedback" id="bc-qfeedback">Tap an option to check your answer.</div>
         </div>
       </div>
     </div>
   </section>
-  <div class="bc-section-head">
-    <div>
-      <h2>Study Architecture</h2>
-      <p>Jump straight into your semester syllabus, core mechanisms, lab practicals, or revision eBooks.</p>
+  <section class="bc-main-band">
+    <div class="bc-container">
+      <div class="bc-section-head">
+        <h2>Study Architecture</h2>
+        <p>Jump straight into your semester syllabus, core mechanisms, lab practicals, or revision eBooks.</p>
+      </div>
+      <div class="bc-bento">
+        <article class="bc-bcard bc-theme-teal bc-span-7">
+          <div>
+            <div class="bc-bcard-kicker">PCI Syllabus &middot; Semesters 1 to 8</div>
+            <h3>B.Pharm Semester Notes</h3>
+            <p>Structured theory chapters and exam-ready answers organized semester by semester so you spend time learning, not hunting through folders.</p>
+          </div>
+          <div class="bc-chip-grid">
+            {semesters.map((s) => (
+              <a class="bc-chip" href={"/bpharm/#sem-" + s}>Sem {s}</a>
+            ))}
+          </div>
+          <a class="bc-bcard-link" href="/bpharm/">Browse all semesters &#8594;</a>
+        </article>
+        <article class="bc-bcard bc-theme-indigo bc-span-5">
+          <div>
+            <div class="bc-bcard-kicker">Core Science Tracks</div>
+            <h3>Concept Library</h3>
+            <p>Deep-dive explainers covering how drugs act, why reactions happen, and how the pharma industry operates.</p>
+          </div>
+          <div class="bc-chip-grid">
+            {conceptCategories.map((cat) => (
+              <a class="bc-chip" href="/concepts/">{cat}</a>
+            ))}
+          </div>
+          <a class="bc-bcard-link" href="/concepts/">Open Concept Library &#8594;</a>
+        </article>
+        <article class="bc-bcard bc-theme-amber bc-span-6">
+          <div>
+            <div class="bc-bcard-kicker">Lab &amp; Viva Preparation</div>
+            <h3>B.Pharm Practicals &amp; Viva</h3>
+            <p>Step-by-step IP procedures, balanced reactions, observation tables, and high-frequency viva questions built for lab exams.</p>
+          </div>
+          <a class="bc-bcard-link" href="/bpharm/practicals/">Go to Practicals Hub &#8594;</a>
+        </article>
+        <article class="bc-bcard bc-theme-rose bc-span-6">
+          <div>
+            <div class="bc-bcard-kicker">Concise Revision Guides</div>
+            <h3>eBooks Store</h3>
+            <p>Focused exam-ready PDFs and question banks with cover previews and Look Inside sample pages before you buy.</p>
+          </div>
+          <a class="bc-bcard-link" href="/books/">Visit eBooks Store &#8594;</a>
+        </article>
+      </div>
     </div>
-  </div>
-  <section class="bc-bento">
-    <article class="bc-bcard bc-span-7">
-      <div>
-        <div class="bc-bcard-kicker">PCI Syllabus &middot; Semesters 1 to 8</div>
-        <h3>B.Pharm Semester Notes</h3>
-        <p>Structured theory chapters and exam-ready answers organized semester by semester so you spend time learning, not hunting through folders.</p>
-      </div>
-      <div class="bc-chip-grid">
-        {semesters.map((s) => (
-          <a class="bc-chip" href={"/bpharm/#sem-" + s}>Sem {s}</a>
-        ))}
-      </div>
-      <a class="bc-bcard-link" href="/bpharm/">Browse all semesters &#8594;</a>
-    </article>
-    <article class="bc-bcard bc-span-5">
-      <div>
-        <div class="bc-bcard-kicker">Core Science Tracks</div>
-        <h3>Concept Library</h3>
-        <p>Deep-dive explainers covering how drugs act, why reactions happen, and how the pharma industry operates.</p>
-      </div>
-      <div class="bc-chip-grid">
-        {conceptCategories.map((cat) => (
-          <a class="bc-chip" href="/concepts/">{cat}</a>
-        ))}
-      </div>
-      <a class="bc-bcard-link" href="/concepts/">Open Concept Library &#8594;</a>
-    </article>
-    <article class="bc-bcard bc-span-6">
-      <div>
-        <div class="bc-bcard-kicker">Lab &amp; Viva Preparation</div>
-        <h3>B.Pharm Practicals &amp; Viva</h3>
-        <p>Step-by-step IP procedures, balanced reactions, observation tables, and high-frequency viva questions built for lab exams.</p>
-      </div>
-      <a class="bc-bcard-link" href="/bpharm/practicals/">Go to Practicals Hub &#8594;</a>
-    </article>
-    <article class="bc-bcard bc-span-6">
-      <div>
-        <div class="bc-bcard-kicker">Concise Revision Guides</div>
-        <h3>eBooks Store</h3>
-        <p>Focused exam-ready PDFs and question banks with cover previews and Look Inside sample pages before you buy.</p>
-      </div>
-      <a class="bc-bcard-link" href="/books/">Visit eBooks Store &#8594;</a>
-    </article>
   </section>
   <script is:inline>
     (function () {
