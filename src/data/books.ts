@@ -1,16 +1,14 @@
 export interface BookItem {
   id: string;
-  code: string;
   title: string;
-  desc: string;
+  code: string;
+  description: string;
   priceInr: number;
-  savings: string;
+  savingsText?: string;
   razorpayUrl: string;
-  amazonUrl?: string;
+  kindleUrl?: string;
   coverImage?: string;
-  samplePages?: string[];
 }
 
-// Edit, delete, or add new books right here.
-// Put cover/sample images inside public/books/<folder>/ and list their paths below.
 export const BOOKS: BookItem[] = [];
+export const books = BOOKS;
