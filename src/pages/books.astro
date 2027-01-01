@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const books = [
+  {
+    code: 'PCI BP101T • 147 PAGES',
+    title: 'Human Anatomy & Physiology - I: Exam-Ready Revision & Solved Q&A Guide',
+    desc: '70 exam-style solved Q&As, 75 high-yield MCQs, 15 Atlas diagrams, 5 hand-drawn pencil sketches, and 3 full solved 75-mark university papers.',
+    directPrice: '?49',
+    savings: 'Save ?100 (67% off vs. Kindle)',
+    razorpayUrl: 'https://rzp.io/rzp/6eHxZiq',
+    amazonUrl: 'https://link.amazon/B0gMNnjOU',
+  },
+  {
+    code: 'GPAT 2021–2024 • 166 PAGES',
+    title: 'GPAT Previous Years’ Solved MCQs: Subject-Wise Question Bank',
+    desc: '219 verified subject-wise GPAT PYQs organized for rapid revision with clear concept-backed explanations.',
+    directPrice: '?29',
+    savings: 'Save ?154 (84% off vs. ?183 Kindle)',
+    razorpayUrl: 'https://rzp.io/rzp/OTPY1ep',
+    amazonUrl: 'https://www.amazon.in/dp/B0HWMR8GRT',
+  },
+];
+---
+
+<BaseLayout
+  title="Direct eBooks Store — BreakingConcept"
+  description="Affordable B.Pharm exam revision guides and verified GPAT solved PYQ PDFs starting at ?29."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">BREAKINGCONCEPT DIRECT STORE</p>
+      <h1>Exam Revision eBooks (Direct PDFs)</h1>
+      <p class="lead">Student-priced B.Pharm and GPAT study guides capped under ?99—instant PDF delivery via Razorpay or read on Amazon Kindle.</p>
+    </div>
+  </section>
+
+  <section class="books-sec">
+    <div class="container">
+      <div class="book-grid">
+        {books.map((book) => (
+          <article class="book-card">
+            <span class="mono-meta">{book.code}</span>
+            <h2>{book.title}</h2>
+            <p class="book-desc">{book.desc}</p>
+            <div class="price-row">
+              <span class="price">{book.directPrice}</span>
+              <span class="savings">{book.savings}</span>
+            </div>
+            <div class="btn-row">
+              <a href={book.razorpayUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Buy Direct PDF ({book.directPrice})
+              </a>
+              <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                Amazon Kindle
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>How do I receive my PDF after payment?</strong> Immediately after Razorpay payment confirmation, you are redirected to your instant PDF download link.</p>
+        <p><strong>Need help with an order?</strong> Email <a href="mailto:officialyt@breakingconcept.com" style="color: var(--accent);">officialyt@breakingconcept.com</a> with your Razorpay Payment ID and we will send your PDF promptly.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding: 40px 0 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.08em; }
+  h1 { font-family: var(--font-serif); font-size: 2rem; margin: 0 0 10px; }
+  .lead { color: var(--ink-muted); margin: 0; max-width: 640px; }
+  .books-sec { padding: 32px 0; }
+  .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .book-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .mono-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 8px; }
+  .book-card h2 { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; margin: 0 0 10px; }
+  .book-desc { font-size: 0.94rem; color: var(--ink-muted); margin: 0 0 20px; flex: 1; }
+  .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+  .price { font-size: 1.6rem; font-weight: 700; }
+  .savings { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .faq-box { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .faq-box h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .faq-box p { font-size: 0.94rem; color: var(--ink-muted); margin: 0 0 10px; }
+</style>

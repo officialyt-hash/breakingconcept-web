@@ -28,6 +28,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6LETZ11NF1"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6LETZ11NF1');
+    </script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144149244584699"
+      crossorigin="anonymous"
+    ></script>
     <script is:inline>
       const saved = localStorage.getItem('bc-theme');
       if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
@@ -41,9 +53,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         </a>
 
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/bpharm/">B.Pharm Notes</a>
-          <a href="/labs/3d-body/">3D Body Lab</a>
-          <a href="/toolkit/">Toolkit</a>
+          <a href="/bpharm/">B.Pharm</a>
+          <a href="/bpharm/practicals/">Practicals</a>
+          <a href="/concepts/">Concepts</a>
+          <a href="/labs/3d-body/">3D Lab</a>
           <a href="/books/">eBooks</a>
         </nav>
 
@@ -63,7 +76,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <strong style="color: var(--ink);">BreakingConcept</strong> â€” PCI B.Pharm &amp; GPAT Study Platform
+          <strong style="color: var(--ink);">BreakingConcept</strong> — PCI B.Pharm &amp; GPAT Study Platform
         </div>
         <div class="footer-links">
           <a href="/about/">About</a>
@@ -77,8 +90,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="/bpharm/">Notes</a>
-      <a href="/labs/3d-body/">3D Lab</a>
-      <a href="/toolkit/">Toolkit</a>
+      <a href="/bpharm/practicals/">Practicals</a>
+      <a href="/concepts/">Concepts</a>
       <a href="/books/">eBooks</a>
     </nav>
 
