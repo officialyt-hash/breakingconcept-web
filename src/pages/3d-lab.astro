@@ -644,39 +644,89 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       pharmaVivaEl.innerHTML = meta.vivaPoints.map((v) => "<li>" + v + "</li>").join("");
     }
 
-    function loadModelById(id) {
+    let activeAbort = null;
+    let activeLoadSeq = 0;
+
+    async function loadModelById(id) {
       const meta = models.find((m) => m.id === id) || models[0];
       if (!meta) return;
+      if (activeAbort) {
+        try { activeAbort.abort(); } catch (e) {}
+      }
+      const controller = new AbortController();
+      activeAbort = controller;
+      const mySeq = ++activeLoadSeq;
+
       document.querySelectorAll(".lab-pill").forEach((p) => {
         p.classList.toggle("is-active", p.dataset.modelId === meta.id);
       });
       updatePharmaPanel(meta);
       showBanner("");
-      setLoading(true, "Loading " + meta.name + " from Cloudflare R2...");
+      setLoaderProgress(0);
+      setLoading(true, "Connecting to " + meta.fileName + "...");
 
-      gltfLoader.load(
-        meta.modelUrl,
-        (gltf) => {
-          mountSceneRoot(gltf.scene);
-          setLoading(false);
-          if (partEntries.length <= 1) {
-            showBanner("Single-mesh .glb loaded. Use MRI Cross-Section Slice to inspect inside, or upload a multi-part .glb for Split/Explode.");
+      try {
+        const res = await fetch(meta.modelUrl, { signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = Number(res.headers.get("content-length") || 0);
+        let buffer;
+        if (res.body && res.body.getReader) {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let loaded = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (mySeq !== activeLoadSeq) return;
+            chunks.push(value);
+            loaded += value.byteLength;
+            if (total > 0) {
+              const pct = Math.min(100, Math.round((loaded / total) * 100));
+              setLoaderProgress(pct);
+              const mbDone = (loaded / 1048576).toFixed(1);
+              const mbTotal = (total / 1048576).toFixed(1);
+              loaderText.textContent = "Downloading " + meta.fileName + " (" + mbDone + " / " + mbTotal + " MB)...";
+            } else {
+              loaderText.textContent = "Downloading " + meta.fileName + " (" + (loaded / 1048576).toFixed(1) + " MB)...";
+            }
           }
-        },
-        (xhr) => {
-          if (xhr.total > 0) {
-            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
-            setLoaderProgress(pct);
-            loaderText.textContent = "Downloading " + meta.fileName + "...";
-          }
-        },
-        () => {
-          const demo = buildDemoMultiPartModel(meta);
-          mountSceneRoot(demo);
-          setLoading(false);
-          showBanner("Interactive Demo Mode: Upload " + meta.fileName + " to your Cloudflare R2 bucket (breakingconcept-models), or click \"+ Load Local .GLB\" to test your own file.");
+          const merged = new Uint8Array(loaded);
+          let offset = 0;
+          for (const c of chunks) { merged.set(c, offset); offset += c.byteLength; }
+          buffer = merged.buffer;
+        } else {
+          buffer = await res.arrayBuffer();
         }
-      );
+        if (mySeq !== activeLoadSeq) return;
+        setLoaderProgress(100);
+        loaderText.textContent = "Rendering 3D anatomy...";
+        gltfLoader.parse(
+          buffer,
+          "",
+          (gltf) => {
+            if (mySeq !== activeLoadSeq) return;
+            mountSceneRoot(gltf.scene);
+            setLoading(false);
+            if (partEntries.length <= 1) {
+              showBanner("Single-mesh .glb loaded. Use MRI Cross-Section Slice to inspect inside, or upload a multi-part .glb for Split/Explode.");
+            }
+          },
+          () => {
+            if (mySeq !== activeLoadSeq) return;
+            const demo = buildDemoMultiPartModel(meta);
+            mountSceneRoot(demo);
+            setLoading(false);
+            showBanner("Could not parse " + meta.fileName + ". Showing interactive demo model.");
+          }
+        );
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (mySeq !== activeLoadSeq) return;
+        const demo = buildDemoMultiPartModel(meta);
+        mountSceneRoot(demo);
+        setLoading(false);
+        showBanner("Interactive Demo Mode: Upload " + meta.fileName + " to your Cloudflare R2 bucket (breakingconcept-models), or click \"+ Load Local .GLB\" to test your own file.");
+      }
     }
 
     renderer.domElement.addEventListener("pointerdown", (e) => {
