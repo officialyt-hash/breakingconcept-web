@@ -105,13 +105,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </div>
 </footer>
 
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="/bpharm/">Notes</a>
-      <a href="/bpharm/practicals/">Practicals</a>
-      <a href="/concepts/">Concepts</a>
-      <a href="/3d-lab/" class="mobile-nav-3d">3D Lab</a>
-      <a href="/books/">eBooks</a>
-    </nav>
+    <div class="bc-mnav-backdrop" id="bcMnavBackdrop" aria-hidden="true"></div>
+<div class="bc-mnav-wrap" id="bcMnavWrap">
+  <div class="bc-mnav-sheet" id="bcMnavSheet" aria-hidden="true">
+    <div class="bc-mnav-sheet-head">
+      <span>Quick Jump</span>
+      <button type="button" class="bc-mnav-close" id="bcMnavClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="bc-mnav-grid">
+      <a href="/"><strong>Home</strong><span>Learning Hub</span></a>
+      <a href="/bpharm/practicals/"><strong>Practicals</strong><span>Lab &amp; Viva</span></a>
+      <a href="/books/"><strong>eBooks Store</strong><span>Revision PDFs</span></a>
+      <a href="/about/"><strong>About</strong><span>BreakingConcept</span></a>
+    </div>
+  </div>
+  <nav class="mobile-nav bc-mnav-dock" aria-label="Mobile navigation">
+    <a href="/bpharm/">Notes</a>
+    <a href="/concepts/">Concepts</a>
+    <a href="/3d-lab/" class="mobile-nav-3d">3D Lab</a>
+    <button type="button" class="bc-mnav-toggle" id="bcMnavToggle" aria-expanded="false" aria-controls="bcMnavSheet">
+      <span class="bc-mnav-plus" aria-hidden="true">+</span>
+      <span>More</span>
+    </button>
+  </nav>
+</div>
 
     <script is:inline>
       const btn = document.getElementById('theme-toggle');
