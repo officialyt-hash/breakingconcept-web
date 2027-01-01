@@ -60,7 +60,7 @@ const first = anatomyModels[0];
             <div class="bc-model-empty" id="bc-model-empty">
               <div class="bc-cube-badge">3D</div>
               <h3 id="bc-empty-title">Ready for {first.name} 3D Mesh</h3>
-              <p id="bc-empty-path">Upload <code>public{first.modelUrl}</code> (or set a Cloudflare R2 URL in <code>src/data/anatomyModels.ts</code>) to activate this organ.</p>
+              <p id="bc-empty-path">Upload <code>{first.modelUrl.split("/").pop()}</code> to your <code>breakingconcept-models</code> R2 bucket to activate this organ.</p>
               <label class="bc-btn-solid" style="cursor: pointer;">
                 Test a .GLB File From This PC
                 <input type="file" id="bc-local-glb-2" accept=".glb,.gltf" hidden />
@@ -124,7 +124,7 @@ const first = anatomyModels[0];
         viewer.style.display = 'none';
         emptyBox.style.display = 'flex';
         if (emptyTitle) emptyTitle.textContent = 'Ready for ' + m.name + ' 3D Mesh';
-        if (emptyPath) emptyPath.innerHTML = 'Upload <code>public' + m.modelUrl + '</code> (or set a Cloudflare R2 URL in <code>src/data/anatomyModels.ts</code>) to activate this organ.';
+        if (emptyPath) emptyPath.innerHTML = 'Upload <code>' + m.modelUrl.split('/').pop() + '</code> to your <code>breakingconcept-models</code> R2 bucket to activate this organ.';
       }
 
       function loadOrgan(m) {

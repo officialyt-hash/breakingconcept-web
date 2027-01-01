@@ -15,7 +15,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Human Heart',
     system: 'Cardiovascular',
     course: 'HAP-I (BP101T)',
-    modelUrl: '/models/heart.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/heart.glb',
     summary: 'Four-chambered muscular pump driving pulmonary and systemic circulation via the SA-AV conduction system.',
     drugTargets: ['Beta-1 Adrenoceptors', 'L-Type Ca2+ Channels', 'Na+/K+ ATPase (Digoxin)', 'If Funny Channels'],
     vivaPoints: [
@@ -29,7 +29,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Human Brain',
     system: 'Nervous System',
     course: 'HAP-II (BP201T)',
-    modelUrl: '/models/brain.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/brain.glb',
     summary: 'Central command center protected by the Blood-Brain Barrier (BBB), meninges, and cerebrospinal fluid.',
     drugTargets: ['GABA-A Receptors', 'D2 Dopamine Receptors', '5-HT / SERT', 'Mu Opioid Receptors'],
     vivaPoints: [
@@ -43,7 +43,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Kidney & Nephron',
     system: 'Renal System',
     course: 'HAP-II (BP201T)',
-    modelUrl: '/models/kidney.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/kidney.glb',
     summary: 'Primary organ of blood filtration (~125 mL/min GFR), electrolyte balance, RAAS activation, and drug excretion.',
     drugTargets: ['NKCC2 (Loop Diuretics)', 'NCC (Thiazides)', 'SGLT2 (Gliflozins)', 'Aldosterone / ENaC'],
     vivaPoints: [
@@ -57,7 +57,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Lungs & Airways',
     system: 'Respiratory',
     course: 'HAP-II (BP201T)',
-    modelUrl: '/models/lungs.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/lungs.glb',
     summary: 'Gas-exchange alveoli (~300 million) and smooth-muscle bronchioles regulated by sympathetic and parasympathetic tone.',
     drugTargets: ['Beta-2 Receptors (Salbutamol)', 'M3 Muscarinic (Ipratropium)', 'CysLT1 (Montelukast)', 'H1 Histamine'],
     vivaPoints: [
@@ -71,7 +71,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Human Liver',
     system: 'Metabolic & GI',
     course: 'HAP-II (BP201T)',
-    modelUrl: '/models/liver.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/liver.glb',
     summary: 'Largest internal organ and main site of Phase I (CYP450) and Phase II (conjugation) first-pass drug metabolism.',
     drugTargets: ['CYP3A4 / CYP2D6', 'HMG-CoA Reductase (Statins)', 'VKORC1 (Warfarin)', 'AMPK (Metformin)'],
     vivaPoints: [
@@ -85,7 +85,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Stomach & GI',
     system: 'Digestive',
     course: 'HAP-II (BP201T)',
-    modelUrl: '/models/stomach.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/stomach.glb',
     summary: 'Acid-secreting gastric mucosa and high-surface-area intestinal villi governing oral drug dissolution and absorption.',
     drugTargets: ['H+/K+ ATPase (PPIs)', 'H2 Receptors (Famotidine)', 'M1 Muscarinic', '5-HT3 / D2'],
     vivaPoints: [
@@ -99,7 +99,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Human Eye',
     system: 'Special Senses',
     course: 'HAP-I (BP101T)',
-    modelUrl: '/models/eye.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/eye.glb',
     summary: 'Optical sensory organ with aqueous humor dynamics regulated by ciliary body secretion and trabecular outflow.',
     drugTargets: ['PGF2-alpha (Latanoprost)', 'Beta-Blockers (Timolol)', 'M3 Agonists (Pilocarpine)', 'Carbonic Anhydrase'],
     vivaPoints: [
@@ -113,7 +113,7 @@ export const anatomyModels: AnatomyModel[] = [
     name: 'Full Human Body',
     system: 'Systemic Overview',
     course: 'HAP-I & II',
-    modelUrl: '/models/human-body.glb',
+    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/human-body.glb',
     summary: 'Complete anatomical reference showing spatial relationships across skeletal, muscular, and visceral organ systems.',
     drugTargets: ['Volume of Distribution (Vd)', 'Plasma Protein Binding', 'Tissue Perfusion', 'ADME Pathways'],
     vivaPoints: [
