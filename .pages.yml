@@ -1,0 +1,84 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: concepts
+    label: Concept Library
+    type: collection
+    path: src/content/concepts
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, pubDate]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short Summary (for Google & cards)
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Pharmacology
+            - Drug Classification
+            - WHO GMP & Safety
+            - Body & Reactions
+            - Nutraceuticals
+            - Pharma Industry
+      - name: pubDate
+        label: Publish Date
+        type: date
+      - name: body
+        label: Article Content
+        type: rich-text
+
+  - name: bpharm
+    label: B.Pharm Notes & Practicals
+    type: collection
+    path: src/content/bpharm
+    filename: '{primary}.md'
+    view:
+      fields: [title, semester, type, subjectCode]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short Summary (for Google & cards)
+        type: text
+        required: true
+      - name: semester
+        label: Semester (1 to 8)
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 8
+      - name: type
+        label: Note Type
+        type: select
+        required: true
+        options:
+          values:
+            - Theory
+            - Practical
+      - name: subjectCode
+        label: Subject Code (e.g. BP101T or BP110P)
+        type: string
+      - name: subject
+        label: Subject Name
+        type: string
+        required: true
+      - name: pubDate
+        label: Publish Date
+        type: date
+      - name: body
+        label: Study Guide Content
+        type: rich-text
