@@ -139,3 +139,38 @@ body { background-color: var(--bc-bg); color: var(--bc-ink); }
 .bc-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
 .bc-fbtn { border: 1.5px solid var(--bc-border); background: var(--bc-surface); color: var(--bc-ink); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .bc-fbtn.bc-on { background: #4338CA; color: #FFFFFF; border-color: #4338CA; }
+/* BreakingConcept v3.1 Footer & Inner Page Polish */
+main > :not(.bc-hero-band):not(.bc-page-band):not(.bc-main-band) {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+@media (min-width: 900px) {
+  main > :not(.bc-hero-band):not(.bc-page-band):not(.bc-main-band) {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+.bc-band-rose { background: radial-gradient(circle at 12% 20%, rgba(225, 29, 72, 0.14), transparent 48%), var(--bc-bg); }
+.bc-eyebrow.bc-ey-rose { color: var(--bc-rose); background: var(--bc-rose-soft); border-color: rgba(190, 18, 60, 0.24); }
+.bc-footer {
+  margin-top: 3.5rem;
+  padding: 3rem 0 5.5rem;
+  background: var(--bc-surface);
+  border-top: 1px solid var(--bc-border);
+  color: var(--bc-muted);
+}
+@media (min-width: 768px) { .bc-footer { padding: 3.5rem 0 2.5rem; } }
+.bc-footer-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2.25rem; }
+@media (min-width: 768px) { .bc-footer-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; } }
+.bc-footer-logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 1.05rem; color: var(--bc-ink); text-decoration: none; margin-bottom: 10px; }
+.bc-footer-logo span { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--bc-teal); letter-spacing: 0.06em; }
+.bc-footer-brand p { margin: 0; font-size: 0.9rem; line-height: 1.65; max-width: 42ch; color: var(--bc-muted); }
+.bc-footer-col { display: flex; flex-direction: column; gap: 8px; }
+.bc-footer-col h4 { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--bc-ink); margin: 0 0 6px; }
+.bc-footer-col a { font-size: 0.9rem; color: var(--bc-muted); text-decoration: none; transition: color 0.15s ease; }
+.bc-footer-col a:hover { color: var(--bc-teal); }
+.bc-footer-bottom { padding-top: 1.4rem; border-top: 1px solid var(--bc-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--bc-muted); }

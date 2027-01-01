@@ -58,8 +58,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           <a href="/bpharm/">B.Pharm</a>
           <a href="/bpharm/practicals/">Practicals</a>
           <a href="/concepts/">Concepts</a>
-          <a href="/labs/3d-body/">3D Lab</a>
-        </nav>
+</nav>
 
         <div class="header-actions">
           <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle theme">
@@ -74,20 +73,35 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong style="color: var(--ink);">BreakingConcept</strong> - PCI B.Pharm &amp; GPAT Study Platform
-        </div>
-        <div class="footer-links">
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy Policy</a>
-          <a href="/disclaimer/">Disclaimer</a>
-          <a href="/terms-conditions/">Terms</a>
-        </div>
+    <footer class="bc-footer">
+  <div class="bc-container">
+    <div class="bc-footer-grid">
+      <div class="bc-footer-brand">
+        <a href="/" class="bc-footer-logo">BreakingConcept <span>PHARMA</span></a>
+        <p>An independent pharmacy learning hub built for B.Pharm &amp; GPAT students &mdash; mechanism-first notes, active recall, practicals, and concise revision eBooks.</p>
       </div>
-    </footer>
+      <div class="bc-footer-col">
+        <h4>Learning Hub</h4>
+        <a href="/bpharm/">B.Pharm Notes (Sem 1&ndash;8)</a>
+        <a href="/bpharm/practicals/">Practicals &amp; Viva</a>
+        <a href="/concepts/">Concept Library</a>
+        <a href="/books/">eBooks Store</a>
+      </div>
+      <div class="bc-footer-col">
+        <h4>Platform &amp; Legal</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Medical Disclaimer</a>
+        <a href="/terms-conditions/">Terms &amp; Conditions</a>
+      </div>
+    </div>
+    <div class="bc-footer-bottom">
+      <span>&copy; 2027 BreakingConcept. Educational use only &mdash; not medical advice.</span>
+      <span>Built for fast study</span>
+    </div>
+  </div>
+</footer>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="/bpharm/">Notes</a>
