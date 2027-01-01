@@ -268,41 +268,35 @@
   }
 })();
 
-/* BC-EXPANDABLE-MOBILE-NAV-v1 */
+/* BC-ENAV-PILL-v2 */
 (function () {
-  function initExpandableMobileNav() {
-    var wrap = document.getElementById('bcMnavWrap');
-    var btn = document.getElementById('bcMnavToggle');
-    var closeBtn = document.getElementById('bcMnavClose');
-    var sheet = document.getElementById('bcMnavSheet');
-    var backdrop = document.getElementById('bcMnavBackdrop');
-    if (!wrap || !btn || !sheet || !backdrop) return;
-    function setOpen(open) {
-      wrap.classList.toggle('open', open);
-      backdrop.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
-      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
-    }
-    btn.addEventListener('click', function () {
-      setOpen(!wrap.classList.contains('open'));
-    });
-    backdrop.addEventListener('click', function () { setOpen(false); });
-    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setOpen(false);
-    });
-    var links = wrap.querySelectorAll('a');
-    var cur = window.location.pathname;
-    links.forEach(function (a) {
-      var href = a.getAttribute('href');
-      if (href && href !== '/' && cur.indexOf(href) === 0) a.classList.add('active');
-      a.addEventListener('click', function () { setOpen(false); });
+  function initExpandNav() {
+    var nav = document.getElementById('bcExpandNav');
+    if (!nav) return;
+    var items = nav.querySelectorAll('.bc-enav-item');
+    var path = window.location.pathname || '/';
+    var activeKey = 'home';
+    if (path.indexOf('/3d-lab') === 0) activeKey = '3d-lab';
+    else if (path.indexOf('/concepts') === 0) activeKey = 'concepts';
+    else if (path.indexOf('/bpharm/practicals') === 0) activeKey = 'practicals';
+    else if (path.indexOf('/bpharm') === 0) activeKey = 'notes';
+    items.forEach(function (item) {
+      var key = item.getAttribute('data-match');
+      item.classList.toggle('is-active', key === activeKey);
+      item.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || item.classList.contains('is-active')) return;
+        var href = item.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        items.forEach(function (el) { el.classList.remove('is-active'); });
+        item.classList.add('is-active');
+        setTimeout(function () { window.location.href = href; }, 170);
+      });
     });
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initExpandableMobileNav);
+    document.addEventListener('DOMContentLoaded', initExpandNav);
   } else {
-    initExpandableMobileNav();
+    initExpandNav();
   }
 })();

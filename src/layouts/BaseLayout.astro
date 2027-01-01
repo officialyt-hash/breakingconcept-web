@@ -105,30 +105,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </div>
 </footer>
 
-    <div class="bc-mnav-backdrop" id="bcMnavBackdrop" aria-hidden="true"></div>
-<div class="bc-mnav-wrap" id="bcMnavWrap">
-  <div class="bc-mnav-sheet" id="bcMnavSheet" aria-hidden="true">
-    <div class="bc-mnav-sheet-head">
-      <span>Quick Jump</span>
-      <button type="button" class="bc-mnav-close" id="bcMnavClose" aria-label="Close menu">&times;</button>
-    </div>
-    <div class="bc-mnav-grid">
-      <a href="/"><strong>Home</strong><span>Learning Hub</span></a>
-      <a href="/bpharm/practicals/"><strong>Practicals</strong><span>Lab &amp; Viva</span></a>
-      <a href="/books/"><strong>eBooks Store</strong><span>Revision PDFs</span></a>
-      <a href="/about/"><strong>About</strong><span>BreakingConcept</span></a>
-    </div>
-  </div>
-  <nav class="mobile-nav bc-mnav-dock" aria-label="Mobile navigation">
-    <a href="/bpharm/">Notes</a>
-    <a href="/concepts/">Concepts</a>
-    <a href="/3d-lab/" class="mobile-nav-3d">3D Lab</a>
-    <button type="button" class="bc-mnav-toggle" id="bcMnavToggle" aria-expanded="false" aria-controls="bcMnavSheet">
-      <span class="bc-mnav-plus" aria-hidden="true">+</span>
-      <span>More</span>
-    </button>
-  </nav>
-</div>
+    <nav class="mobile-nav bc-enav" id="bcExpandNav" aria-label="Mobile navigation">
+  <a href="/" class="bc-enav-item" data-match="home" aria-label="Home">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    <span class="bc-enav-label">Home</span>
+  </a>
+  <a href="/bpharm/" class="bc-enav-item" data-match="notes" aria-label="B.Pharm Notes">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span class="bc-enav-label">Notes</span>
+  </a>
+  <a href="/bpharm/practicals/" class="bc-enav-item" data-match="practicals" aria-label="Practicals">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+    <span class="bc-enav-label">Practicals</span>
+  </a>
+  <a href="/concepts/" class="bc-enav-item" data-match="concepts" aria-label="Concepts">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+    <span class="bc-enav-label">Concepts</span>
+  </a>
+  <a href="/3d-lab/" class="bc-enav-item" data-match="3d-lab" aria-label="3D Lab">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M12 22V12"/><path d="M20.5 7L12 12 3.5 7"/></svg>
+    <span class="bc-enav-label">3D Lab</span>
+  </a>
+</nav>
 
     <script is:inline>
       const btn = document.getElementById('theme-toggle');
