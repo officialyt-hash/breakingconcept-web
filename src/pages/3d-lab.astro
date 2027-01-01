@@ -62,14 +62,18 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
               <div id="loaderText">Initializing 3D Dissection Engine...</div>
             </div>
 
-            <div class="lab-hud" id="partHud" hidden>
-              <div class="lab-hud-eyebrow">SELECTED STRUCTURE</div>
-              <div class="lab-hud-title" id="hudPartName">&mdash;</div>
-              <div class="lab-hud-meta" id="hudPartMeta">Click another structure or use controls below</div>
-              <div class="lab-hud-actions">
-                <button type="button" class="hud-btn hud-btn-warn" id="btnPeelSelected">Peel / Hide</button>
-                <button type="button" class="hud-btn" id="btnIsolateSelected">Isolate</button>
-                <button type="button" class="hud-btn" id="btnClearSelect">Clear</button>
+            <svg id="calloutSvg" class="lab-callout-svg" hidden>
+              <polyline id="calloutLine" class="lab-callout-line" points="" />
+              <circle id="calloutDotOuter" class="lab-callout-dot-outer" cx="0" cy="0" r="7" />
+              <circle id="calloutDot" class="lab-callout-dot" cx="0" cy="0" r="3.5" />
+            </svg>
+            <div class="lab-callout-tag" id="partHud" hidden>
+              <div class="lab-callout-name" id="hudPartName">&mdash;</div>
+              <div class="lab-callout-sub" id="hudPartMeta"></div>
+              <div class="lab-callout-actions">
+                <button type="button" class="co-btn co-btn-warn" id="btnPeelSelected">Hide</button>
+                <button type="button" class="co-btn" id="btnIsolateSelected">Isolate</button>
+                <button type="button" class="co-btn" id="btnClearSelect">&times;</button>
               </div>
             </div>
 
@@ -178,6 +182,10 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     const statusBannerText = document.getElementById("statusBannerText");
 
     const partHud = document.getElementById("partHud");
+    const calloutSvg = document.getElementById("calloutSvg");
+    const calloutLine = document.getElementById("calloutLine");
+    const calloutDot = document.getElementById("calloutDot");
+    const calloutDotOuter = document.getElementById("calloutDotOuter");
     const hudPartName = document.getElementById("hudPartName");
     const hudPartMeta = document.getElementById("hudPartMeta");
     const explodeSlider = document.getElementById("explodeSlider");
@@ -247,6 +255,8 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     let currentRoot = null;
     let partEntries = [];
     let selectedEntry = null;
+    let selectedLocalAnchor = null;
+    const tmpWorldPos = new THREE.Vector3();
     let xrayEnabled = false;
     let sliceAxis = "off";
     let modelRadius = 1.0;
@@ -294,6 +304,8 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       partEntries = [];
       selectedEntry = null;
       partHud.hidden = true;
+      calloutSvg.hidden = true;
+      selectedLocalAnchor = null;
     }
 
     function buildDemoMultiPartModel(modelMeta) {
@@ -401,17 +413,70 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       applyMaterialStates();
     }
 
-    function selectPart(entry) {
+    function selectPart(entry, worldHitPoint) {
       selectedEntry = entry;
       if (entry) {
         hudPartName.textContent = entry.label;
-        hudPartMeta.textContent = entry.parentName ? ("Group: " + entry.parentName) : "Anatomical sub-mesh";
+        hudPartMeta.textContent = entry.parentName || "";
+        entry.mesh.updateWorldMatrix(true, false);
+        if (worldHitPoint) {
+          selectedLocalAnchor = entry.mesh.worldToLocal(worldHitPoint.clone());
+        } else {
+          const mBox = new THREE.Box3().setFromObject(entry.mesh);
+          const mCenter = new THREE.Vector3();
+          mBox.getCenter(mCenter);
+          selectedLocalAnchor = entry.mesh.worldToLocal(mCenter);
+        }
         partHud.hidden = false;
+        calloutSvg.hidden = false;
       } else {
+        selectedLocalAnchor = null;
         partHud.hidden = true;
+        calloutSvg.hidden = true;
       }
       applyMaterialStates();
       renderPartsList();
+    }
+
+    function updateCalloutLeader() {
+      if (!selectedEntry || !selectedLocalAnchor || !selectedEntry.mesh.visible) {
+        partHud.hidden = true;
+        calloutSvg.hidden = true;
+        return;
+      }
+      selectedEntry.mesh.updateWorldMatrix(true, false);
+      tmpWorldPos.copy(selectedLocalAnchor).applyMatrix4(selectedEntry.mesh.matrixWorld);
+      const projected = tmpWorldPos.clone().project(camera);
+      if (projected.z > 1 || projected.z < -1) {
+        partHud.hidden = true;
+        calloutSvg.hidden = true;
+        return;
+      }
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      const sx = (projected.x * 0.5 + 0.5) * w;
+      const sy = (-projected.y * 0.5 + 0.5) * h;
+      const goRight = sx < w * 0.56;
+      const elbowX = goRight ? Math.min(w - 170, sx + 44) : Math.max(170, sx - 44);
+      const elbowY = sy > 95 ? sy - 34 : sy + 34;
+      const endX = goRight ? Math.min(w - 120, elbowX + 52) : Math.max(120, elbowX - 52);
+      const endY = elbowY;
+
+      calloutSvg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      calloutDot.setAttribute("cx", sx.toFixed(1));
+      calloutDot.setAttribute("cy", sy.toFixed(1));
+      calloutDotOuter.setAttribute("cx", sx.toFixed(1));
+      calloutDotOuter.setAttribute("cy", sy.toFixed(1));
+      calloutLine.setAttribute(
+        "points",
+        sx.toFixed(1) + "," + sy.toFixed(1) + " " + elbowX.toFixed(1) + "," + elbowY.toFixed(1) + " " + endX.toFixed(1) + "," + endY.toFixed(1)
+      );
+
+      partHud.hidden = false;
+      calloutSvg.hidden = false;
+      partHud.style.left = (goRight ? endX + 8 : endX - 8) + "px";
+      partHud.style.top = (endY - 12) + "px";
+      partHud.classList.toggle("is-left", !goRight);
     }
 
     function renderPartsList() {
@@ -451,8 +516,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
           ev.stopPropagation();
           entry.mesh.visible = !entry.mesh.visible;
           if (!entry.mesh.visible && selectedEntry === entry) {
-            selectedEntry = null;
-            partHud.hidden = true;
+            selectPart(null);
           }
           renderPartsList();
         });
@@ -599,7 +663,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       const visibleMeshes = partEntries.filter((p) => p.mesh.visible).map((p) => p.mesh);
       const hits = raycaster.intersectObjects(visibleMeshes, false);
       if (hits.length > 0 && hits[0].object.userData.partEntry) {
-        selectPart(hits[0].object.userData.partEntry);
+        selectPart(hits[0].object.userData.partEntry, hits[0].point);
       } else {
         selectPart(null);
       }
@@ -720,6 +784,7 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
+      updateCalloutLeader();
     }
     animate();
     loadModelById("male-body");
@@ -1073,6 +1138,73 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       color: var(--muted, #64748b);
       text-align: center;
     }
+    .lab-callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .lab-callout-line {
+      fill: none;
+      stroke: #2dd4bf;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.85));
+    }
+    .lab-callout-dot-outer {
+      fill: rgba(45, 212, 191, 0.24);
+      stroke: #2dd4bf;
+      stroke-width: 1.2;
+    }
+    .lab-callout-dot { fill: #ffffff; }
+    .lab-callout-tag {
+      position: absolute;
+      z-index: 7;
+      max-width: 240px;
+      transform: translate(0, -45%);
+      pointer-events: auto;
+      text-align: left;
+    }
+    .lab-callout-tag.is-left {
+      transform: translate(-100%, -45%);
+      text-align: right;
+    }
+    .lab-callout-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.95);
+    }
+    .lab-callout-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #5eead4;
+      margin-top: 0.1rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    }
+    .lab-callout-actions {
+      display: inline-flex;
+      gap: 0.3rem;
+      margin-top: 0.32rem;
+    }
+    .co-btn {
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .co-btn:hover { background: #1e293b; border-color: #2dd4bf; }
+    .co-btn-warn { border-color: rgba(244, 63, 94, 0.6); color: #fda4af; }
+    .co-btn-warn:hover { background: #be123c; color: #ffffff; border-color: #e11d48; }
   </style>
 </BaseLayout>
 
