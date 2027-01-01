@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONCEPT_CATEGORIES } from '../../content.config';
+
+const allConcepts = (await getCollection('concepts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Concept Library - BreakingConcept"
+  description="High-yield pharmacology explainers, drug classifications, WHO GMP rules, and pharma industry concepts."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">BREAKINGCONCEPT</p>
+      <h1>Concept Library</h1>
+      <p class="lead">Clear explainers, video companion notes, and GPAT-ready breakdowns across 6 core pharmacy categories.</p>
+
+      <div class="filter-bar" id="cat-filters">
+        <button class="chip active" data-cat="all" type="button">All ({allConcepts.length})</button>
+        {CONCEPT_CATEGORIES.map((cat) => (
+          <button class="chip" data-cat={cat} type="button">{cat}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="list-sec">
+    <div class="container">
+      <div class="article-list" id="article-list">
+        {allConcepts.map((post) => (
+          <a href={'/concepts/' + post.id + '/'} class="article-row" data-cat={post.data.category}>
+            <span class="mono-meta">{post.data.category}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('#cat-filters .chip');
+    const cards = document.querySelectorAll('#article-list .article-row');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.getAttribute('data-cat');
+        cards.forEach((card) => {
+          const match = selected === 'all' || card.getAttribute('data-cat') === selected;
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .page-head { padding: 40px 0 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.08em; }
+  h1 { font-family: var(--font-serif); font-size: 2rem; margin: 0 0 10px; }
+  .lead { color: var(--ink-muted); margin: 0 0 20px; max-width: 620px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--bg); border: 1px solid var(--border); color: var(--ink-muted); font-family: inherit; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .chip.active, .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .list-sec { padding: 32px 0; }
+  .article-list { display: grid; gap: 14px; }
+  .article-row { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .article-row:hover { border-color: var(--accent); }
+  .mono-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; }
+  .article-row h2 { font-size: 1.1rem; margin: 6px 0; }
+  .article-row p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+</style>

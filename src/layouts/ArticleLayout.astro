@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from './BaseLayout.astro';
 
 interface Heading {
@@ -49,7 +49,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={`${title} — BreakingConcept`} description={description}>
+<BaseLayout title={title + ' - BreakingConcept'} description={description}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <article class="article-wrap">
@@ -69,7 +69,7 @@ const jsonLd = {
       {youtubeId && (
         <div class="video-box">
           <iframe
-            src={`https://www.youtube.com/embed/${youtubeId}`}
+            src={'https://www.youtube.com/embed/' + youtubeId}
             title={title}
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -83,7 +83,7 @@ const jsonLd = {
           <span class="toc-title">On this page</span>
           <ol>
             {toc.map((h) => (
-              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              <li><a href={'#' + h.slug}>{h.text}</a></li>
             ))}
           </ol>
         </nav>
@@ -95,7 +95,7 @@ const jsonLd = {
 
       <aside class="next-box">
         <strong>Revising for B.Pharm or GPAT?</strong>
-        <p>Get exam-ready solved Q&amp;A guides and verified GPAT PYQs starting at Rs. 29.</p>
+        <p>Get exam-ready solved Q&amp;A guides and verified GPAT PYQs starting at &#8377;29.</p>
         <a href="/books/" class="btn-primary">View eBooks Store</a>
       </aside>
     </div>
