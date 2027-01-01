@@ -1,211 +1,1077 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { anatomyModels } from '../data/anatomyModels';
-const first = anatomyModels[0];
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ANATOMY_MODELS } from "../data/anatomyModels";
+const modelsJson = JSON.stringify(ANATOMY_MODELS);
 ---
-<BaseLayout
-  title="3D Human Anatomy Studio | BreakingConcept"
-  description="Interactive 3D Human Anatomy Lab for B.Pharm and GPAT students with rotatable GLB organ models, drug receptor targets, and viva points."
->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 
-  <section class="bc-page-band bc-band-teal">
+<BaseLayout
+  title="3D Human Dissection & Anatomy Lab | BreakingConcept"
+  description="Interactive 3D Human Dissection Studio for B.Pharm and GPAT students. Explore full male and female anatomy, split layers, slice MRI cross-sections, toggle X-Ray, and click internal parts to reveal names and drug targets."
+>
+  <section class="lab-hero">
     <div class="bc-container">
-      <div class="bc-eyebrow"><span class="bc-dot"></span>Native 3D Anatomy Studio</div>
-      <h1 class="bc-page-title">3D Human Anatomy Lab</h1>
-      <p class="bc-page-sub">Inspect rotatable 3D organ models paired directly with B.Pharm drug targets and high-yield HAP viva notes. Fast on mobile, zero iframe lag.</p>
+      <div class="lab-hero-row">
+        <div>
+          <span class="lab-badge">3D DISSECTION &amp; ANATOMY LAB</span>
+          <h1>Interactive 3D Human Dissection Studio</h1>
+          <p class="lab-sub">Inspect full male &amp; female bodies or individual organs &mdash; split parts apart, slice MRI cross-sections, toggle X-Ray, peel layers, and click any internal structure to reveal its name.</p>
+        </div>
+        <div class="lab-upload-box">
+          <label for="localGlbInput" class="lab-upload-btn">
+            <span>+ Load Local .GLB</span>
+          </label>
+          <input id="localGlbInput" type="file" accept=".glb,.gltf" hidden />
+          <span class="lab-upload-hint">Test any Blender / NIH / Z-Anatomy .glb instantly</span>
+        </div>
+      </div>
+
+      <div class="lab-selector-wrap">
+        <div class="lab-selector-group">
+          <span class="lab-group-label">Full Bodies</span>
+          <div class="lab-pills" id="bodyPills">
+            {ANATOMY_MODELS.filter((m) => m.category === "body").map((m) => (
+              <button type="button" class="lab-pill" data-model-id={m.id}>{m.name}</button>
+            ))}
+          </div>
+        </div>
+        <div class="lab-selector-group">
+          <span class="lab-group-label">Organs</span>
+          <div class="lab-pills" id="organPills">
+            {ANATOMY_MODELS.filter((m) => m.category === "organ").map((m) => (
+              <button type="button" class="lab-pill" data-model-id={m.id}>{m.name}</button>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bc-main-band">
+  <section class="lab-workspace-sec">
     <div class="bc-container">
-      <div class="bc-organ-grid" id="bc-organ-grid">
-        {anatomyModels.map((m, idx) => (
-          <button type="button" class={idx === 0 ? "bc-organ-btn bc-on" : "bc-organ-btn"} data-id={m.id}>
-            <span class="bc-organ-sys">{m.system}</span>
-            <span class="bc-organ-name">{m.name}</span>
-            <span class="bc-organ-course">{m.course}</span>
-          </button>
-        ))}
-      </div>
+      <div class="lab-grid">
+        <div class="lab-stage-col">
+          <div class="lab-viewport-shell" id="viewportShell">
+            <div id="threeCanvasHost" class="lab-canvas-host"></div>
 
-      <div class="bc-lab-grid">
-        <div class="bc-stage-card">
-          <div class="bc-stage-bar">
-            <div class="bc-stage-title" id="bc-stage-label">{first.name} &middot; 3D Viewport</div>
-            <div class="bc-stage-controls">
-              <button type="button" class="bc-tool-btn" id="bc-btn-rotate">Auto-Rotate: On</button>
-              <button type="button" class="bc-tool-btn" id="bc-btn-reset">Reset View</button>
-              <button type="button" class="bc-tool-btn" id="bc-btn-bg">Stage: Dark</button>
-              <label class="bc-tool-btn bc-file-btn">
-                Preview Local .GLB
-                <input type="file" id="bc-local-glb" accept=".glb,.gltf" hidden />
-              </label>
+            <div class="lab-status-banner" id="statusBanner" hidden>
+              <span id="statusBannerText"></span>
+            </div>
+
+            <div class="lab-loader" id="labLoader">
+              <div class="lab-spinner"></div>
+              <div id="loaderText">Initializing 3D Dissection Engine...</div>
+            </div>
+
+            <div class="lab-hud" id="partHud" hidden>
+              <div class="lab-hud-eyebrow">SELECTED STRUCTURE</div>
+              <div class="lab-hud-title" id="hudPartName">&mdash;</div>
+              <div class="lab-hud-meta" id="hudPartMeta">Click another structure or use controls below</div>
+              <div class="lab-hud-actions">
+                <button type="button" class="hud-btn hud-btn-warn" id="btnPeelSelected">Peel / Hide</button>
+                <button type="button" class="hud-btn" id="btnIsolateSelected">Isolate</button>
+                <button type="button" class="hud-btn" id="btnClearSelect">Clear</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-corner">
+              <button type="button" class="corner-btn" id="btnFullscreen" title="Toggle Fullscreen">Fullscreen</button>
             </div>
           </div>
 
-          <div class="bc-viewer-wrap bc-stage-dark" id="bc-viewer-wrap">
-            <model-viewer
-              id="bc-model-viewer"
-              src={first.modelUrl}
-              alt={first.name + " 3D Model"}
-              camera-controls
-              auto-rotate
-              shadow-intensity="1"
-              exposure="1.05"
-              interaction-prompt="auto"
-              style="width: 100%; height: 100%; display: none;"
-            ></model-viewer>
+          <div class="lab-controls-panel">
+            <div class="ctrl-row">
+              <div class="ctrl-block">
+                <div class="ctrl-head">
+                  <label for="explodeSlider">Split / Explode Parts</label>
+                  <span id="explodeVal">0%</span>
+                </div>
+                <input id="explodeSlider" type="range" min="0" max="100" value="0" />
+              </div>
 
-            <div class="bc-model-empty" id="bc-model-empty">
-              <div class="bc-cube-badge">3D</div>
-              <h3 id="bc-empty-title">Ready for {first.name} 3D Mesh</h3>
-              <p id="bc-empty-path">Upload <code>{first.modelUrl.split("/").pop()}</code> to your <code>breakingconcept-models</code> R2 bucket to activate this organ.</p>
-              <label class="bc-btn-solid" style="cursor: pointer;">
-                Test a .GLB File From This PC
-                <input type="file" id="bc-local-glb-2" accept=".glb,.gltf" hidden />
-              </label>
+              <div class="ctrl-block">
+                <div class="ctrl-head">
+                  <label for="sliceSlider">MRI Cross-Section Slice</label>
+                  <div class="slice-axes">
+                    <button type="button" class="axis-btn is-active" data-axis="off">Off</button>
+                    <button type="button" class="axis-btn" data-axis="x">X</button>
+                    <button type="button" class="axis-btn" data-axis="y">Y</button>
+                    <button type="button" class="axis-btn" data-axis="z">Z</button>
+                  </div>
+                </div>
+                <input id="sliceSlider" type="range" min="-100" max="100" value="100" disabled />
+              </div>
+            </div>
+
+            <div class="ctrl-actions">
+              <button type="button" class="act-btn" id="btnXray">X-Ray Mode: Off</button>
+              <button type="button" class="act-btn" id="btnShowAll">Show All Parts</button>
+              <button type="button" class="act-btn" id="btnAutoRotate">Auto-Rotate: Off</button>
+              <button type="button" class="act-btn" id="btnResetView">Reset View</button>
             </div>
           </div>
         </div>
 
-        <aside class="bc-inspector-card" id="bc-inspector">
-          <div class="bc-bcard-kicker" id="bc-ins-course">{first.course} &middot; {first.system}</div>
-          <h2 class="bc-ins-title" id="bc-ins-name">{first.name}</h2>
-          <p class="bc-ins-summary" id="bc-ins-summary">{first.summary}</p>
+        <aside class="lab-inspector-col">
+          <div class="insp-tabs">
+            <button type="button" class="insp-tab is-active" data-tab="parts">Parts Tree (<span id="partsCount">0</span>)</button>
+            <button type="button" class="insp-tab" data-tab="pharma">Pharma &amp; Viva</button>
+          </div>
 
-          <div class="bc-ins-block">
-            <h4>Key Pharmacology Drug Targets</h4>
-            <div class="bc-target-pills" id="bc-ins-targets">
-              {first.drugTargets.map((t) => (
-                <span class="bc-target-pill">{t}</span>
-              ))}
+          <div class="insp-pane is-active" id="paneParts">
+            <div class="parts-search-row">
+              <input id="partsSearch" type="search" placeholder="Search internal structures..." autocomplete="off" />
+              <span class="parts-vis-stat" id="partsVisStat">0 / 0 visible</span>
+            </div>
+            <div class="parts-list" id="partsList">
+              <div class="parts-empty">Loading anatomical structures...</div>
             </div>
           </div>
 
-          <div class="bc-ins-block">
-            <h4>High-Yield HAP &amp; Viva Points</h4>
-            <ul class="bc-viva-list" id="bc-ins-viva">
-              {first.vivaPoints.map((v) => (
-                <li>{v}</li>
-              ))}
-            </ul>
+          <div class="insp-pane" id="panePharma">
+            <div class="pharma-head">
+              <span class="pharma-sys" id="pharmaSystem">System</span>
+              <h2 id="pharmaTitle">Heart</h2>
+              <p id="pharmaSummary"></p>
+            </div>
+            <div class="pharma-block">
+              <h3>Key Drug Targets &amp; Receptors</h3>
+              <ul id="pharmaTargets"></ul>
+            </div>
+            <div class="pharma-block">
+              <h3>High-Yield B.Pharm &amp; GPAT Viva</h3>
+              <ul id="pharmaViva"></ul>
+            </div>
           </div>
         </aside>
       </div>
+
+      <p class="lab-attribution">
+        3D Dissection Studio by BreakingConcept. Reference anatomical meshes may include open-access NIH 3D Human Reference Atlas (CC BY 4.0) or original BreakingConcept 3D assets.
+      </p>
     </div>
   </section>
 
-  <script is:inline define:vars={{ anatomyModels }}>
-    (function () {
-      var viewer = document.getElementById('bc-model-viewer');
-      var emptyBox = document.getElementById('bc-model-empty');
-      var wrap = document.getElementById('bc-viewer-wrap');
-      var stageLabel = document.getElementById('bc-stage-label');
-      var emptyTitle = document.getElementById('bc-empty-title');
-      var emptyPath = document.getElementById('bc-empty-path');
-      var insCourse = document.getElementById('bc-ins-course');
-      var insName = document.getElementById('bc-ins-name');
-      var insSummary = document.getElementById('bc-ins-summary');
-      var insTargets = document.getElementById('bc-ins-targets');
-      var insViva = document.getElementById('bc-ins-viva');
-      var localObjectUrl = null;
+  <script type="application/json" id="anatomyModelsData" set:html={modelsJson}></script>
 
-      function showViewer(url, label) {
-        if (!viewer || !emptyBox) return;
-        viewer.setAttribute('src', url);
-        viewer.setAttribute('alt', label + ' 3D Model');
-        viewer.style.display = 'block';
-        emptyBox.style.display = 'none';
+  <script is:inline type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
+    }
+  </script>
 
-      function showEmpty(m) {
-        if (!viewer || !emptyBox) return;
-        viewer.style.display = 'none';
-        emptyBox.style.display = 'flex';
-        if (emptyTitle) emptyTitle.textContent = 'Ready for ' + m.name + ' 3D Mesh';
-        if (emptyPath) emptyPath.innerHTML = 'Upload <code>' + m.modelUrl.split('/').pop() + '</code> to your <code>breakingconcept-models</code> R2 bucket to activate this organ.';
+  <script is:inline type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const models = JSON.parse(document.getElementById("anatomyModelsData").textContent || "[]");
+    const host = document.getElementById("threeCanvasHost");
+    const viewportShell = document.getElementById("viewportShell");
+    const loaderEl = document.getElementById("labLoader");
+    const loaderText = document.getElementById("loaderText");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusBannerText = document.getElementById("statusBannerText");
+
+    const partHud = document.getElementById("partHud");
+    const hudPartName = document.getElementById("hudPartName");
+    const hudPartMeta = document.getElementById("hudPartMeta");
+    const explodeSlider = document.getElementById("explodeSlider");
+    const explodeVal = document.getElementById("explodeVal");
+    const sliceSlider = document.getElementById("sliceSlider");
+    const btnXray = document.getElementById("btnXray");
+    const btnShowAll = document.getElementById("btnShowAll");
+    const btnAutoRotate = document.getElementById("btnAutoRotate");
+    const btnResetView = document.getElementById("btnResetView");
+    const btnPeelSelected = document.getElementById("btnPeelSelected");
+    const btnIsolateSelected = document.getElementById("btnIsolateSelected");
+    const btnClearSelect = document.getElementById("btnClearSelect");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+    const localGlbInput = document.getElementById("localGlbInput");
+
+    const partsListEl = document.getElementById("partsList");
+    const partsSearchEl = document.getElementById("partsSearch");
+    const partsCountEl = document.getElementById("partsCount");
+    const partsVisStatEl = document.getElementById("partsVisStat");
+
+    const pharmaSystemEl = document.getElementById("pharmaSystem");
+    const pharmaTitleEl = document.getElementById("pharmaTitle");
+    const pharmaSummaryEl = document.getElementById("pharmaSummary");
+    const pharmaTargetsEl = document.getElementById("pharmaTargets");
+    const pharmaVivaEl = document.getElementById("pharmaViva");
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220);
+
+    const camera = new THREE.PerspectiveCamera(42, host.clientWidth / Math.max(host.clientHeight, 1), 0.05, 200);
+    camera.position.set(0, 0.3, 3.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.localClippingEnabled = true;
+    host.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
+    rimLight.position.set(-4, 2, -3);
+    scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 0.4;
+    controls.maxDistance = 12;
+
+    const gltfLoader = new GLTFLoader();
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10);
+
+    let currentRoot = null;
+    let partEntries = [];
+    let selectedEntry = null;
+    let xrayEnabled = false;
+    let sliceAxis = "off";
+    let modelRadius = 1.0;
+    let modelCenter = new THREE.Vector3();
+    let downPos = { x: 0, y: 0 };
+
+    function cleanMeshName(raw, index) {
+      if (!raw || raw === "Object_0" || raw === "Mesh") {
+        return "Anatomical Structure " + (index + 1);
       }
+      return raw
+        .replace(/\.\d+$/, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    }
 
-      function loadOrgan(m) {
-        if (stageLabel) stageLabel.textContent = m.name + ' | 3D Viewport';
-        if (insCourse) insCourse.textContent = m.course + ' | ' + m.system;
-        if (insName) insName.textContent = m.name;
-        if (insSummary) insSummary.textContent = m.summary;
-        if (insTargets) {
-          insTargets.innerHTML = m.drugTargets.map(function (t) { return '<span class="bc-target-pill">' + t + '</span>'; }).join('');
+    function showBanner(msg) {
+      if (!msg) {
+        statusBanner.hidden = true;
+        return;
+      }
+      statusBannerText.textContent = msg;
+      statusBanner.hidden = false;
+    }
+
+    function setLoading(isLoading, msg) {
+      loaderEl.style.display = isLoading ? "flex" : "none";
+      if (msg) loaderText.textContent = msg;
+    }
+
+    function disposeCurrentModel() {
+      if (!currentRoot) return;
+      scene.remove(currentRoot);
+      currentRoot.traverse((obj) => {
+        if (obj.isMesh) {
+          if (obj.geometry) obj.geometry.dispose();
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => { if (m && m.dispose) m.dispose(); });
         }
-        if (insViva) {
-          insViva.innerHTML = m.vivaPoints.map(function (v) { return '<li>' + v + '</li>'; }).join('');
-        }
-        fetch(m.modelUrl, { method: 'HEAD' }).then(function (res) {
-          var ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res.ok && !ct.includes('text/html')) {
-            showViewer(m.modelUrl, m.name);
-          } else {
-            showEmpty(m);
-          }
-        }).catch(function () {
-          showEmpty(m);
+      });
+      currentRoot = null;
+      partEntries = [];
+      selectedEntry = null;
+      partHud.hidden = true;
+    }
+
+    function buildDemoMultiPartModel(modelMeta) {
+      const group = new THREE.Group();
+      group.name = modelMeta.name + " Demo";
+      const makePart = (name, geo, colorHex, pos, rot) => {
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          roughness: 0.38,
+          metalness: 0.08,
+          side: THREE.DoubleSide
         });
-      }
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.name = name;
+        mesh.position.set(pos[0], pos[1], pos[2]);
+        if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+        group.add(mesh);
+      };
 
-      var btns = document.querySelectorAll('#bc-organ-grid .bc-organ-btn');
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-id');
-          var found = anatomyModels.find(function (x) { return x.id === id; });
-          if (!found) return;
-          btns.forEach(function (b) { b.classList.remove('bc-on'); });
-          btn.classList.add('bc-on');
-          loadOrgan(found);
+      if (modelMeta.category === "body") {
+        makePart("Cranium_and_Brain_Cavity", new THREE.SphereGeometry(0.24, 28, 24), 0xe2e8f0, [0, 1.05, 0]);
+        makePart("Thoracic_Rib_Cage", new THREE.CylinderGeometry(0.32, 0.27, 0.52, 24), 0xcbd5e1, [0, 0.45, 0]);
+        makePart("Heart_Myocardium", new THREE.SphereGeometry(0.13, 24, 20), 0xe11d48, [0.06, 0.48, 0.14]);
+        makePart("Left_Lung_Lobe", new THREE.CapsuleGeometry(0.11, 0.24, 12, 18), 0xfb7185, [0.22, 0.50, 0.02]);
+        makePart("Right_Lung_Lobe", new THREE.CapsuleGeometry(0.11, 0.24, 12, 18), 0xfb7185, [-0.22, 0.50, 0.02]);
+        makePart("Liver_Hepatic_Lobes", new THREE.SphereGeometry(0.16, 20, 16), 0x9f1239, [-0.14, 0.16, 0.10]);
+        makePart("Stomach_Gastric_Body", new THREE.CapsuleGeometry(0.09, 0.14, 10, 16), 0xf59e0b, [0.14, 0.12, 0.08], [0, 0, 0.5]);
+        makePart("Left_Kidney_Renal_Cortex", new THREE.CapsuleGeometry(0.06, 0.09, 8, 14), 0x881337, [0.16, 0.0, -0.10]);
+        makePart("Right_Kidney_Renal_Cortex", new THREE.CapsuleGeometry(0.06, 0.09, 8, 14), 0x881337, [-0.16, -0.04, -0.10]);
+        makePart("Pelvic_Girdle", new THREE.TorusGeometry(0.24, 0.08, 14, 28), 0xdbeafe, [0, -0.25, 0], [Math.PI / 2, 0, 0]);
+        makePart("Vertebral_Column", new THREE.CylinderGeometry(0.06, 0.07, 1.15, 16), 0xf1f5f9, [0, 0.28, -0.16]);
+      } else {
+        makePart("Left_Ventricle_Myocardium", new THREE.SphereGeometry(0.36, 28, 22), 0xe11d48, [0.22, -0.18, 0.08]);
+        makePart("Right_Ventricle_Chamber", new THREE.SphereGeometry(0.32, 28, 22), 0xbe123c, [-0.22, -0.16, 0.12]);
+        makePart("Left_Atrium", new THREE.SphereGeometry(0.24, 24, 20), 0xf43f5e, [0.24, 0.26, -0.04]);
+        makePart("Right_Atrium", new THREE.SphereGeometry(0.25, 24, 20), 0x9f1239, [-0.26, 0.24, 0.04]);
+        makePart("Interventricular_Septum", new THREE.BoxGeometry(0.08, 0.56, 0.36), 0xfda4af, [0, -0.12, 0.04]);
+        makePart("Aortic_Arch", new THREE.TorusGeometry(0.24, 0.075, 16, 32, Math.PI * 1.15), 0xdc2626, [0.02, 0.48, 0]);
+        makePart("Superior_Vena_Cava", new THREE.CylinderGeometry(0.07, 0.08, 0.48, 18), 0x2563eb, [-0.34, 0.54, -0.02]);
+        makePart("Pulmonary_Trunk_Artery", new THREE.CylinderGeometry(0.07, 0.07, 0.44, 18), 0x3b82f6, [0.04, 0.38, 0.22], [0.2, 0, -0.45]);
+        makePart("Mitral_Bicuspid_Valve", new THREE.TorusGeometry(0.11, 0.025, 12, 24), 0xfef08a, [0.22, 0.06, 0.04], [Math.PI / 2, 0, 0]);
+        makePart("Tricuspid_Valve", new THREE.TorusGeometry(0.11, 0.025, 12, 24), 0xfde047, [-0.22, 0.06, 0.06], [Math.PI / 2, 0, 0]);
+      }
+      return group;
+    }
+
+    function applyMaterialStates() {
+      const planes = sliceAxis === "off" ? [] : [clipPlane];
+      partEntries.forEach((entry) => {
+        const mesh = entry.mesh;
+        const isSel = selectedEntry === entry;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        mats.forEach((mat) => {
+          if (!mat) return;
+          mat.clippingPlanes = planes;
+          mat.clipShadows = true;
+          mat.side = THREE.DoubleSide;
+          if (xrayEnabled && !isSel) {
+            mat.transparent = true;
+            mat.opacity = 0.22;
+            mat.depthWrite = false;
+          } else {
+            mat.transparent = entry.origTransparent;
+            mat.opacity = entry.origOpacity;
+            mat.depthWrite = true;
+          }
+          if (mat.emissive) {
+            if (isSel) {
+              mat.emissive.setHex(0x14b8a6);
+              mat.emissiveIntensity = 0.55;
+            } else {
+              mat.emissive.setHex(entry.origEmissiveHex);
+              mat.emissiveIntensity = entry.origEmissiveIntensity;
+            }
+          }
+          mat.needsUpdate = true;
         });
       });
+    }
 
-      var rotating = true;
-      var rotBtn = document.getElementById('bc-btn-rotate');
-      if (rotBtn && viewer) {
-        rotBtn.addEventListener('click', function () {
-          rotating = !rotating;
-          if (rotating) viewer.setAttribute('auto-rotate', '');
-          else viewer.removeAttribute('auto-rotate');
-          rotBtn.textContent = 'Auto-Rotate: ' + (rotating ? 'On' : 'Off');
+    function updateExplode() {
+      const factor = Number(explodeSlider.value) / 100;
+      explodeVal.textContent = explodeSlider.value + "%";
+      const spread = modelRadius * 1.15 * factor;
+      partEntries.forEach((entry) => {
+        entry.mesh.position.copy(entry.origPos).addScaledVector(entry.explodeDir, spread);
+      });
+    }
+
+    function updateSlicePlane() {
+      if (sliceAxis === "off") {
+        sliceSlider.disabled = true;
+        applyMaterialStates();
+        return;
+      }
+      sliceSlider.disabled = false;
+      const t = Number(sliceSlider.value) / 100;
+      const normal = new THREE.Vector3(
+        sliceAxis === "x" ? -1 : 0,
+        sliceAxis === "y" ? -1 : 0,
+        sliceAxis === "z" ? -1 : 0
+      );
+      const offset = t * (modelRadius * 1.15);
+      clipPlane.set(normal, offset);
+      applyMaterialStates();
+    }
+
+    function selectPart(entry) {
+      selectedEntry = entry;
+      if (entry) {
+        hudPartName.textContent = entry.label;
+        hudPartMeta.textContent = entry.parentName ? ("Group: " + entry.parentName) : "Anatomical sub-mesh";
+        partHud.hidden = false;
+      } else {
+        partHud.hidden = true;
+      }
+      applyMaterialStates();
+      renderPartsList();
+    }
+
+    function renderPartsList() {
+      const q = (partsSearchEl.value || "").trim().toLowerCase();
+      const visibleCount = partEntries.filter((e) => e.mesh.visible).length;
+      partsCountEl.textContent = String(partEntries.length);
+      partsVisStatEl.textContent = visibleCount + " / " + partEntries.length + " visible";
+
+      const filtered = q
+        ? partEntries.filter((e) => e.label.toLowerCase().includes(q))
+        : partEntries;
+
+      if (filtered.length === 0) {
+        partsListEl.innerHTML = "<div class=\"parts-empty\">No matching structures found.</div>";
+        return;
+      }
+
+      partsListEl.innerHTML = "";
+      filtered.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "part-row" + (selectedEntry === entry ? " is-selected" : "") + (!entry.mesh.visible ? " is-hidden-part" : "");
+
+        const nameBtn = document.createElement("button");
+        nameBtn.type = "button";
+        nameBtn.className = "part-name-btn";
+        nameBtn.textContent = entry.label;
+        nameBtn.addEventListener("click", () => {
+          if (!entry.mesh.visible) entry.mesh.visible = true;
+          selectPart(entry);
         });
-      }
 
-      var resetBtn = document.getElementById('bc-btn-reset');
-      if (resetBtn && viewer) {
-        resetBtn.addEventListener('click', function () {
-          viewer.cameraOrbit = 'auto auto auto';
-          viewer.fieldOfView = 'auto';
+        const visBtn = document.createElement("button");
+        visBtn.type = "button";
+        visBtn.className = "part-vis-btn";
+        visBtn.textContent = entry.mesh.visible ? "Hide" : "Show";
+        visBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          entry.mesh.visible = !entry.mesh.visible;
+          if (!entry.mesh.visible && selectedEntry === entry) {
+            selectedEntry = null;
+            partHud.hidden = true;
+          }
+          renderPartsList();
         });
-      }
 
-      var darkStage = true;
-      var bgBtn = document.getElementById('bc-btn-bg');
-      if (bgBtn && wrap) {
-        bgBtn.addEventListener('click', function () {
-          darkStage = !darkStage;
-          wrap.classList.toggle('bc-stage-dark', darkStage);
-          wrap.classList.toggle('bc-stage-light', !darkStage);
-          bgBtn.textContent = 'Stage: ' + (darkStage ? 'Dark' : 'Light');
+        row.appendChild(nameBtn);
+        row.appendChild(visBtn);
+        partsListEl.appendChild(row);
+      });
+    }
+
+    function mountSceneRoot(root) {
+      disposeCurrentModel();
+      currentRoot = root;
+      scene.add(root);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+      const scale = 2.0 / maxDim;
+      root.scale.setScalar(scale);
+      root.position.sub(center.multiplyScalar(scale));
+      root.updateMatrixWorld(true);
+
+      const normBox = new THREE.Box3().setFromObject(root);
+      const sphere = new THREE.Sphere();
+      normBox.getBoundingSphere(sphere);
+      modelCenter.copy(sphere.center);
+      modelRadius = Math.max(sphere.radius, 0.5);
+
+      let idx = 0;
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        if (Array.isArray(obj.material)) {
+          obj.material = obj.material.map((m) => m.clone());
+        } else if (obj.material) {
+          obj.material = obj.material.clone();
+        }
+        const firstMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        const mBox = new THREE.Box3().setFromObject(obj);
+        const mCenter = new THREE.Vector3();
+        mBox.getCenter(mCenter);
+        const dir = mCenter.clone().sub(modelCenter);
+        if (dir.lengthSq() < 0.0001) {
+          dir.set((idx % 3) - 1, ((idx + 1) % 3) - 1, ((idx + 2) % 3) - 1);
+        }
+        dir.normalize();
+
+        const entry = {
+          id: idx,
+          mesh: obj,
+          label: cleanMeshName(obj.name, idx),
+          parentName: obj.parent && obj.parent.name && obj.parent !== root ? cleanMeshName(obj.parent.name, idx) : "",
+          origPos: obj.position.clone(),
+          explodeDir: dir,
+          origTransparent: firstMat ? Boolean(firstMat.transparent) : false,
+          origOpacity: firstMat && typeof firstMat.opacity === "number" ? firstMat.opacity : 1,
+          origEmissiveHex: firstMat && firstMat.emissive ? firstMat.emissive.getHex() : 0x000000,
+          origEmissiveIntensity: firstMat && typeof firstMat.emissiveIntensity === "number" ? firstMat.emissiveIntensity : 0
+        };
+        obj.userData.partEntry = entry;
+        partEntries.push(entry);
+        idx += 1;
+      });
+
+      explodeSlider.value = "0";
+      explodeVal.textContent = "0%";
+      sliceAxis = "off";
+      sliceSlider.value = "100";
+      sliceSlider.disabled = true;
+      document.querySelectorAll(".axis-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.axis === "off");
+      });
+      xrayEnabled = false;
+      btnXray.textContent = "X-Ray Mode: Off";
+      btnXray.classList.remove("is-on");
+
+      resetCamera();
+      applyMaterialStates();
+      renderPartsList();
+    }
+
+    function resetCamera() {
+      camera.position.set(0, modelRadius * 0.25, modelRadius * 2.7);
+      controls.target.copy(modelCenter);
+      controls.update();
+    }
+
+    function updatePharmaPanel(meta) {
+      pharmaSystemEl.textContent = meta.system;
+      pharmaTitleEl.textContent = meta.name;
+      pharmaSummaryEl.textContent = meta.summary;
+      pharmaTargetsEl.innerHTML = meta.drugTargets.map((t) => "<li>" + t + "</li>").join("");
+      pharmaVivaEl.innerHTML = meta.vivaPoints.map((v) => "<li>" + v + "</li>").join("");
+    }
+
+    function loadModelById(id) {
+      const meta = models.find((m) => m.id === id) || models[0];
+      if (!meta) return;
+      document.querySelectorAll(".lab-pill").forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.modelId === meta.id);
+      });
+      updatePharmaPanel(meta);
+      showBanner("");
+      setLoading(true, "Loading " + meta.name + " from Cloudflare R2...");
+
+      gltfLoader.load(
+        meta.modelUrl,
+        (gltf) => {
+          mountSceneRoot(gltf.scene);
+          setLoading(false);
+          if (partEntries.length <= 1) {
+            showBanner("Single-mesh .glb loaded. Use MRI Cross-Section Slice to inspect inside, or upload a multi-part .glb for Split/Explode.");
+          }
+        },
+        (xhr) => {
+          if (xhr.total > 0) {
+            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            loaderText.textContent = "Downloading " + meta.fileName + " (" + pct + "%)...";
+          }
+        },
+        () => {
+          const demo = buildDemoMultiPartModel(meta);
+          mountSceneRoot(demo);
+          setLoading(false);
+          showBanner("Interactive Demo Mode: Upload " + meta.fileName + " to your Cloudflare R2 bucket (breakingconcept-models), or click \"+ Load Local .GLB\" to test your own file.");
+        }
+      );
+    }
+
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener("pointerup", (e) => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 6 || !currentRoot) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const visibleMeshes = partEntries.filter((p) => p.mesh.visible).map((p) => p.mesh);
+      const hits = raycaster.intersectObjects(visibleMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.partEntry) {
+        selectPart(hits[0].object.userData.partEntry);
+      } else {
+        selectPart(null);
+      }
+    });
+
+    explodeSlider.addEventListener("input", updateExplode);
+    sliceSlider.addEventListener("input", updateSlicePlane);
+
+    document.querySelectorAll(".axis-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sliceAxis = btn.dataset.axis || "off";
+        document.querySelectorAll(".axis-btn").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
         });
-      }
+        if (sliceAxis !== "off" && Number(sliceSlider.value) === 100) {
+          sliceSlider.value = "10";
+        }
+        updateSlicePlane();
+      });
+    });
 
-      function handleLocalFile(e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
-        localObjectUrl = URL.createObjectURL(file);
-        if (stageLabel) stageLabel.textContent = file.name + ' (Local Preview)';
-        showViewer(localObjectUrl, file.name);
-      }
-      var f1 = document.getElementById('bc-local-glb');
-      var f2 = document.getElementById('bc-local-glb-2');
-      if (f1) f1.addEventListener('change', handleLocalFile);
-      if (f2) f2.addEventListener('change', handleLocalFile);
+    btnXray.addEventListener("click", () => {
+      xrayEnabled = !xrayEnabled;
+      btnXray.textContent = "X-Ray Mode: " + (xrayEnabled ? "On" : "Off");
+      btnXray.classList.toggle("is-on", xrayEnabled);
+      applyMaterialStates();
+    });
 
-      loadOrgan(anatomyModels[0]);
-    })();
+    btnShowAll.addEventListener("click", () => {
+      partEntries.forEach((e) => { e.mesh.visible = true; });
+      explodeSlider.value = "0";
+      updateExplode();
+      renderPartsList();
+    });
+
+    btnAutoRotate.addEventListener("click", () => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 1.6;
+      btnAutoRotate.textContent = "Auto-Rotate: " + (controls.autoRotate ? "On" : "Off");
+      btnAutoRotate.classList.toggle("is-on", controls.autoRotate);
+    });
+
+    btnResetView.addEventListener("click", resetCamera);
+
+    btnPeelSelected.addEventListener("click", () => {
+      if (!selectedEntry) return;
+      selectedEntry.mesh.visible = false;
+      selectPart(null);
+    });
+
+    btnIsolateSelected.addEventListener("click", () => {
+      if (!selectedEntry) return;
+      partEntries.forEach((e) => {
+        e.mesh.visible = e === selectedEntry;
+      });
+      renderPartsList();
+    });
+
+    btnClearSelect.addEventListener("click", () => selectPart(null));
+
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        viewportShell.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    partsSearchEl.addEventListener("input", renderPartsList);
+
+    document.querySelectorAll(".lab-pill").forEach((pill) => {
+      pill.addEventListener("click", () => loadModelById(pill.dataset.modelId));
+    });
+
+    document.querySelectorAll(".insp-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".insp-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+        document.getElementById("paneParts").classList.toggle("is-active", target === "parts");
+        document.getElementById("panePharma").classList.toggle("is-active", target === "pharma");
+      });
+    });
+
+    localGlbInput.addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      setLoading(true, "Loading local file: " + file.name + "...");
+      showBanner("");
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          mountSceneRoot(gltf.scene);
+          setLoading(false);
+          showBanner("Local Preview Active: " + file.name + " (" + partEntries.length + " clickable structures detected)");
+          URL.revokeObjectURL(url);
+        },
+        undefined,
+        () => {
+          setLoading(false);
+          showBanner("Could not parse " + file.name + ". Please select a valid .glb file.");
+          URL.revokeObjectURL(url);
+        }
+      );
+    });
+
+    function onResize() {
+      const w = host.clientWidth;
+      const h = Math.max(host.clientHeight, 360);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener("resize", onResize);
+    document.addEventListener("fullscreenchange", () => setTimeout(onResize, 80));
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+    loadModelById("male-body");
   </script>
+
+  <style>
+    .lab-hero {
+      padding: 2.2rem 0 1.4rem;
+      background: radial-gradient(circle at 12% 10%, rgba(15, 118, 110, 0.14), transparent 45%),
+                  radial-gradient(circle at 88% 15%, rgba(67, 56, 202, 0.14), transparent 48%);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .lab-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .lab-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+      margin-bottom: 0.5rem;
+    }
+    .lab-hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.15;
+    }
+    .lab-sub {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted, #475569);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .lab-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+    .lab-upload-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      background: #4338ca;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .lab-upload-btn:hover { background: #3730a3; transform: translateY(-1px); }
+    .lab-upload-hint { font-size: 0.75rem; color: var(--muted, #64748b); }
+
+    .lab-selector-wrap {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+    .lab-selector-group { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .lab-group-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted, #64748b);
+    }
+    .lab-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .lab-pill {
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--surface, #ffffff);
+      color: var(--text, #0f172a);
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lab-pill:hover { border-color: #0f766e; color: #0f766e; }
+    .lab-pill.is-active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+
+    .lab-workspace-sec { padding: 1.5rem 0 3rem; }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .lab-upload-box { align-items: flex-start; }
+    }
+
+    .lab-viewport-shell {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      height: 540px;
+    }
+    .lab-viewport-shell:fullscreen { height: 100vh; border-radius: 0; }
+    .lab-canvas-host { width: 100%; height: 100%; cursor: grab; }
+    .lab-canvas-host:active { cursor: grabbing; }
+
+    .lab-status-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 110px;
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .lab-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(11, 18, 32, 0.82);
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .lab-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #14b8a6;
+      border-radius: 50%;
+      animation: labSpin 0.8s linear infinite;
+    }
+    @keyframes labSpin { to { transform: rotate(360deg); } }
+
+    .lab-hud {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 7;
+      max-width: 330px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .lab-hud-eyebrow { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; color: #2dd4bf; }
+    .lab-hud-title { font-size: 1.05rem; font-weight: 800; margin: 0.15rem 0 0.2rem; }
+    .lab-hud-meta { font-size: 0.76rem; color: #94a3b8; margin-bottom: 0.65rem; }
+    .lab-hud-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .hud-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      padding: 0.32rem 0.65rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud-btn:hover { background: #334155; }
+    .hud-btn-warn { background: #be123c; border-color: #e11d48; }
+    .hud-btn-warn:hover { background: #9f1239; }
+
+    .lab-canvas-corner { position: absolute; top: 12px; right: 12px; z-index: 7; }
+    .corner-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lab-controls-panel {
+      margin-top: 0.9rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+    }
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-bottom: 0.95rem;
+    }
+    @media (max-width: 640px) { .ctrl-row { grid-template-columns: 1fr; } }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .ctrl-block input[type="range"] { width: 100%; accent-color: #0f766e; cursor: pointer; }
+    .slice-axes { display: flex; gap: 0.25rem; }
+    .axis-btn {
+      border: 1px solid var(--border, #cbd5e1);
+      background: transparent;
+      color: inherit;
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .axis-btn.is-active { background: #4338ca; border-color: #4338ca; color: #ffffff; }
+
+    .ctrl-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .act-btn {
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--bg, #f8fafc);
+      color: var(--text, #0f172a);
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .act-btn:hover { border-color: #0f766e; color: #0f766e; }
+    .act-btn.is-on { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+
+    .lab-inspector-col {
+      border-radius: 16px;
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 675px;
+    }
+    .insp-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .insp-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted, #64748b);
+      padding: 0.85rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .insp-tab.is-active {
+      color: #0f766e;
+      border-bottom-color: #0f766e;
+      background: rgba(15, 118, 110, 0.05);
+    }
+    .insp-pane { display: none; padding: 0.95rem; overflow-y: auto; flex: 1; }
+    .insp-pane.is-active { display: flex; flex-direction: column; }
+
+    .parts-search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .parts-search-row input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--bg, #f8fafc);
+      color: var(--text, #0f172a);
+      font-size: 0.85rem;
+    }
+    .parts-vis-stat { font-size: 0.74rem; color: var(--muted, #64748b); font-weight: 600; }
+    .parts-list { display: flex; flex-direction: column; gap: 0.38rem; }
+    .parts-empty { font-size: 0.84rem; color: var(--muted, #64748b); padding: 1rem 0; text-align: center; }
+    .part-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 9px;
+      border: 1px solid var(--border, #e2e8f0);
+      transition: background 0.12s ease;
+    }
+    .part-row.is-selected { border-color: #0f766e; background: rgba(15, 118, 110, 0.1); }
+    .part-row.is-hidden-part { opacity: 0.5; }
+    .part-name-btn {
+      border: none;
+      background: transparent;
+      color: var(--text, #0f172a);
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+    .part-vis-btn {
+      border: 1px solid var(--border, #cbd5e1);
+      background: transparent;
+      color: var(--muted, #475569);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pharma-sys {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #4338ca;
+      letter-spacing: 0.05em;
+    }
+    .pharma-head h2 { margin: 0.2rem 0 0.4rem; font-size: 1.25rem; }
+    .pharma-head p { margin: 0 0 1rem; font-size: 0.86rem; color: var(--muted, #475569); line-height: 1.5; }
+    .pharma-block { margin-bottom: 1rem; }
+    .pharma-block h3 { font-size: 0.84rem; margin: 0 0 0.45rem; color: #0f766e; }
+    .pharma-block ul { margin: 0; padding-left: 1.1rem; font-size: 0.83rem; line-height: 1.55; }
+    .pharma-block li { margin-bottom: 0.35rem; }
+
+    .lab-attribution {
+      margin: 1.2rem 0 0;
+      font-size: 0.76rem;
+      color: var(--muted, #64748b);
+      text-align: center;
+    }
+  </style>
 </BaseLayout>

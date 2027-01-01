@@ -1,125 +1,187 @@
 export interface AnatomyModel {
   id: string;
   name: string;
+  category: "body" | "organ";
   system: string;
-  course: string;
+  fileName: string;
   modelUrl: string;
   summary: string;
   drugTargets: string[];
   vivaPoints: string[];
 }
 
-export const anatomyModels: AnatomyModel[] = [
+export const R2_BASE_URL = "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev";
+
+export const ANATOMY_MODELS: AnatomyModel[] = [
   {
-    id: 'heart',
-    name: 'Human Heart',
-    system: 'Cardiovascular',
-    course: 'HAP-I (BP101T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/heart.glb',
-    summary: 'Four-chambered muscular pump driving pulmonary and systemic circulation via the SA-AV conduction system.',
-    drugTargets: ['Beta-1 Adrenoceptors', 'L-Type Ca2+ Channels', 'Na+/K+ ATPase (Digoxin)', 'If Funny Channels'],
+    id: "male-body",
+    name: "Full Male Body",
+    category: "body",
+    system: "Whole-Body Multi-System Atlas",
+    fileName: "male-body.glb",
+    modelUrl: R2_BASE_URL + "/male-body.glb",
+    summary: "Complete male anatomical assembly. Use Split/Explode, Peel, and X-Ray to inspect deep organs, vasculature, and skeletal landmarks.",
+    drugTargets: [
+      "Autonomic Nervous System: Alpha-1/2, Beta-1/2, Muscarinic (M1-M3)",
+      "Cardiovascular & Renal Axis: RAAS (ACE, AT1), Na+/K+-ATPase",
+      "Endocrine Axis: HPG axis, Insulin receptors, Thyroid hormone receptors"
+    ],
     vivaPoints: [
-      'SA node (right atrium) is the natural pacemaker firing at 70-80 bpm.',
-      'Left ventricular wall is ~3x thicker than right ventricle to overcome systemic resistance.',
-      'First heart sound (S1 Lub) = AV valve closure; S2 (Dub) = semilunar valve closure.'
+      "Volume of distribution (Vd) is higher for lipophilic drugs in adipose-rich compartments.",
+      "First-pass hepatic metabolism occurs via the portal vein before systemic circulation.",
+      "Blood-brain barrier tight junctions restrict polar and ionized molecules."
     ]
   },
   {
-    id: 'brain',
-    name: 'Human Brain',
-    system: 'Nervous System',
-    course: 'HAP-II (BP201T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/brain.glb',
-    summary: 'Central command center protected by the Blood-Brain Barrier (BBB), meninges, and cerebrospinal fluid.',
-    drugTargets: ['GABA-A Receptors', 'D2 Dopamine Receptors', '5-HT / SERT', 'Mu Opioid Receptors'],
+    id: "female-body",
+    name: "Full Female Body",
+    category: "body",
+    system: "Whole-Body Multi-System Atlas",
+    fileName: "female-body.glb",
+    modelUrl: R2_BASE_URL + "/female-body.glb",
+    summary: "Complete female anatomical assembly for exploring multi-system organ topography, pelvic anatomy, and pharmacokinetic compartments.",
+    drugTargets: [
+      "Endocrine & Reproductive: Estrogen (ER-alpha/beta), Progesterone, GnRH",
+      "Bone Remodeling: RANKL, Osteoclasts (Bisphosphonates, SERMs)",
+      "Uterine Smooth Muscle: Oxytocin receptors, Beta-2 tocolytics, Prostaglandins"
+    ],
     vivaPoints: [
-      'Tight junctions of cerebral capillaries form the BBB; only lipophilic/carrier-mediated drugs cross easily.',
-      'Substantia nigra dopamine loss causes Parkinsonism (treated with Levodopa + Carbidopa).',
-      'CTZ (area postrema) lies outside the BBB and triggers vomiting via 5-HT3 and D2 receptors.'
+      "Pregnancy alters GFR (increases up to 50%), plasma volume, and CYP enzyme activity.",
+      "SERMs (Tamoxifen, Raloxifene) show tissue-selective agonist/antagonist activity.",
+      "Teratogenicity risk is highest during organogenesis (weeks 3 to 8 of gestation)."
     ]
   },
   {
-    id: 'kidney',
-    name: 'Kidney & Nephron',
-    system: 'Renal System',
-    course: 'HAP-II (BP201T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/kidney.glb',
-    summary: 'Primary organ of blood filtration (~125 mL/min GFR), electrolyte balance, RAAS activation, and drug excretion.',
-    drugTargets: ['NKCC2 (Loop Diuretics)', 'NCC (Thiazides)', 'SGLT2 (Gliflozins)', 'Aldosterone / ENaC'],
+    id: "heart",
+    name: "Heart",
+    category: "organ",
+    system: "Cardiovascular System",
+    fileName: "heart.glb",
+    modelUrl: R2_BASE_URL + "/heart.glb",
+    summary: "Four-chambered muscular pump. Split chambers or apply MRI slice to inspect valves, septum, myocardium, and great vessels.",
+    drugTargets: [
+      "SA/AV Node & Myocardium: Beta-1 adrenergic receptors (Metoprolol, Atenolol)",
+      "Cardiac Myocytes: Na+/K+-ATPase pump (Digoxin positive inotropy)",
+      "Ion Channels: Voltage-gated Na+, Ca2+ (L-type), and K+ channels (Antiarrhythmics)"
+    ],
     vivaPoints: [
-      'Each kidney contains ~1 million nephrons; ~65% of Na+ and water is reabsorbed in the PCT.',
-      'JG apparatus secretes Renin in response to low BP, low NaCl at macula densa, or Beta-1 stimulation.',
-      'Alkalinizing urine (NaHCO3) speeds excretion of weak acids like aspirin and phenobarbital.'
+      "Digoxin inhibits Na+/K+-ATPase, raising intracellular Ca2+ via NCX.",
+      "Class I antiarrhythmics block fast Na+ channels (Phase 0 depolarization).",
+      "Nitroglycerin primarily reduces preload via venodilation (NO -> cGMP)."
     ]
   },
   {
-    id: 'lungs',
-    name: 'Lungs & Airways',
-    system: 'Respiratory',
-    course: 'HAP-II (BP201T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/lungs.glb',
-    summary: 'Gas-exchange alveoli (~300 million) and smooth-muscle bronchioles regulated by sympathetic and parasympathetic tone.',
-    drugTargets: ['Beta-2 Receptors (Salbutamol)', 'M3 Muscarinic (Ipratropium)', 'CysLT1 (Montelukast)', 'H1 Histamine'],
+    id: "brain",
+    name: "Brain",
+    category: "organ",
+    system: "Central Nervous System",
+    fileName: "brain.glb",
+    modelUrl: R2_BASE_URL + "/brain.glb",
+    summary: "Cerebral hemispheres, brainstem, and deep subcortical nuclei. Slice along sagittal or axial planes to inspect internal structures.",
+    drugTargets: [
+      "GABA-A Receptor Cl- Channel: Benzodiazepines (frequency) vs Barbiturates (duration)",
+      "Dopamine D2 Receptors: Nigrostriatal (Parkinsonism) & Mesolimbic (Antipsychotics)",
+      "Serotonin (5-HT) & NE Transporters: SSRIs (Fluoxetine), SNRIs (Venlafaxine)"
+    ],
     vivaPoints: [
-      'Type II pneumocytes secrete pulmonary surfactant (DPPC) to reduce alveolar surface tension.',
-      'Right lung has 3 lobes; left lung has 2 lobes and the cardiac notch.',
-      'Normal adult tidal volume is ~500 mL; vital capacity is ~4600 mL.'
+      "Carbidopa inhibits peripheral DDC so Levodopa crosses the BBB intact.",
+      "D2 blockade in the tuberoinfundibular pathway causes hyperprolactinemia.",
+      "Phenytoin follows zero-order (saturation) kinetics at therapeutic doses."
     ]
   },
   {
-    id: 'liver',
-    name: 'Human Liver',
-    system: 'Metabolic & GI',
-    course: 'HAP-II (BP201T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/liver.glb',
-    summary: 'Largest internal organ and main site of Phase I (CYP450) and Phase II (conjugation) first-pass drug metabolism.',
-    drugTargets: ['CYP3A4 / CYP2D6', 'HMG-CoA Reductase (Statins)', 'VKORC1 (Warfarin)', 'AMPK (Metformin)'],
+    id: "kidney",
+    name: "Kidney",
+    category: "organ",
+    system: "Renal System",
+    fileName: "kidney.glb",
+    modelUrl: R2_BASE_URL + "/kidney.glb",
+    summary: "Cortex, renal pyramids, pelvis, and vasculature. Cutaway view highlights nephron site-specific diuretic targets.",
+    drugTargets: [
+      "Thick Ascending Loop of Henle: Na+-K+-2Cl- cotransporter (Furosemide)",
+      "Early Distal Convoluted Tubule: Na+-Cl- symporter (Hydrochlorothiazide)",
+      "Collecting Duct: ENaC (Amiloride) & Aldosterone receptor (Spironolactone)"
+    ],
     vivaPoints: [
-      'Hepatic portal vein delivers absorbed oral drugs directly to hepatocytes (First-Pass Effect).',
-      'CYP3A4 metabolizes nearly 50% of all clinically used drugs.',
-      'Glucuronidation (UGT) is the most common Phase II conjugation reaction.'
+      "Loop diuretics are high-ceiling and cause hypokalemia, hypocalcemia, and ototoxicity.",
+      "Thiazides decrease urinary Ca2+ excretion (useful in calcium kidney stones).",
+      "ACE inhibitors dilate the efferent arteriole, lowering intraglomerular pressure."
     ]
   },
   {
-    id: 'stomach',
-    name: 'Stomach & GI',
-    system: 'Digestive',
-    course: 'HAP-II (BP201T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/stomach.glb',
-    summary: 'Acid-secreting gastric mucosa and high-surface-area intestinal villi governing oral drug dissolution and absorption.',
-    drugTargets: ['H+/K+ ATPase (PPIs)', 'H2 Receptors (Famotidine)', 'M1 Muscarinic', '5-HT3 / D2'],
+    id: "lungs",
+    name: "Lungs",
+    category: "organ",
+    system: "Respiratory System",
+    fileName: "lungs.glb",
+    modelUrl: R2_BASE_URL + "/lungs.glb",
+    summary: "Tracheobronchial tree and pulmonary lobes. Inspect airway branching where bronchodilators and inhaled steroids act.",
+    drugTargets: [
+      "Bronchial Smooth Muscle: Beta-2 receptors (Salbutamol, Formoterol)",
+      "Airway Parasympathetic Tone: M3 muscarinic receptors (Ipratropium, Tiotropium)",
+      "Inflammatory Cascade: CysLT1 receptors (Montelukast) & Glucocorticoid receptors"
+    ],
     vivaPoints: [
-      'Parietal cells secrete HCl and Intrinsic Factor (essential for Vitamin B12 absorption).',
-      'Chief cells secrete pepsinogen; mucus neck cells protect epithelium via PGE2.',
-      'Small intestine absorbs most oral drugs (weak acids and weak bases) due to massive villi surface area.'
+      "Beta-2 agonists increase cAMP via Gs protein to relax bronchial smooth muscle.",
+      "Rinse mouth after inhaled corticosteroids (Budesonide) to prevent oral candidiasis.",
+      "Theophylline inhibits PDE and antagonizes adenosine receptors (narrow therapeutic index)."
     ]
   },
   {
-    id: 'eye',
-    name: 'Human Eye',
-    system: 'Special Senses',
-    course: 'HAP-I (BP101T)',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/eye.glb',
-    summary: 'Optical sensory organ with aqueous humor dynamics regulated by ciliary body secretion and trabecular outflow.',
-    drugTargets: ['PGF2-alpha (Latanoprost)', 'Beta-Blockers (Timolol)', 'M3 Agonists (Pilocarpine)', 'Carbonic Anhydrase'],
+    id: "liver",
+    name: "Liver",
+    category: "organ",
+    system: "Hepatobiliary System",
+    fileName: "liver.glb",
+    modelUrl: R2_BASE_URL + "/liver.glb",
+    summary: "Primary site of Phase I/II biotransformation, bile synthesis, and lipid regulation.",
+    drugTargets: [
+      "Hepatocyte Cholesterol Synthesis: HMG-CoA reductase (Atorvastatin, Rosuvastatin)",
+      "CYP450 Superfamily: CYP3A4, CYP2D6, CYP2C9 (Inducers vs Inhibitors)",
+      "Hepatic Gluconeogenesis: AMPK activation (Metformin)"
+    ],
     vivaPoints: [
-      'Normal intraocular pressure (IOP) is 10-21 mmHg; elevation damages the optic nerve (Glaucoma).',
-      'M3 activation contracts sphincter pupillae (miosis); Alpha-1 contracts radial muscle (mydriasis).',
-      'Fovea centralis contains only cones and provides sharpest visual acuity.'
+      "Paracetamol overdose depletes glutathione, accumulating toxic NAPQI (antidote: NAC).",
+      "Rifampicin, Phenytoin, and Carbamazepine are potent CYP450 enzyme inducers.",
+      "Phase II glucuronidation is catalyzed by UGT enzymes in the smooth ER."
     ]
   },
   {
-    id: 'body',
-    name: 'Full Human Body',
-    system: 'Systemic Overview',
-    course: 'HAP-I & II',
-    modelUrl: 'https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/human-body.glb',
-    summary: 'Complete anatomical reference showing spatial relationships across skeletal, muscular, and visceral organ systems.',
-    drugTargets: ['Volume of Distribution (Vd)', 'Plasma Protein Binding', 'Tissue Perfusion', 'ADME Pathways'],
+    id: "stomach",
+    name: "Stomach",
+    category: "organ",
+    system: "Gastrointestinal System",
+    fileName: "stomach.glb",
+    modelUrl: R2_BASE_URL + "/stomach.glb",
+    summary: "Fundus, body, antrum, and pylorus. Key site of parietal cell acid secretion and gastric drug absorption.",
+    drugTargets: [
+      "Parietal Cell Apical Membrane: H+/K+-ATPase proton pump (Omeprazole, Pantoprazole)",
+      "Parietal Cell Basolateral Membrane: H2 receptors (Famotidine) & M3 receptors",
+      "Mucosal Defense: Prostaglandin E1 analog (Misoprostol) & Sucralfate barrier"
+    ],
     vivaPoints: [
-      'Total body water is ~60% of adult body weight (~42 L in a 70 kg adult).',
-      'Anatomical position: standing erect, facing forward, palms facing anteriorly.',
-      'Homeostasis relies mainly on negative feedback loops (e.g. baroreceptor reflex, insulin-glucose).'
+      "PPIs are prodrugs requiring acidic canaliculi activation; take 30-60 min before meals.",
+      "Weak acids (Aspirin) remain unionized in acidic gastric pH, favoring absorption.",
+      "Triple therapy for H. pylori combines a PPI with Clarithromycin and Amoxicillin."
+    ]
+  },
+  {
+    id: "eye",
+    name: "Eye",
+    category: "organ",
+    system: "Ocular System",
+    fileName: "eye.glb",
+    modelUrl: R2_BASE_URL + "/eye.glb",
+    summary: "Cornea, iris, lens, ciliary body, and retina. Explore anterior chamber aqueous humor dynamics and glaucoma pharmacology.",
+    drugTargets: [
+      "Uveoscleral Outflow: Prostaglandin F2-alpha receptors (Latanoprost)",
+      "Aqueous Humor Secretion: Beta-2 (Timolol) & Carbonic Anhydrase (Dorzolamide)",
+      "Pupillary Sphincter & Ciliary Muscle: M3 (Pilocarpine miosis; Atropine cycloplegia)"
+    ],
+    vivaPoints: [
+      "Latanoprost is first-line for open-angle glaucoma; side effect: iris hyperpigmentation.",
+      "Pilocarpine contracts ciliary muscle, opening the trabecular meshwork.",
+      "Atropine is contraindicated in narrow-angle (angle-closure) glaucoma."
     ]
   }
 ];
