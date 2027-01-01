@@ -8,11 +8,20 @@ const conceptCategories = [
   'Nutraceuticals',
   'Pharma Industry'
 ];
-const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
+const semTiles = [
+  { n: 1, yr: 'Year 1', focus: 'Anatomy & Pharmaceutics' },
+  { n: 2, yr: 'Year 1', focus: 'Organic & Biochemistry' },
+  { n: 3, yr: 'Year 2', focus: 'Microbiology & Engg' },
+  { n: 4, yr: 'Year 2', focus: 'Pharmacology & Med Chem I' },
+  { n: 5, yr: 'Year 3', focus: 'Industrial & Pharmacology II' },
+  { n: 6, yr: 'Year 3', focus: 'Biopharmaceutics & QA' },
+  { n: 7, yr: 'Year 4', focus: 'Instrumental & NDDS' },
+  { n: 8, yr: 'Year 4', focus: 'Biostats & Electives' }
+];
 ---
 <BaseLayout
-  title="BreakingConcept | Pharmacy Science, B.Pharm Notes & GPAT Prep"
-  description="Clear, mechanism-first B.Pharm study notes, Concept Library guides, Practicals & Viva prep, and concise pharmacy eBooks."
+  title="BreakingConcept | Pharmacy Learning Hub, B.Pharm Notes & GPAT Prep"
+  description="Interactive pharmacy learning hub: daily MOA & GPAT active recall, PCI B.Pharm Sem 1-8 notes, Concept Library, Practicals & eBooks."
 >
   <section class="bc-hero-band">
     <div class="bc-container">
@@ -20,55 +29,62 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
         <div>
           <div class="bc-eyebrow">
             <span class="bc-dot" aria-hidden="true"></span>
-            B.Pharm &middot; GPAT &middot; Pharmacy Science
+            Pharmacy Learning Hub &middot; B.Pharm &amp; GPAT
           </div>
           <h1 class="bc-hero-title">
             Understand the <span>Mechanism.</span><br />
             Master the Exam.
           </h1>
           <p class="bc-hero-sub">
-            Textbook-grade B.Pharm semester notes, visual pharmacology breakdowns, practical viva guides, and focused revision eBooks &mdash; built for fast, distraction-free study.
+            Built as a modern learning hub for pharmacy students &mdash; combining visual drug mechanisms, daily GPAT active recall, structured PCI semester notes, and lab viva prep.
           </p>
           <div class="bc-hero-actions">
-            <a href="/bpharm/" class="bc-btn-solid">Explore B.Pharm Notes &#8594;</a>
+            <a href="/bpharm/" class="bc-btn-solid">Explore B.Pharm Hub &#8594;</a>
             <a href="/concepts/" class="bc-btn-outline">Concept Library</a>
           </div>
           <div class="bc-stat-pills">
+            <span class="bc-stat-pill">60-Day Daily Deck</span>
             <span class="bc-stat-pill">PCI Sem 1&ndash;8</span>
-            <span class="bc-stat-pill">Mechanism-First</span>
-            <span class="bc-stat-pill">4G Mobile Fast</span>
+            <span class="bc-stat-pill">Active Recall</span>
           </div>
         </div>
-        <div class="bc-widget" aria-label="Interactive Study Preview">
+        <div class="bc-widget" aria-label="Daily Learning Deck">
           <div class="bc-widget-tabs" role="tablist">
             <button class="bc-wtab" role="tab" aria-selected="true" data-tab="moa">MOA Flow</button>
             <button class="bc-wtab" role="tab" aria-selected="false" data-tab="sem">Sem Map</button>
             <button class="bc-wtab" role="tab" aria-selected="false" data-tab="quiz">GPAT Check</button>
           </div>
           <div class="bc-wpanel bc-active" data-panel="moa">
-            <div class="bc-wlabel">Interactive Mechanism Card</div>
-            <h2 class="bc-wtitle">How Loop Diuretics Work (Furosemide)</h2>
+            <div class="bc-wmeta">
+              <span class="bc-wlabel" id="bc-moa-day">Daily Mechanism &middot; 1/60</span>
+              <div class="bc-wcontrols">
+                <button type="button" class="bc-mini-btn" id="bc-moa-next">Next &#8594;</button>
+              </div>
+            </div>
+            <h2 class="bc-wtitle" id="bc-moa-title">Loop Diuretics (Furosemide)</h2>
             <div class="bc-steps">
               <div class="bc-step bc-step-on">
                 <div class="bc-step-num">1</div>
-                <div><strong>Target Site</strong><p>Thick ascending limb of Loop of Henle</p></div>
+                <div><strong>Target Site</strong><p id="bc-moa-s1">Thick ascending limb of Loop of Henle</p></div>
               </div>
               <div class="bc-step">
                 <div class="bc-step-num">2</div>
-                <div><strong>Molecular Block</strong><p>Inhibits Na&#8314;-K&#8314;-2Cl&#8315; (NKCC2) cotransporter</p></div>
+                <div><strong>Molecular Block</strong><p id="bc-moa-s2">Blocks Na+-K+-2Cl- (NKCC2) cotransporter</p></div>
               </div>
               <div class="bc-step">
                 <div class="bc-step-num">3</div>
-                <div><strong>Clinical Outcome</strong><p>High-ceiling diuresis + reduced medullary gradient</p></div>
+                <div><strong>Clinical Outcome</strong><p id="bc-moa-s3">High-ceiling diuresis + reduced medullary gradient</p></div>
               </div>
             </div>
           </div>
           <div class="bc-wpanel" data-panel="sem">
-            <div class="bc-wlabel">PCI Curriculum Navigator</div>
+            <div class="bc-wmeta">
+              <span class="bc-wlabel">PCI Curriculum Navigator</span>
+            </div>
             <h2 class="bc-wtitle">Pick a B.Pharm Semester</h2>
             <div class="bc-sem-pills">
-              {semesters.map((s) => (
-                <button type="button" class={s === 1 ? "bc-spill bc-on" : "bc-spill"} data-sem={s}>Sem {s}</button>
+              {semTiles.map((s) => (
+                <button type="button" class={s.n === 1 ? "bc-spill bc-on" : "bc-spill"} data-sem={s.n}>Sem {s.n}</button>
               ))}
             </div>
             <div class="bc-sem-preview" id="bc-sem-box">
@@ -78,13 +94,15 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
             </div>
           </div>
           <div class="bc-wpanel" data-panel="quiz">
-            <div class="bc-wlabel">1-Tap Active Recall</div>
-            <h2 class="bc-wtitle">Which receptor mediates bronchoconstriction in asthma?</h2>
-            <div class="bc-qopts">
-              <button type="button" class="bc-qopt" data-ok="false">A. Beta-2 adrenergic receptor</button>
-              <button type="button" class="bc-qopt" data-ok="true">B. M3 muscarinic receptor</button>
-              <button type="button" class="bc-qopt" data-ok="false">C. Alpha-1 adrenergic receptor</button>
+            <div class="bc-wmeta">
+              <span class="bc-wlabel" id="bc-q-day">Daily GPAT &middot; 1/60</span>
+              <div class="bc-wcontrols">
+                <span class="bc-streak" id="bc-streak">Streak: 0</span>
+                <button type="button" class="bc-mini-btn" id="bc-q-next">Next &#8594;</button>
+              </div>
             </div>
+            <h2 class="bc-wtitle" id="bc-q-title">Which receptor mediates bronchoconstriction in asthma?</h2>
+            <div class="bc-qopts" id="bc-qopts"></div>
             <div class="bc-qfeedback" id="bc-qfeedback">Tap an option to check your answer.</div>
           </div>
         </div>
@@ -94,35 +112,39 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
   <section class="bc-main-band">
     <div class="bc-container">
       <div class="bc-section-head">
-        <h2>Study Architecture</h2>
-        <p>Jump straight into your semester syllabus, core mechanisms, lab practicals, or revision eBooks.</p>
+        <h2>Learning Hub</h2>
+        <p>Clean, structured study spaces designed for quick revision and deep conceptual mastery.</p>
       </div>
       <div class="bc-bento">
         <article class="bc-bcard bc-theme-teal bc-span-7">
           <div>
             <div class="bc-bcard-kicker">PCI Syllabus &middot; Semesters 1 to 8</div>
             <h3>B.Pharm Semester Notes</h3>
-            <p>Structured theory chapters and exam-ready answers organized semester by semester so you spend time learning, not hunting through folders.</p>
+            <p>Jump straight into your semester syllabus with structured theory chapters and exam-focused answers.</p>
           </div>
-          <div class="bc-chip-grid">
-            {semesters.map((s) => (
-              <a class="bc-chip" href={"/bpharm/#sem-" + s}>Sem {s}</a>
+          <div class="bc-sem-grid">
+            {semTiles.map((s) => (
+              <a class="bc-sem-tile" href={"/bpharm/#sem-" + s.n}>
+                <span class="bc-sem-yr">{s.yr}</span>
+                <span class="bc-sem-name">Sem {s.n}</span>
+                <span class="bc-sem-focus">{s.focus}</span>
+              </a>
             ))}
           </div>
-          <a class="bc-bcard-link" href="/bpharm/">Browse all semesters &#8594;</a>
+          <a class="bc-bcard-link" href="/bpharm/">Open Full B.Pharm Hub &#8594;</a>
         </article>
         <article class="bc-bcard bc-theme-indigo bc-span-5">
           <div>
-            <div class="bc-bcard-kicker">Core Science Tracks</div>
+            <div class="bc-bcard-kicker">6 Core Science Tracks</div>
             <h3>Concept Library</h3>
-            <p>Deep-dive explainers covering how drugs act, why reactions happen, and how the pharma industry operates.</p>
+            <p>Mechanism-first explainers covering pharmacology, drug classes, GMP safety, and how the human body responds.</p>
           </div>
-          <div class="bc-chip-grid">
+          <div class="bc-track-grid">
             {conceptCategories.map((cat) => (
-              <a class="bc-chip" href="/concepts/">{cat}</a>
+              <a class="bc-track-tile" href="/concepts/"><span>{cat}</span><span>&#8594;</span></a>
             ))}
           </div>
-          <a class="bc-bcard-link" href="/concepts/">Open Concept Library &#8594;</a>
+          <a class="bc-bcard-link" href="/concepts/">Explore Concept Library &#8594;</a>
         </article>
         <article class="bc-bcard bc-theme-amber bc-span-6">
           <div>
@@ -183,18 +205,67 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
           }
         });
       });
-      var qopts = document.querySelectorAll('.bc-qopt');
-      var qfb = document.getElementById('bc-qfeedback');
-      qopts.forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          qopts.forEach(function (x) { x.classList.remove('bc-correct', 'bc-wrong'); });
-          var ok = opt.getAttribute('data-ok') === 'true';
-          opt.classList.add(ok ? 'bc-correct' : 'bc-wrong');
-          if (qfb) {
-            qfb.textContent = ok ? 'Correct! M3 muscarinic activation increases IP3/DAG and contracts bronchial smooth muscle.' : 'Not quite. Beta-2 causes bronchodilation; M3 muscarinic receptors mediate bronchoconstriction.';
-          }
+      var dayIndex = Math.floor(Date.now() / 86400000);
+      var streakKey = "bc_gpat_streak";
+      var streakVal = parseInt(localStorage.getItem(streakKey) || "0", 10) || 0;
+      var streakEl = document.getElementById('bc-streak');
+      if (streakEl) streakEl.textContent = "Streak: " + streakVal;
+      fetch('/daily-bank.json').then(function (r) { return r.json(); }).then(function (bank) {
+        var moas = bank.moas || [];
+        var mcqs = bank.mcqs || [];
+        var moaIdx = dayIndex % moas.length;
+        var qIdx = (dayIndex + 17) % mcqs.length;
+        function renderMoa() {
+          var m = moas[moaIdx];
+          if (!m) return;
+          document.getElementById('bc-moa-day').textContent = 'Daily Mechanism (' + (moaIdx + 1) + '/' + moas.length + ')';
+          document.getElementById('bc-moa-title').textContent = m[0];
+          document.getElementById('bc-moa-s1').textContent = m[1];
+          document.getElementById('bc-moa-s2').textContent = m[2];
+          document.getElementById('bc-moa-s3').textContent = m[3];
+        }
+        function renderQ() {
+          var q = mcqs[qIdx];
+          if (!q) return;
+          document.getElementById('bc-q-day').textContent = 'Daily GPAT (' + (qIdx + 1) + '/' + mcqs.length + ')';
+          document.getElementById('bc-q-title').textContent = q[0];
+          var wrap = document.getElementById('bc-qopts');
+          var fb = document.getElementById('bc-qfeedback');
+          fb.textContent = 'Tap an option to check your answer.';
+          var labels = ["A. ", "B. ", "C. "];
+          var answered = false;
+          wrap.innerHTML = '';
+          [q[1], q[2], q[3]].forEach(function (txt, i) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bc-qopt';
+            btn.textContent = labels[i] + txt;
+            btn.addEventListener('click', function () {
+              wrap.querySelectorAll('.bc-qopt').forEach(function (x) { x.classList.remove('bc-correct', 'bc-wrong'); });
+              var ok = i === q[4];
+              btn.classList.add(ok ? 'bc-correct' : 'bc-wrong');
+              fb.textContent = (ok ? "Correct! " : "Not quite. ") + q[5];
+              if (!answered) {
+                answered = true;
+                streakVal = ok ? streakVal + 1 : 0;
+                localStorage.setItem(streakKey, String(streakVal));
+                if (streakEl) streakEl.textContent = "Streak: " + streakVal;
+              }
+            });
+            wrap.appendChild(btn);
+          });
+        }
+        document.getElementById('bc-moa-next').addEventListener('click', function () {
+          moaIdx = (moaIdx + 1) % moas.length;
+          renderMoa();
         });
-      });
+        document.getElementById('bc-q-next').addEventListener('click', function () {
+          qIdx = (qIdx + 1) % mcqs.length;
+          renderQ();
+        });
+        renderMoa();
+        renderQ();
+      }).catch(function () {});
     })();
   </script>
 </BaseLayout>

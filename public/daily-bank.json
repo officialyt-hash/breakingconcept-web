@@ -1,0 +1,846 @@
+{
+  "moas": [
+    [
+      "Loop Diuretics (Furosemide)",
+      "Thick ascending limb of Loop of Henle",
+      "Blocks Na+-K+-2Cl- (NKCC2) cotransporter",
+      "High-ceiling diuresis + reduced medullary gradient"
+    ],
+    [
+      "Proton Pump Inhibitors (Omeprazole)",
+      "Gastric parietal cell canaliculi",
+      "Irreversibly inhibits H+/K+ ATPase pump",
+      "Profound >90% acid suppression for 24+ hours"
+    ],
+    [
+      "Statins (Atorvastatin)",
+      "Hepatocyte endoplasmic reticulum",
+      "Competitively inhibits HMG-CoA reductase",
+      "Upregulates LDL receptors and lowers serum LDL"
+    ],
+    [
+      "ACE Inhibitors (Enalapril)",
+      "Vascular endothelium & kidney",
+      "Inhibits Angiotensin Converting Enzyme",
+      "Lowers Ang II + raises bradykinin -> vasodilation"
+    ],
+    [
+      "Beta-1 Blockers (Metoprolol)",
+      "Cardiac SA/AV node & JG cells",
+      "Selectively blocks Beta-1 receptors",
+      "Reduces heart rate, contractility, and renin"
+    ],
+    [
+      "Thiazides (Hydrochlorothiazide)",
+      "Early distal convoluted tubule",
+      "Inhibits Na+-Cl- (NCC) symporter",
+      "Moderate diuresis + decreases urinary Ca2+"
+    ],
+    [
+      "Potassium-Sparing (Spironolactone)",
+      "Collecting duct principal cells",
+      "Antagonizes intracellular aldosterone receptor",
+      "Prevents Na+ reabsorption and spares K+"
+    ],
+    [
+      "Metformin (Biguanide)",
+      "Hepatocyte mitochondria",
+      "Activates AMPK & inhibits gluconeogenesis",
+      "Lowers blood glucose without hypoglycemia"
+    ],
+    [
+      "Sulfonylureas (Glimepiride)",
+      "Pancreatic Beta-cell membrane",
+      "Closes ATP-sensitive K+ (KATP) channels",
+      "Depolarizes cell -> Ca2+ influx -> insulin release"
+    ],
+    [
+      "SGLT2 Inhibitors (Dapagliflozin)",
+      "Proximal convoluted tubule (S1/S2)",
+      "Blocks Na+-glucose cotransporter 2",
+      "Promotes glycosuria, weight loss, cardioprotection"
+    ],
+    [
+      "Aspirin (Low-Dose)",
+      "Circulating platelets",
+      "Irreversibly acetylates COX-1 (Ser530)",
+      "Blocks TXA2 synthesis for platelet lifespan (7-10d)"
+    ],
+    [
+      "Clopidogrel (Antiplatelet)",
+      "Platelet surface membrane",
+      "Irreversibly blocks P2Y12 ADP receptor",
+      "Prevents GP IIb/IIIa activation and aggregation"
+    ],
+    [
+      "Warfarin (Anticoagulant)",
+      "Liver microsomes",
+      "Inhibits Vitamin K epoxide reductase (VKORC1)",
+      "Depletes active Factors II, VII, IX, X, C, S"
+    ],
+    [
+      "Heparin (Unfractionated)",
+      "Plasma coagulation cascade",
+      "Activates Antithrombin III (1000x faster)",
+      "Rapidly inactivates Factor Xa and Thrombin (IIa)"
+    ],
+    [
+      "Penicillins (Amoxicillin)",
+      "Bacterial cell wall (PBPs)",
+      "Inhibits transpeptidase cross-linking",
+      "Weakens peptidoglycan -> osmotic cell lysis"
+    ],
+    [
+      "Vancomycin (Glycopeptide)",
+      "Gram-positive cell wall precursors",
+      "Binds D-Ala-D-Ala terminus of Lipid II",
+      "Blocks transglycosylation and wall synthesis"
+    ],
+    [
+      "Aminoglycosides (Gentamicin)",
+      "Bacterial 30S ribosomal subunit",
+      "Causes mRNA misreading & blocks initiation",
+      "Bactericidal concentration-dependent killing"
+    ],
+    [
+      "Macrolides (Azithromycin)",
+      "Bacterial 50S ribosomal subunit",
+      "Blocks peptide translocation step",
+      "Bacteriostatic inhibition of protein synthesis"
+    ],
+    [
+      "Fluoroquinolones (Ciprofloxacin)",
+      "Bacterial DNA replication fork",
+      "Inhibits DNA gyrase (II) & Topoisomerase IV",
+      "Causes double-strand DNA breaks -> bactericidal"
+    ],
+    [
+      "Sulfonamides (Sulfamethoxazole)",
+      "Bacterial folate pathway",
+      "Competitively inhibits dihydropteroate synthase",
+      "Blocks folic acid & purine synthesis (PABA mimic)"
+    ],
+    [
+      "Isoniazid (Anti-TB)",
+      "Mycobacterial cell wall",
+      "Activated by KatG -> inhibits InhA enzyme",
+      "Blocks mycolic acid synthesis in M. tuberculosis"
+    ],
+    [
+      "Rifampicin (Anti-TB)",
+      "Bacterial transcription complex",
+      "Inhibits DNA-dependent RNA polymerase",
+      "Stops bacterial mRNA initiation; potent CYP inducer"
+    ],
+    [
+      "Acyclovir (Antiviral)",
+      "Herpesvirus-infected cells",
+      "Viral TK activates -> inhibits DNA polymerase",
+      "Obligate viral DNA chain termination"
+    ],
+    [
+      "Azole Antifungals (Fluconazole)",
+      "Fungal cell membrane synthesis",
+      "Inhibits 14-alpha-demethylase (CYP450)",
+      "Depletes ergosterol -> leaky fungal membrane"
+    ],
+    [
+      "Amphotericin B (Polyene)",
+      "Fungal plasma membrane",
+      "Binds ergosterol directly to form pores",
+      "K+ & Mg2+ leakage -> rapid fungicidal action"
+    ],
+    [
+      "Salbutamol (SABA)",
+      "Bronchial smooth muscle",
+      "Selectively stimulates Beta-2 receptors (Gs)",
+      "Raises cAMP -> rapid bronchodilation"
+    ],
+    [
+      "Ipratropium (Anticholinergic)",
+      "Airway smooth muscle",
+      "Blocks M3 muscarinic receptors (Gq)",
+      "Lowers IP3/DAG -> prevents bronchoconstriction"
+    ],
+    [
+      "Montelukast (LTRA)",
+      "Bronchial smooth muscle & eosinophils",
+      "Antagonizes CysLT1 leukotriene receptors",
+      "Reduces bronchospasm and airway edema"
+    ],
+    [
+      "H1 Antihistamines (Cetirizine)",
+      "Peripheral vascular & nerve endings",
+      "Inverse agonist at H1 receptors (Gq)",
+      "Blocks histamine-mediated itching and wheal"
+    ],
+    [
+      "H2 Blockers (Famotidine)",
+      "Gastric parietal basolateral membrane",
+      "Competitively blocks H2 receptors (Gs)",
+      "Reduces cAMP-driven nocturnal acid secretion"
+    ],
+    [
+      "Ondansetron (Antiemetic)",
+      "CTZ & vagal GI afferents",
+      "Selectively blocks 5-HT3 ligand-gated channels",
+      "Prevents chemotherapy & post-op nausea/vomiting"
+    ],
+    [
+      "Diazepam (Benzodiazepine)",
+      "CNS GABA-A receptor (alpha/gamma)",
+      "Allosterically increases Cl- channel frequency",
+      "Hyperpolarizes neurons -> anxiolytic, anticonvulsant"
+    ],
+    [
+      "Phenobarbital (Barbiturate)",
+      "CNS GABA-A receptor complex",
+      "Prolongs Cl- channel opening duration",
+      "Deep CNS depression; narrow therapeutic index"
+    ],
+    [
+      "Phenytoin (Antiepileptic)",
+      "Neuronal axonal membrane",
+      "Prolongs inactivated state of Na+ channels",
+      "Blocks high-frequency epileptic firing"
+    ],
+    [
+      "Levodopa + Carbidopa",
+      "Nigrostriatal dopaminergic neurons",
+      "Carbidopa blocks peripheral DDC; L-Dopa enters CNS",
+      "Restores striatal dopamine with less peripheral nausea"
+    ],
+    [
+      "SSRIs (Fluoxetine)",
+      "Presynaptic serotonergic terminal",
+      "Selectively blocks SERT reuptake transporter",
+      "Increases synaptic 5-HT -> antidepressant effect"
+    ],
+    [
+      "Morphine (Opioid Analgesic)",
+      "Spinal dorsal horn & PAG (Mu)",
+      "Gi activation: closes Ca2+, opens K+ channels",
+      "Inhibits Substance P & ascending pain signals"
+    ],
+    [
+      "Naloxone (Opioid Antagonist)",
+      "CNS Mu, Kappa, Delta receptors",
+      "Competitive antagonist with high Mu affinity",
+      "Rapidly reverses opioid respiratory depression"
+    ],
+    [
+      "Lidocaine (Local Anesthetic)",
+      "Peripheral nerve axon (intracellular)",
+      "Blocks voltage-gated Na+ channels from inside",
+      "Prevents action potential propagation"
+    ],
+    [
+      "Atropine (Antimuscarinic)",
+      "Parasympathetic effector organs",
+      "Competitively blocks M1-M5 receptors",
+      "Tachycardia, mydriasis, dry secretions; OP antidote"
+    ],
+    [
+      "Neostigmine (Cholinomimetic)",
+      "Neuromuscular junction & gut",
+      "Reversibly inhibits Acetylcholinesterase (AChE)",
+      "Raises synaptic ACh -> treats Myasthenia Gravis"
+    ],
+    [
+      "Prazosin (Alpha-1 Blocker)",
+      "Vascular smooth muscle & prostate",
+      "Selectively blocks Alpha-1 receptors",
+      "Vasodilation + relaxes prostatic tone (BPH)"
+    ],
+    [
+      "Amlodipine (DHP CCB)",
+      "Vascular smooth muscle L-type Ca2+",
+      "Blocks voltage-gated L-type Ca2+ influx",
+      "Arteriolar dilation -> lowers blood pressure"
+    ],
+    [
+      "Digoxin (Cardiac Glycoside)",
+      "Cardiomyocyte sarcolemma",
+      "Inhibits Na+/K+ ATPase -> raises intracellular Ca2+",
+      "Positive inotropy + increased vagal tone"
+    ],
+    [
+      "Nitroglycerin (Nitrate)",
+      "Vascular smooth muscle",
+      "Releases NO -> activates guanylyl cyclase (cGMP)",
+      "Venodilation lowers preload and angina pain"
+    ],
+    [
+      "Sildenafil (PDE-5 Inhibitor)",
+      "Corpus cavernosum & pulmonary vessels",
+      "Inhibits PDE-5 breakdown of cGMP",
+      "Sustained NO-mediated smooth muscle relaxation"
+    ],
+    [
+      "Allopurinol (Antigout)",
+      "Purine catabolism pathway",
+      "Inhibits Xanthine Oxidase (via oxypurinol)",
+      "Lowers uric acid synthesis for chronic gout"
+    ],
+    [
+      "Colchicine (Acute Gout)",
+      "Migrating neutrophils",
+      "Binds tubulin -> prevents microtubule assembly",
+      "Halts neutrophil chemotaxis into gouty joint"
+    ],
+    [
+      "Methotrexate (DMARD/Anticancer)",
+      "Rapidly dividing cells",
+      "Inhibits Dihydrofolate Reductase (DHFR)",
+      "Depletes THF -> blocks thymidylate & DNA synthesis"
+    ],
+    [
+      "Cyclophosphamide (Alkylating)",
+      "Tumor cell nuclear DNA",
+      "Cross-links guanine N7 strands via phosphoramide",
+      "Triggers DNA damage and apoptosis"
+    ],
+    [
+      "Vincristine (Vinca Alkaloid)",
+      "Mitotic spindle (M-phase)",
+      "Binds beta-tubulin -> blocks polymerization",
+      "Arrests cancer cells in metaphase"
+    ],
+    [
+      "Paclitaxel (Taxane)",
+      "Mitotic spindle microtubules",
+      "Hyper-stabilizes microtubules (blocks disassembly)",
+      "Freezes mitosis in M-phase -> cell death"
+    ],
+    [
+      "Tamoxifen (SERM)",
+      "Breast vs. endometrial ER",
+      "Antagonist in breast; partial agonist in uterus",
+      "Treats ER+ breast cancer"
+    ],
+    [
+      "Propylthiouracil (Antithyroid)",
+      "Thyroid follicular cells & periphery",
+      "Inhibits thyroid peroxidase + 5-deiodinase",
+      "Blocks T3/T4 synthesis and peripheral T4->T3"
+    ],
+    [
+      "Prednisolone (Glucocorticoid)",
+      "Cytoplasmic GR -> nucleus",
+      "Induces Annexin-1 -> inhibits Phospholipase A2",
+      "Blocks both prostaglandins and leukotrienes"
+    ],
+    [
+      "Chloroquine (Antimalarial)",
+      "Plasmodium food vacuole",
+      "Inhibits heme polymerase (hemozoin formation)",
+      "Toxic free heme accumulates and lyses parasite"
+    ],
+    [
+      "Albendazole (Anthelmintic)",
+      "Helminth intestinal cells",
+      "Binds parasite beta-tubulin",
+      "Blocks glucose uptake -> depletes worm ATP"
+    ],
+    [
+      "Orlistat (Anti-obesity)",
+      "GI lumen",
+      "Inhibits gastric and pancreatic lipases",
+      "Prevents ~30% dietary triglyceride absorption"
+    ],
+    [
+      "N-Acetylcysteine (Antidote)",
+      "Hepatocytes in paracetamol toxicity",
+      "Replenishes glutathione (GSH) stores",
+      "Detoxifies hepatotoxic NAPQI metabolite"
+    ],
+    [
+      "Flumazenil (Antidote)",
+      "CNS GABA-A BZD binding site",
+      "Competitive antagonist at benzodiazepine site",
+      "Reverses benzodiazepine sedation/overdose"
+    ]
+  ],
+  "mcqs": [
+    [
+      "Which receptor mediates bronchoconstriction in asthma?",
+      "Beta-2 adrenergic",
+      "M3 muscarinic",
+      "Alpha-1 adrenergic",
+      1,
+      "M3 activation raises IP3/DAG and contracts bronchial smooth muscle."
+    ],
+    [
+      "Which drug is the DOC for organophosphate poisoning alongside pralidoxime?",
+      "Atropine",
+      "Pilocarpine",
+      "Physostigmine",
+      0,
+      "Atropine competitively blocks muscarinic excess (SLUDGE)."
+    ],
+    [
+      "Loop diuretics primarily inhibit which renal cotransporter?",
+      "ENaC in collecting duct",
+      "NCC in DCT",
+      "NKCC2 in TAL",
+      2,
+      "Furosemide blocks Na+-K+-2Cl- (NKCC2) in thick ascending limb."
+    ],
+    [
+      "Which anti-TB drug causes orange-red discoloration of urine and tears?",
+      "Isoniazid",
+      "Rifampicin",
+      "Ethambutol",
+      1,
+      "Rifampicin is a bright red-orange compound excreted in body fluids."
+    ],
+    [
+      "Ethambutol toxicity most characteristically causes:",
+      "Optic neuritis (red-green loss)",
+      "Peripheral neuropathy",
+      "Ototoxicity",
+      0,
+      "Remember E for Eye: Ethambutol causes retrobulbar optic neuritis."
+    ],
+    [
+      "Which vitamin prevents Isoniazid-induced peripheral neuropathy?",
+      "Vitamin B12",
+      "Vitamin B1",
+      "Vitamin B6 (Pyridoxine)",
+      2,
+      "INH forms a hydrazone with pyridoxal phosphate, depleting Vitamin B6."
+    ],
+    [
+      "Gray Baby Syndrome is a classic adverse effect of:",
+      "Tetracycline",
+      "Chloramphenicol",
+      "Streptomycin",
+      1,
+      "Neonates lack UDP-glucuronosyltransferase to conjugate chloramphenicol."
+    ],
+    [
+      "Red Man Syndrome is associated with rapid IV infusion of:",
+      "Linezolid",
+      "Meropenem",
+      "Vancomycin",
+      2,
+      "Vancomycin triggers direct non-IgE mast cell histamine release."
+    ],
+    [
+      "Which anticoagulant is safe during pregnancy?",
+      "Dabigatran",
+      "Warfarin",
+      "Heparin (UFH/LMWH)",
+      2,
+      "Heparin is large and polar so it does not cross the placenta."
+    ],
+    [
+      "The specific antidote for Heparin overdose is:",
+      "Vitamin K1",
+      "Protamine sulfate",
+      "Idarucizumab",
+      1,
+      "Positively charged protamine neutralizes negatively charged heparin."
+    ],
+    [
+      "The specific antidote for Paracetamol (Acetaminophen) overdose is:",
+      "N-Acetylcysteine",
+      "Naloxone",
+      "Flumazenil",
+      0,
+      "NAC replenishes glutathione to detoxify NAPQI."
+    ],
+    [
+      "Which drug is a selective COX-2 inhibitor?",
+      "Indomethacin",
+      "Ibuprofen",
+      "Celecoxib",
+      2,
+      "Celecoxib selectively spares gastric mucosal COX-1."
+    ],
+    [
+      "Which anti-asthmatic drug inhibits 5-lipoxygenase?",
+      "Montelukast",
+      "Zileuton",
+      "Omalizumab",
+      1,
+      "Zileuton blocks 5-LOX; Montelukast blocks CysLT1 receptors."
+    ],
+    [
+      "Dry cough with ACE inhibitors is caused by accumulation of:",
+      "Bradykinin",
+      "Aldosterone",
+      "Angiotensin II",
+      0,
+      "ACE normally degrades bradykinin; inhibiting ACE raises airway bradykinin."
+    ],
+    [
+      "Which beta-blocker is cardioselective (Beta-1)?",
+      "Timolol",
+      "Propranolol",
+      "Metoprolol",
+      2,
+      "Metoprolol, Atenolol, Bisoprolol, Esmolol are Beta-1 selective."
+    ],
+    [
+      "Which drug is the DOC for status epilepticus (initial IV)?",
+      "Ethosuximide",
+      "Lorazepam / Diazepam",
+      "Carbamazepine",
+      1,
+      "IV benzodiazepines rapidly terminate status epilepticus via GABA-A."
+    ],
+    [
+      "Drug of choice for absence (petit mal) seizures is:",
+      "Ethosuximide",
+      "Phenobarbital",
+      "Phenytoin",
+      0,
+      "Ethosuximide blocks thalamic T-type Ca2+ channels."
+    ],
+    [
+      "Which antiepileptic causes gingival hyperplasia?",
+      "Levetiracetam",
+      "Valproate",
+      "Phenytoin",
+      2,
+      "Phenytoin stimulates gingival fibroblast proliferation."
+    ],
+    [
+      "Carbidopa is combined with Levodopa to:",
+      "Cross the BBB directly",
+      "Inhibit peripheral DOPA decarboxylase",
+      "Block COMT in the brain",
+      1,
+      "Carbidopa prevents peripheral conversion so more L-Dopa reaches the CNS."
+    ],
+    [
+      "Which opioid is used in maintenance therapy for opioid dependence?",
+      "Methadone",
+      "Tramadol",
+      "Pentazocine",
+      0,
+      "Methadone has a long half-life and blunts withdrawal without intense euphoria."
+    ],
+    [
+      "In pharmaceutics, HLB value of 8 to 16 indicates:",
+      "Antifoaming agent",
+      "W/O emulsifying agent",
+      "O/W emulsifying agent",
+      2,
+      "Griffin HLB scale: 3-6 = W/O, 8-16 = O/W, 1-3 = antifoaming."
+    ],
+    [
+      "Which disintegrant is known as a superdisintegrant?",
+      "Starch",
+      "Croscarmellose sodium",
+      "Talc",
+      1,
+      "Croscarmellose sodium, crospovidone, and SSG swell rapidly."
+    ],
+    [
+      "The Karl Fischer titration is used to determine:",
+      "Moisture / water content",
+      "Acid value",
+      "Heavy metals",
+      0,
+      "Karl Fischer specifically quantifies trace water in pharmaceuticals."
+    ],
+    [
+      "Limit test for Chloride (IP) uses which reagent to form opalescence?",
+      "Dithizone",
+      "Barium chloride",
+      "Silver nitrate",
+      2,
+      "AgNO3 reacts with Cl- in dilute HNO3 to produce AgCl opalescence."
+    ],
+    [
+      "Limit test for Sulfate (IP) produces turbidity using:",
+      "Silver nitrate",
+      "Barium chloride",
+      "Lead acetate",
+      1,
+      "BaCl2 reacts with SO4 2- in HCl to form insoluble BaSO4 turbidity."
+    ],
+    [
+      "Gutzeit apparatus is used in the IP limit test for:",
+      "Arsenic",
+      "Lead",
+      "Iron",
+      0,
+      "Arsenic is reduced to arsine gas, staining mercuric chloride paper yellow."
+    ],
+    [
+      "Which Schedule of the Drugs & Cosmetics Rules covers GMP?",
+      "Schedule Y",
+      "Schedule H",
+      "Schedule M",
+      2,
+      "Schedule M = GMP; Schedule Y = Clinical Trials; Schedule H = Rx drugs."
+    ],
+    [
+      "Schedule X of the Drugs & Cosmetics Act regulates:",
+      "Biological products",
+      "Narcotic & psychotropic Rx drugs",
+      "Life period of drugs",
+      1,
+      "Schedule X requires special storage and duplicate prescription retention."
+    ],
+    [
+      "The Pharmacy Act in India was enacted in:",
+      "1948",
+      "1954",
+      "1940",
+      0,
+      "Drugs & Cosmetics Act = 1940; Pharmacy Act = 1948."
+    ],
+    [
+      "Which alkaloid test uses potassium bismuth iodide (orange-red ppt)?",
+      "Wagner test",
+      "Mayer test",
+      "Dragendorff test",
+      2,
+      "Dragendorff = KBiI4; Mayer = K2HgI4; Wagner = I2/KI."
+    ],
+    [
+      "Keller-Killiani test is specific for:",
+      "Alkaloids",
+      "Cardiac glycosides (deoxy sugars)",
+      "Tannins",
+      1,
+      "Detects digitoxose deoxy sugar in Digitalis glycosides."
+    ],
+    [
+      "Borntrager test gives rose-pink color with:",
+      "Anthraquinone glycosides",
+      "Flavonoids",
+      "Saponins",
+      0,
+      "Used for Senna, Aloe, Rhubarb, and Cascara anthraquinones."
+    ],
+    [
+      "Which plant is the natural source of Vincristine and Vinblastine?",
+      "Papaver somniferum",
+      "Atropa belladonna",
+      "Catharanthus roseus",
+      2,
+      "Madagascar periwinkle yields the anticancer vinca alkaloids."
+    ],
+    [
+      "Taxol (Paclitaxel) was originally isolated from the bark of:",
+      "Cinchona ledgeriana",
+      "Taxus brevifolia",
+      "Rauwolfia serpentina",
+      1,
+      "Pacific yew (Taxus brevifolia) is the classic source of paclitaxel."
+    ],
+    [
+      "Zero-order elimination kinetics means:",
+      "Constant amount eliminated/hr",
+      "Half-life is constant",
+      "Constant fraction eliminated/hr",
+      0,
+      "Capacity-limited drugs (PEA: Phenytoin, Ethanol, Aspirin) follow zero-order."
+    ],
+    [
+      "Bioavailability of an IV bolus dose is always:",
+      "Depends on first-pass",
+      "50%",
+      "100% (F = 1)",
+      2,
+      "IV administration bypasses absorption and first-pass metabolism."
+    ],
+    [
+      "Steady-state plasma concentration (Css) is reached in roughly:",
+      "1-2 half-lives",
+      "4-5 half-lives",
+      "10-12 half-lives",
+      1,
+      "After 4-5 t1/2, ~94-97% of steady state is achieved."
+    ],
+    [
+      "Which CYP450 isoenzyme metabolizes ~50% of clinical drugs?",
+      "CYP3A4",
+      "CYP2E1",
+      "CYP2C9",
+      0,
+      "CYP3A4 is the most abundant hepatic & intestinal drug-metabolizing CYP."
+    ],
+    [
+      "Which drug is a classic potent CYP450 enzyme inhibitor?",
+      "Carbamazepine",
+      "Rifampicin",
+      "Ketoconazole",
+      2,
+      "Azoles, macrolides, and ritonavir inhibit CYP3A4; Rifampicin induces it."
+    ],
+    [
+      "Therapeutic Index (TI) is defined as:",
+      "ED50 / TD50",
+      "TD50 / ED50 (or LD50/ED50)",
+      "Cmax / Tmax",
+      1,
+      "Higher TI = wider safety margin between effective and toxic doses."
+    ],
+    [
+      "Which insulin has the fastest onset of action?",
+      "Insulin Lispro",
+      "Insulin Glargine",
+      "Regular insulin",
+      0,
+      "Lispro, Aspart, and Glulisine are rapid-acting (onset ~15 min)."
+    ],
+    [
+      "Which antidiabetic drug can cause lactic acidosis in renal failure?",
+      "Sitagliptin",
+      "Pioglitazone",
+      "Metformin",
+      2,
+      "Metformin inhibits hepatic lactate uptake; avoid if eGFR < 30."
+    ],
+    [
+      "Which drug is the DOC for anaphylactic shock?",
+      "Hydrocortisone",
+      "IM Epinephrine (Adrenaline)",
+      "Diphenhydramine",
+      1,
+      "IM Epinephrine rapidly reverses hypotension and bronchoconstriction."
+    ],
+    [
+      "Which local anesthetic is an ester (metabolized by plasma esterases)?",
+      "Procaine",
+      "Bupivacaine",
+      "Lidocaine",
+      0,
+      "Esters (one \"i\": Procaine, Tetracaine) vs. Amides (two \"i\"s: Lidocaine)."
+    ],
+    [
+      "Which NSAID is contraindicated in children with viral fever (Reye syndrome)?",
+      "Ibuprofen",
+      "Paracetamol",
+      "Aspirin",
+      2,
+      "Aspirin in viral illness risks hepatic encephalopathy (Reye syndrome)."
+    ],
+    [
+      "Which antibiotic causes permanent tooth discoloration in children?",
+      "Amoxicillin",
+      "Tetracycline",
+      "Azithromycin",
+      1,
+      "Tetracyclines chelate Ca2+ in developing teeth and bones."
+    ],
+    [
+      "Which diuretic is used to treat acute mountain sickness & glaucoma?",
+      "Acetazolamide",
+      "Spironolactone",
+      "Furosemide",
+      0,
+      "Acetazolamide inhibits carbonic anhydrase -> decreases aqueous humor & stimulates breathing."
+    ],
+    [
+      "Which drug is a direct thrombin (Factor IIa) inhibitor?",
+      "Apixaban",
+      "Rivaroxaban",
+      "Dabigatran",
+      2,
+      "Dabigatran = IIa inhibitor; Rivaroxaban/Apixaban = Factor Xa inhibitors."
+    ],
+    [
+      "In tablet defects, separation of the top crown of a tablet is called:",
+      "Picking",
+      "Capping",
+      "Mottling",
+      1,
+      "Capping = top/bottom separation; Lamination = horizontal layer splitting."
+    ],
+    [
+      "Unequal color distribution on a tablet surface is termed:",
+      "Mottling",
+      "Chipping",
+      "Sticking",
+      0,
+      "Mottling occurs when dye migrates during drying or drug differs in color."
+    ],
+    [
+      "Autoclaving standard sterilization cycle is:",
+      "160 C for 2 hours",
+      "100 C for 30 min",
+      "121 C at 15 psi for 15-20 min",
+      2,
+      "Moist heat at 121 C / 15 psi destroys bacterial endospores."
+    ],
+    [
+      "Dry heat sterilization (hot air oven) is ideal for:",
+      "Surgical dressings",
+      "Glassware & fixed oils",
+      "Heat-labile vaccines",
+      1,
+      "Oils and powders cannot be penetrated by steam; use 160 C dry heat."
+    ],
+    [
+      "In UV-Vis spectroscopy, Beer-Lambert law relates absorbance to:",
+      "Concentration & path length",
+      "Refractive index",
+      "Wavelength only",
+      0,
+      "A = epsilon * b * c (molar absorptivity x path length x concentration)."
+    ],
+    [
+      "In HPLC, reverse-phase chromatography uses:",
+      "Gas mobile phase",
+      "Polar stationary, nonpolar mobile",
+      "Nonpolar stationary (C18), polar mobile",
+      2,
+      "RP-HPLC uses hydrophobic C18 columns with water/acetonitrile/methanol."
+    ],
+    [
+      "Which antimalarial causes hemolysis in G6PD-deficient patients?",
+      "Artemether",
+      "Primaquine",
+      "Lumefantrine",
+      1,
+      "Primaquine induces oxidative stress in RBCs lacking G6PD."
+    ],
+    [
+      "Which drug is the DOC for acute gout attack (anti-inflammatory)?",
+      "NSAIDs (Indomethacin) / Colchicine",
+      "Probenecid",
+      "Allopurinol",
+      0,
+      "Allopurinol is for chronic prevention; acute flares need NSAIDs/Colchicine."
+    ],
+    [
+      "Which antifungal inhibits squalene epoxidase?",
+      "Caspofungin",
+      "Fluconazole",
+      "Terbinafine",
+      2,
+      "Terbinafine blocks squalene epoxidase, causing toxic squalene buildup."
+    ],
+    [
+      "Which drug is a monoclonal antibody targeting IgE in severe asthma?",
+      "Mepolizumab",
+      "Omalizumab",
+      "Dupilumab",
+      1,
+      "Omalizumab binds free IgE so it cannot attach to mast cells."
+    ],
+    [
+      "Which vitamin is essential for synthesis of clotting factors II, VII, IX, X?",
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin E",
+      0,
+      "Vitamin K acts as cofactor for gamma-carboxylation of clotting factors."
+    ],
+    [
+      "Which drug is used to reverse Methotrexate toxicity?",
+      "Deferoxamine",
+      "Mesna",
+      "Leucovorin (Folinic acid)",
+      2,
+      "Leucovorin bypasses blocked DHFR to rescue healthy host cells."
+    ]
+  ]
+}

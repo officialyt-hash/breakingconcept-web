@@ -1,44 +1,57 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const notes = (await getCollection('bpharm')).sort(
-  (a, b) => a.data.semester - b.data.semester || a.data.subjectCode.localeCompare(b.data.subjectCode)
-);
-const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
+const allNotes = await getCollection('bpharm');
+const semTiles = [
+  { n: 1, yr: 'Year 1', focus: 'Anatomy & Pharmaceutics' },
+  { n: 2, yr: 'Year 1', focus: 'Organic & Biochemistry' },
+  { n: 3, yr: 'Year 2', focus: 'Microbiology & Engg' },
+  { n: 4, yr: 'Year 2', focus: 'Pharmacology & Med Chem I' },
+  { n: 5, yr: 'Year 3', focus: 'Industrial & Pharmacology II' },
+  { n: 6, yr: 'Year 3', focus: 'Biopharmaceutics & QA' },
+  { n: 7, yr: 'Year 4', focus: 'Instrumental & NDDS' },
+  { n: 8, yr: 'Year 4', focus: 'Biostats & Electives' }
+];
 ---
-
-<BaseLayout
-  title="B.Pharm Semester Notes (PCI) - BreakingConcept"
-  description="Complete PCI B.Pharm Semester 1 to 8 study notes, practical journals, and viva Q&As."
->
-  <section class="page-head">
-    <div class="container">
-      <p class="eyebrow">PCI SYLLABUS</p>
-      <h1>B.Pharm Semester Notes</h1>
-      <p class="lead">Organized by semester and subject code for fast theory and practical exam revision.</p>
+<BaseLayout title="B.Pharm Semester Notes (Sem 1-8) | BreakingConcept" description="PCI-aligned B.Pharm Semester 1 to 8 study notes and practicals.">
+  <section class="bc-page-band bc-band-teal">
+    <div class="bc-container">
+      <div class="bc-eyebrow"><span class="bc-dot"></span>PCI B.Pharm Syllabus</div>
+      <h1 class="bc-page-title">B.Pharm Semester Notes</h1>
+      <p class="bc-page-sub">Select your semester below to jump straight to structured theory notes and lab practicals.</p>
+      <div style="margin-top: 1.5rem;" class="bc-sem-grid">
+        {semTiles.map((s) => (
+          <a class="bc-sem-tile" href={"#sem-" + s.n}>
+            <span class="bc-sem-yr">{s.yr}</span>
+            <span class="bc-sem-name">Semester {s.n}</span>
+            <span class="bc-sem-focus">{s.focus}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
-
-  <section class="notes-sec">
-    <div class="container">
-      {semesters.map((sem) => {
-        const semNotes = notes.filter((n) => n.data.semester === sem);
+  <section class="bc-main-band">
+    <div class="bc-container">
+      {semTiles.map((s) => {
+        const notes = allNotes.filter((n) => Number(n.data.semester) === s.n);
         return (
-          <div class="sem-block" id={'sem-' + sem}>
-            <h2>Semester {sem}</h2>
-            {semNotes.length > 0 ? (
-              <div class="note-grid">
-                {semNotes.map((n) => (
-                  <a href={'/bpharm/' + n.id + '/'} class="note-card">
-                    <span class="mono-meta">{n.data.type} | {n.data.subjectCode} | {n.data.subjectName}</span>
+          <div class="bc-sem-section" id={"sem-" + s.n}>
+            <div class="bc-sem-heading">
+              <h2>Semester {s.n}</h2>
+              <span class="bc-stat-pill">{notes.length} {notes.length === 1 ? "Guide" : "Guides"}</span>
+            </div>
+            {notes.length > 0 ? (
+              <div class="bc-list-grid">
+                {notes.map((n) => (
+                  <a class="bc-post-card" href={"/bpharm/" + n.id + "/"}>
+                    <div class="bc-post-meta">{n.data.type} &middot; {n.data.subjectCode || n.data.subject}</div>
                     <h3>{n.data.title}</h3>
                     <p>{n.data.description}</p>
                   </a>
                 ))}
               </div>
             ) : (
-              <p class="empty-note">Notes for Semester {sem} coming soon.</p>
+              <div class="bc-empty-box">New Semester {s.n} study guides are being published here soon.</div>
             )}
           </div>
         );
@@ -46,20 +59,3 @@ const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .page-head { padding: 40px 0 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
-  .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.08em; }
-  h1 { font-family: var(--font-serif); font-size: 2rem; margin: 0 0 10px; }
-  .lead { color: var(--ink-muted); margin: 0; max-width: 620px; }
-  .notes-sec { padding: 28px 0; }
-  .sem-block { margin-bottom: 32px; scroll-margin-top: 80px; }
-  .sem-block h2 { font-size: 1.15rem; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .note-grid { display: grid; gap: 12px; }
-  .note-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-  .note-card:hover { border-color: var(--accent); }
-  .mono-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
-  .note-card h3 { font-size: 1.04rem; margin: 6px 0; }
-  .note-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
-  .empty-note { font-size: 0.9rem; color: var(--ink-muted); margin: 0; }
-</style>
