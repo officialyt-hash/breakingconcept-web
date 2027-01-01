@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img" aria-label="Cholinergic vs Anticholinergic Action Diagram">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="400" rx="18" fill="url(#bg3)"/>
+  <text x="410" y="40" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Cholinergic vs Anticholinergic Organ Effects</text>
+  <text x="410" y="62" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Receptor Subtypes (M₂ = Gi · M₁/M₃ = Gq) &amp; Key Antidote Pairs</text>
+
+  <!-- Center Synapse Strip -->
+  <rect x="40" y="84" width="740" height="58" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="410" y="108" text-anchor="middle" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ACh Synapse Control Points</text>
+  <text x="410" y="129" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Choline Uptake (Hemicholinium) → Vesicle (Vesamicol) → Release (Botulinum) → AChE (Neostigmine / OP + 2-PAM)</text>
+
+  <!-- 4 Organ Cards -->
+  <rect x="40" y="164" width="172" height="186" rx="12" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+  <text x="126" y="192" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Eye (M₃)</text>
+  <text x="126" y="220" text-anchor="middle" fill="#86efac" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Agonist: Pilocarpine</text>
+  <text x="126" y="238" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Miosis · ↓IOP (Glaucoma)</text>
+  <line x1="60" y1="258" x2="192" y2="258" stroke="#334155"/>
+  <text x="126" y="282" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Blocker: Tropicamide</text>
+  <text x="126" y="300" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Mydriasis · Cycloplegia</text>
+  <text x="126" y="324" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">Avoid in Angle-Closure</text>
+
+  <rect x="230" y="164" width="172" height="186" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+  <text x="316" y="192" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Heart (M₂ · Gi)</text>
+  <text x="316" y="220" text-anchor="middle" fill="#86efac" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Agonist: ACh / OP</text>
+  <text x="316" y="238" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">↓HR · ↓AV Conduction</text>
+  <line x1="250" y1="258" x2="382" y2="258" stroke="#334155"/>
+  <text x="316" y="282" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Blocker: Atropine</text>
+  <text x="316" y="300" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">↑HR (Sinus Bradycardia)</text>
+  <text x="316" y="324" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">Antidote: Physostigmine</text>
+
+  <rect x="420" y="164" width="172" height="186" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="506" y="192" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Lungs (M₃ · Gq)</text>
+  <text x="506" y="220" text-anchor="middle" fill="#86efac" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Agonist: Methacholine</text>
+  <text x="506" y="238" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Bronchospasm · ↑Mucus</text>
+  <line x1="440" y1="258" x2="572" y2="258" stroke="#334155"/>
+  <text x="506" y="282" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Blocker: Tiotropium</text>
+  <text x="506" y="300" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Bronchodilation (COPD)</text>
+  <text x="506" y="324" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">Quaternary (No CNS)</text>
+
+  <rect x="610" y="164" width="172" height="186" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="696" y="192" text-anchor="middle" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Bladder (M₃)</text>
+  <text x="696" y="220" text-anchor="middle" fill="#86efac" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Agonist: Bethanechol</text>
+  <text x="696" y="238" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Detrusor Contraction</text>
+  <line x1="630" y1="258" x2="762" y2="258" stroke="#334155"/>
+  <text x="696" y="282" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Blocker: Oxybutynin</text>
+  <text x="696" y="300" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Overactive Bladder</text>
+  <text x="696" y="324" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">M₃ Selective Relaxant</text>
+
+  <text x="795" y="382" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
+</svg>

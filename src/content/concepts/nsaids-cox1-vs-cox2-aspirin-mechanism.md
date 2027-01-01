@@ -68,8 +68,9 @@ When cell membranes experience tissue injury or inflammatory cytokines, **phosph
 ## Interactive 3D Anatomy Lab Callout
 > **Visualize NSAID Target Organs in 3D:** Inspect the gastric mucosa layers in the **Stomach** model (where COX-1 protects against acid) and renal vascular anatomy in the **Kidney** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/).
 
-## Diagram / Cover Image Prompt
-> **Visual Asset Brief (`<150 KB` `.svg` or `.webp`):** Clean dark-glass branching flowchart titled *"Arachidonic Acid Cascade: COX-1 vs COX-2"* showing Phospholipids → Arachidonic Acid splitting into 3 tracks: **5-LOX** (Leukotrienes → Asthma shunt), **COX-1** (Stomach PGE₂ + Platelet TXA₂), and **COX-2** (Inflammation + Endothelial PGI₂), with Aspirin, Ibuprofen, and Celecoxib blockade tags. Minimalist teal, amber, and rose vector style.
+## Visual Concept Map
+
+![Arachidonic Acid Cascade: COX-1 vs COX-2](/uploads/nsaids-cox-pathway.svg)
 
 ## 5 High-Yield GPAT Active-Recall MCQs
 

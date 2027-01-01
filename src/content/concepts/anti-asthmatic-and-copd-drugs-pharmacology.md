@@ -76,8 +76,9 @@ Asthma is characterized by **reversible airway obstruction**, bronchial hyperres
 ## Interactive 3D Anatomy Lab Callout
 > **Explore the Respiratory Tree in 3D:** Inspect the trachea, primary bronchi, and pulmonary lobes in the **Lungs** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to connect smooth muscle bronchoconstriction and inhaled drug deposition to real lung anatomy.
 
-## Diagram / Cover Image Prompt
-> **Visual Asset Brief (`<150 KB` `.svg` or `.webp`):** Clean dark-glass bronchial cross-section diagram titled *"Asthma & COPD Drug Targets"* showing a constricted bronchiole on the left vs a dilated bronchiole on the right, with 4 labeled receptor pins: **β₂ (Gs → ↑cAMP: Salbutamol/Formoterol)**, **M₃ (Gq → ↓IP₃: Tiotropium)**, **CysLT₁ (Montelukast)**, and **Nucleus (ICS: Budesonide)**.
+## Visual Concept Map
+
+![Asthma & COPD Pharmacology — 4 Airway Targets](/uploads/asthma-copd-targets.svg)
 
 ## 5 High-Yield GPAT Active-Recall MCQs
 

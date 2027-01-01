@@ -86,8 +86,9 @@ Diuretics increase urine output (**diuresis**) primarily by inhibiting renal tub
 ## Interactive 3D Anatomy Lab Callout
 > **Inspect the Kidney in 3D:** Open the **Kidney** model in the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to explore the renal cortex, medullary pyramids, and renal pelvis where cortical tubules (PCT/DCT) and medullary loops of Henle regulate fluid balance.
 
-## Diagram / Cover Image Prompt
-> **Visual Asset Brief (`<150 KB` `.svg` or `.webp`):** Clean dark-mode flat vector nephron diagram titled *"Diuretics by Nephron Site"* highlighting 5 color-coded segments: **PCT** (Acetazolamide — HCO₃⁻), **TAL** (Furosemide — NKCC2, ↓Ca²⁺), **Early DCT** (HCTZ — NCC, ↑Ca²⁺), **Collecting Duct** (Spironolactone/Amiloride — ↑K⁺), and **Lumen Flow** (Mannitol — Osmotic). High-contrast teal, indigo, amber, and rose tags with clean sans-serif typography.
+## Visual Concept Map
+
+![Diuretics by Nephron Site — GPAT Quick Map](/uploads/diuretics-nephron-map.svg)
 
 ## 5 High-Yield GPAT Active-Recall MCQs
 

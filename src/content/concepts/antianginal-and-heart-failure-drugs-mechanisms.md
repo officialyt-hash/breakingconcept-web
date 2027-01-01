@@ -78,8 +78,9 @@ In Heart Failure with Reduced Ejection Fraction (HFrEF), falling cardiac output 
 ## Interactive 3D Anatomy Lab Callout
 > **Inspect Cardiac Chambers & Coronary Vessels in 3D:** Open the **Heart** model in the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to visualize the left ventricle, coronary arteries, and SA/AV nodal zones where antianginals and Digoxin exert their effects.
 
-## Diagram / Cover Image Prompt
-> **Visual Asset Brief (`<150 KB` `.svg` or `.webp`):** Clean dark-glass cellular schematic titled *"Digoxin vs Nitrate & ARNI Pathways"* showing 3 mini-panels: (1) **Smooth Muscle Cell** (GTN → NO → ↑cGMP, blocked degradation by Sildenafil), (2) **Cardiomyocyte** (Digoxin blocking Na⁺/K⁺-ATPase → ↑Ca²⁺ via NCX), and (3) **HFrEF Four Pillars** badge row (ARNI, β-Blocker, MRA, SGLT2i). High-contrast teal, indigo, and rose accents.
+## Visual Concept Map
+
+![Antianginal & Heart Failure (HFrEF) Pathways](/uploads/antianginal-hf-pathways.svg)
 
 ## 5 High-Yield GPAT Active-Recall MCQs
 

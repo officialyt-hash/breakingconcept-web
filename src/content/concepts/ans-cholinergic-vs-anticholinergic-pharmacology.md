@@ -73,8 +73,9 @@ Acetylcholine (ACh) is the universal neurotransmitter at all **autonomic ganglia
 ## Interactive 3D Anatomy Lab Callout
 > **Trace Autonomic Pathways in 3D:** Inspect central and peripheral autonomic structures in the **Nervous System** model and visualize the iris/ciliary muscle anatomy (miosis vs mydriasis) in the **Eye** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/).
 
-## Diagram / Cover Image Prompt
-> **Visual Asset Brief (`<150 KB` `.svg` or `.webp`):** Clean split-panel dark-mode vector infographic titled *"Cholinergic vs Anticholinergic Action"* showing a central **ACh Synapse** (with Vesamicol, Botulinum, AChE/Neostigmine, and Pralidoxime markers) branching to 4 organ icons: **Eye** (Pilocarpine miosis vs Tropicamide mydriasis), **Heart** (M₂ bradycardia vs Atropine tachycardia), **Lungs** (M₃ bronchospasm vs Tiotropium dilation), and **Bladder** (Bethanechol vs Oxybutynin).
+## Visual Concept Map
+
+![Cholinergic vs Anticholinergic Organ Effects](/uploads/ans-cholinergic-synapse.svg)
 
 ## 5 High-Yield GPAT Active-Recall MCQs
 
