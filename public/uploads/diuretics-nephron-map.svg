@@ -1,53 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" role="img" aria-label="Diuretics by Nephron Site Diagram">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="lbg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
   </defs>
-  <rect width="820" height="420" rx="18" fill="url(#bg)"/>
-  <text x="410" y="42" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Diuretics by Nephron Site — GPAT Quick Map</text>
-  <text x="410" y="66" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Sequential Sodium Transporters, Ca²⁺ Direction &amp; Acid-Base Shifts</text>
+  <rect width="820" height="420" rx="16" fill="url(#lbg1)" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="410" y="40" text-anchor="middle" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Diuretics by Nephron Site — GPAT Quick Map</text>
+  <text x="410" y="62" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="13">Sequential Sodium Transporters, Ca²⁺ Direction &amp; Acid-Base Shifts</text>
 
   <!-- Nephron Flow Path -->
-  <path d="M 90 190 C 130 140, 200 140, 240 190 L 280 310 C 300 355, 360 355, 380 310 L 420 175 C 455 130, 540 130, 585 175 L 650 175 L 650 345" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 90 190 C 130 140, 200 140, 240 190 L 280 310 C 300 355, 360 355, 380 310 L 420 175 C 455 130, 540 130, 585 175 L 650 175 L 650 345" fill="none" stroke="#14b8a6" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <path d="M 90 192 C 130 142, 200 142, 240 192 L 280 312 C 300 356, 360 356, 380 312 L 420 176 C 455 132, 540 132, 585 176 L 650 176 L 650 348" fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 90 192 C 130 142, 200 142, 240 192 L 280 312 C 300 356, 360 356, 380 312 L 420 176 C 455 132, 540 132, 585 176 L 650 176 L 650 348" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
 
   <!-- Glomerulus -->
-  <circle cx="78" cy="192" r="24" fill="#1e293b" stroke="#f43f5e" stroke-width="4"/>
-  <text x="78" y="196" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GLOM</text>
+  <circle cx="78" cy="192" r="24" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
+  <text x="78" y="196" text-anchor="middle" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GLOM</text>
 
   <!-- Site 1: PCT -->
-  <rect x="112" y="88" width="170" height="66" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
-  <text x="197" y="108" text-anchor="middle" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. PCT — CA Inhibitors</text>
-  <text x="197" y="126" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Acetazolamide</text>
-  <text x="197" y="143" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">↓HCO₃⁻ · Metabolic Acidosis</text>
+  <rect x="110" y="84" width="176" height="68" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="198" y="105" text-anchor="middle" fill="#4338ca" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. PCT — CA Inhibitors</text>
+  <text x="198" y="123" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Acetazolamide</text>
+  <text x="198" y="140" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">↓HCO₃⁻ · Metabolic Acidosis</text>
 
   <!-- Site 5: Osmotic -->
-  <rect x="82" y="290" width="168" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="166" y="310" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">5. Osmotic Diuretic</text>
-  <text x="166" y="328" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Mannitol (IV)</text>
-  <text x="166" y="345" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">PCT &amp; Desc. Limb · ↓ICP</text>
+  <rect x="78" y="290" width="172" height="66" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="164" y="311" text-anchor="middle" fill="#0369a1" font-family="system-ui, sans-serif" font-size="12" font-weight="700">5. Osmotic Diuretic</text>
+  <text x="164" y="329" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Mannitol (IV)</text>
+  <text x="164" y="346" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">PCT &amp; Desc. Limb · ↓ICP</text>
 
   <!-- Site 2: TAL -->
-  <rect x="330" y="242" width="210" height="74" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
-  <text x="435" y="262" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. Thick Ascending Limb (TAL)</text>
-  <text x="435" y="280" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Furosemide · Torsemide (NKCC2)</text>
-  <text x="435" y="298" text-anchor="middle" fill="#fde047" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Loops Lose Ca²⁺ · ↓K⁺ · Alkalosis</text>
+  <rect x="328" y="242" width="216" height="76" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="436" y="263" text-anchor="middle" fill="#be123c" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. Thick Ascending Limb (TAL)</text>
+  <text x="436" y="281" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Furosemide · Torsemide (NKCC2)</text>
+  <text x="436" y="300" text-anchor="middle" fill="#9f1239" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Loops Lose Ca²⁺ · ↓K⁺ · Alkalosis</text>
 
   <!-- Site 3: Early DCT -->
-  <rect x="422" y="88" width="196" height="70" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="520" y="108" text-anchor="middle" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. Early DCT — Thiazides</text>
-  <text x="520" y="126" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">HCTZ · Chlorthalidone (NCC)</text>
-  <text x="520" y="144" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Retains Ca²⁺ · ↓K⁺ · Alkalosis</text>
+  <rect x="418" y="84" width="204" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="520" y="105" text-anchor="middle" fill="#b45309" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. Early DCT — Thiazides</text>
+  <text x="520" y="123" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">HCTZ · Chlorthalidone (NCC)</text>
+  <text x="520" y="142" text-anchor="middle" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Retains Ca²⁺ · ↓K⁺ · Alkalosis</text>
 
   <!-- Site 4: Collecting Duct -->
-  <rect x="612" y="218" width="188" height="78" rx="10" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
-  <text x="706" y="238" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. Collecting Duct (K⁺-Sparing)</text>
-  <text x="706" y="256" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Spironolactone · Amiloride</text>
-  <text x="706" y="274" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11" font-weight="600">↑K⁺ (Hyperkalemia) · Acidosis</text>
-  <text x="706" y="289" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">MR Block / ENaC Block</text>
+  <rect x="610" y="218" width="192" height="80" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="706" y="239" text-anchor="middle" fill="#0f766e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. Collecting Duct (K⁺-Sparing)</text>
+  <text x="706" y="257" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Spironolactone · Amiloride</text>
+  <text x="706" y="275" text-anchor="middle" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">↑K⁺ (Hyperkalemia) · Acidosis</text>
+  <text x="706" y="290" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10">MR Block / ENaC Block</text>
 
-  <!-- Footer Brand -->
-  <text x="795" y="402" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
+  <text x="798" y="402" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
 </svg>

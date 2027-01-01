@@ -5,8 +5,6 @@ category: "Pharmacology"
 pubDate: 2027-01-01
 ---
 
-*By BreakingConcept Editorial Team · Concept Library: Pharmacology*
-
 > **Quick Exam Takeaway Box**
 > - **Nitrate Mechanism:** Organic nitrates (**Nitroglycerin, Isosorbide dinitrate**) release **Nitric Oxide (NO) → Guanylyl Cyclase → ↑cGMP → dephosphorylation of MLC** → potent **venodilation** (↓ preload → ↓ myocardial O₂ demand).
 > - **Digoxin Mechanism:** Inhibits myocardial **Na⁺/K⁺-ATPase** → ↑ intracellular Na⁺ → slows Na⁺/Ca²⁺ exchanger (NCX) → ↑ intracellular Ca²⁺ → **positive inotropy** (+ vagomimetic ↓ AV conduction). **Improves symptoms, NOT mortality.**
@@ -27,7 +25,7 @@ Angina pectoris occurs when myocardial oxygen demand (driven by **heart rate, co
 4. **Late-Sodium & Funny-Channel Blockers (GPAT Favorites):**
    - **Ranolazine:** Inhibits the **late inward Na⁺ current (I<sub>NaL</sub>)** in ischemic myocytes → prevents Ca²⁺ overload and diastolic stiffness without altering heart rate or BP.
    - **Ivabradine:** Selectively blocks the **funny current (I<sub>f</sub>)** in SA node pacemaker cells → pure heart rate reduction with zero effect on BP or contractility (hallmark side effect: **luminous visual phenomena / phosphenes**).
-   - **Nicorandil:** Dual mechanism—**K_ATP channel opener** (arterial dilation) + **NO donor** (venodilation).
+   - **Nicorandil:** Dual mechanism—**K-ATP channel opener** (arterial dilation) + **NO donor** (venodilation).
 
 ### Part B: Heart Failure (HFrEF) Mechanisms
 In Heart Failure with Reduced Ejection Fraction (HFrEF), falling cardiac output triggers chronic **RAAS and sympathetic overactivation**, driving maladaptive ventricular hypertrophy and fibrosis.
@@ -52,7 +50,7 @@ In Heart Failure with Reduced Ejection Fraction (HFrEF), falling cardiac output 
 | **CCBs (Amlodipine/Diltiazem)** | L-type Ca²⁺ block → coronary dilation | **Prinzmetal (vasospastic) angina** | Pedal edema (Amlodipine), AV block (Verapamil) |
 | **Ranolazine** | Blocks late Na⁺ current (I<sub>NaL</sub>) | Refractory chronic angina | **QT interval prolongation**, constipation |
 | **Ivabradine** | Selective SA node I<sub>f</sub> channel blocker | Angina / HFrEF (HR ≥ 70 bpm) | **Phosphenes** (visual brightness), bradycardia |
-| **Nicorandil** | K_ATP opener + NO donor | Refractory stable angina | Oral/GI mucosal ulcerations |
+| **Nicorandil** | K-ATP opener + NO donor | Refractory stable angina | Oral/GI mucosal ulcerations |
 
 ### Table 2: Heart Failure (HFrEF) Drugs — Mortality Benefit vs Symptom Relief
 
@@ -75,9 +73,6 @@ In Heart Failure with Reduced Ejection Fraction (HFrEF), falling cardiac output 
 - **GTN Storage & First-Pass Trap:** Nitroglycerin undergoes **>90% hepatic first-pass metabolism** orally—hence sublingual administration for acute attacks. Tablets are volatile and light-sensitive: store in **amber glass bottles with tight metal caps** (never plastic pill organizers).
 - **Monday Disease:** Industrial workers exposed to organic nitrates develop tolerance during the week, lose tolerance over the weekend, and experience severe throbbing headaches and dizziness upon re-exposure every Monday morning.
 
-## Interactive 3D Anatomy Lab Callout
-> **Inspect Cardiac Chambers & Coronary Vessels in 3D:** Open the **Heart** model in the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to visualize the left ventricle, coronary arteries, and SA/AV nodal zones where antianginals and Digoxin exert their effects.
-
 ## Visual Concept Map
 
 ![Antianginal & Heart Failure (HFrEF) Pathways](/uploads/antianginal-hf-pathways.svg)
@@ -85,34 +80,39 @@ In Heart Failure with Reduced Ejection Fraction (HFrEF), falling cardiac output 
 ## 5 High-Yield GPAT Active-Recall MCQs
 
 **1. Which electrolyte abnormality most strongly predisposes a patient on Digoxin to life-threatening cardiac toxicity?**
-A. Hypernatremia
-B. Hypokalemia
-C. Hypermagnesemia
-D. Hypocalcemia
+
+- **A.** Hypernatremia
+- **B.** Hypokalemia
+- **C.** Hypermagnesemia
+- **D.** Hypocalcemia
 
 **2. Why is a mandatory 36-hour washout period required when switching a heart failure patient from Enalapril to Sacubitril/Valsartan (ARNI)?**
-A. To prevent severe rebound hypertension
-B. To avoid dual inhibition of bradykinin breakdown and severe angioedema
-C. To prevent acute lactic acidosis from renal tubular overload
-D. To allow restoration of hepatic CYP3A4 enzyme levels
+
+- **A.** To prevent severe rebound hypertension
+- **B.** To avoid dual inhibition of bradykinin breakdown and severe angioedema
+- **C.** To prevent acute lactic acidosis from renal tubular overload
+- **D.** To allow restoration of hepatic CYP3A4 enzyme levels
 
 **3. Which antianginal drug selectively inhibits the SA nodal funny current (I<sub>f</sub>) and produces characteristic visual brightness disturbances (phosphenes)?**
-A. Ranolazine
-B. Nicorandil
-C. Ivabradine
-D. Trimetazidine
+
+- **A.** Ranolazine
+- **B.** Nicorandil
+- **C.** Ivabradine
+- **D.** Trimetazidine
 
 **4. Which drug class is CONTRAINDICATED in Prinzmetal (vasospastic) angina because it can worsen coronary artery spasm?**
-A. Dihydropyridine calcium channel blockers
-B. Long-acting organic nitrates
-C. Non-selective β-blockers (e.g., Propranolol)
-D. Non-dihydropyridine calcium channel blockers
+
+- **A.** Dihydropyridine calcium channel blockers
+- **B.** Long-acting organic nitrates
+- **C.** Non-selective β-blockers (e.g., Propranolol)
+- **D.** Non-dihydropyridine calcium channel blockers
 
 **5. Which combination is strictly contraindicated due to synergistic cGMP accumulation causing profound, potentially fatal hypotension?**
-A. Nitroglycerin + Metoprolol
-B. Isosorbide dinitrate + Sildenafil
-C. Amlodipine + Lisinopril
-D. Digoxin + Spironolactone
+
+- **A.** Nitroglycerin + Metoprolol
+- **B.** Isosorbide dinitrate + Sildenafil
+- **C.** Amlodipine + Lisinopril
+- **D.** Digoxin + Spironolactone
 
 <details>
 <summary><strong>Reveal Answer Key & 1-Line Explanations</strong></summary>

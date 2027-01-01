@@ -5,8 +5,6 @@ category: "Pharmacology"
 pubDate: 2027-01-01
 ---
 
-*By BreakingConcept Editorial Team · Concept Library: Pharmacology*
-
 > **Quick Exam Takeaway Box**
 > - **Asthma vs COPD First-Line Split:** **Inhaled Corticosteroids (ICS)** are the cornerstone controller in **asthma** (chronic eosinophilic airway inflammation); **long-acting bronchodilators (LAMA/LABA)** such as Tiotropium are the cornerstone in **COPD**.
 > - **LABA Black-Box Rule (GPAT Classic):** **Never use a LABA (Salmeterol, Formoterol) as monotherapy in asthma**—always pair it with an ICS (e.g., **Budesonide + Formoterol**) to prevent asthma-related mortality.
@@ -73,9 +71,6 @@ Asthma is characterized by **reversible airway obstruction**, bronchial hyperres
 - **Montelukast Neuropsychiatric Boxed Warning:** Montelukast carries a regulatory warning for **agitation, vivid dreams, depression, and suicidal ideation**—counsel patients and monitor mood changes.
 - **Acute Severe Asthma (Status Asthmaticus) Protocol:** Nebulized **Salbutamol + Ipratropium** + **Systemic Corticosteroids** (IV Hydrocortisone or oral Prednisolone) + O₂ + IV **Magnesium Sulfate** (smooth muscle Ca²⁺ antagonist) for refractory cases. **Never give sedatives or non-selective β-blockers (Propranolol).**
 
-## Interactive 3D Anatomy Lab Callout
-> **Explore the Respiratory Tree in 3D:** Inspect the trachea, primary bronchi, and pulmonary lobes in the **Lungs** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to connect smooth muscle bronchoconstriction and inhaled drug deposition to real lung anatomy.
-
 ## Visual Concept Map
 
 ![Asthma & COPD Pharmacology — 4 Airway Targets](/uploads/asthma-copd-targets.svg)
@@ -83,34 +78,39 @@ Asthma is characterized by **reversible airway obstruction**, bronchial hyperres
 ## 5 High-Yield GPAT Active-Recall MCQs
 
 **1. Which inhaled corticosteroid is administered as an inactive prodrug activated specifically by pulmonary esterases, minimizing the risk of oral candidiasis?**
-A. Budesonide
-B. Fluticasone propionate
-C. Ciclesonide
-D. Beclomethasone dipropionate
+
+- **A.** Budesonide
+- **B.** Fluticasone propionate
+- **C.** Ciclesonide
+- **D.** Beclomethasone dipropionate
 
 **2. Which anti-asthmatic drug is specifically preferred for prophylaxis of aspirin-induced asthma (Samter's triad)?**
-A. Ipratropium bromide
-B. Montelukast
-C. Salmeterol
-D. Sodium cromoglycate
+
+- **A.** Ipratropium bromide
+- **B.** Montelukast
+- **C.** Salmeterol
+- **D.** Sodium cromoglycate
 
 **3. A COPD patient stabilized on oral Theophylline is prescribed Ciprofloxacin for a urinary tract infection and develops severe nausea, tachycardia, and seizures. What is the mechanism of this interaction?**
-A. Ciprofloxacin displaces Theophylline from renal tubular transporters
-B. Ciprofloxacin inhibits CYP1A2, reducing Theophylline clearance
-C. Ciprofloxacin induces β₂-receptor downregulation in the myocardium
-D. Ciprofloxacin directly blocks adenosine A₁ receptors synergistically
+
+- **A.** Ciprofloxacin displaces Theophylline from renal tubular transporters
+- **B.** Ciprofloxacin inhibits CYP1A2, reducing Theophylline clearance
+- **C.** Ciprofloxacin induces β₂-receptor downregulation in the myocardium
+- **D.** Ciprofloxacin directly blocks adenosine A₁ receptors synergistically
 
 **4. Why is Salmeterol strictly contraindicated as monotherapy in bronchial asthma?**
-A. It causes rapid tachyphylaxis of M₃ receptors
-B. It masks worsening airway inflammation and increases risk of fatal asthma exacerbations
-C. It induces severe irreversible bronchospasm via 5-LOX activation
-D. It causes systemic adrenal suppression within 48 hours
+
+- **A.** It causes rapid tachyphylaxis of M₃ receptors
+- **B.** It masks worsening airway inflammation and increases risk of fatal asthma exacerbations
+- **C.** It induces severe irreversible bronchospasm via 5-LOX activation
+- **D.** It causes systemic adrenal suppression within 48 hours
 
 **5. Which biological monoclonal antibody targets free circulating IgE to prevent mast cell sensitization in severe allergic asthma?**
-A. Mepolizumab
-B. Dupilumab
-C. Omalizumab
-D. Benralizumab
+
+- **A.** Mepolizumab
+- **B.** Dupilumab
+- **C.** Omalizumab
+- **D.** Benralizumab
 
 <details>
 <summary><strong>Reveal Answer Key & 1-Line Explanations</strong></summary>

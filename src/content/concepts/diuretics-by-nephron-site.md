@@ -5,8 +5,6 @@ category: "Pharmacology"
 pubDate: 2027-01-01
 ---
 
-*By BreakingConcept Editorial Team · Concept Library: Pharmacology*
-
 > **Quick Exam Takeaway Box**
 > - **High-Ceiling Power:** **Loop diuretics** (Furosemide, Torsemide, Bumetanide) block the **NKCC2 (Na⁺/K⁺/2Cl⁻)** cotransporter in the Thick Ascending Limb (TAL), excreting up to **20–25% of filtered Na⁺**—the highest efficacy among all diuretics.
 > - **Calcium Rule (GPAT Goldmine):** **Loops Lose Ca²⁺** (hypercalciuria; used in hypercalcemia), whereas **Thiazides Retain Ca²⁺** (hypocalciuria; used to prevent recurrent calcium oxalate kidney stones).
@@ -83,9 +81,6 @@ Diuretics increase urine output (**diuresis**) primarily by inhibiting renal tub
 - **Mannitol Contraindication Trap:** Mannitol is **strictly contraindicated in acute pulmonary edema and active intracranial hemorrhage** because it transiently expands intravascular volume before diuresis, worsening pulmonary congestion.
 - **Renal Failure Efficacy:** Conventional thiazides lose efficacy when GFR < 30 mL/min—except **Metolazone**, which stays effective in advanced CKD and pairs with loop diuretics for sequential nephron blockade.
 
-## Interactive 3D Anatomy Lab Callout
-> **Inspect the Kidney in 3D:** Open the **Kidney** model in the [BreakingConcept 3D Anatomy Lab](/3d-lab/) to explore the renal cortex, medullary pyramids, and renal pelvis where cortical tubules (PCT/DCT) and medullary loops of Henle regulate fluid balance.
-
 ## Visual Concept Map
 
 ![Diuretics by Nephron Site — GPAT Quick Map](/uploads/diuretics-nephron-map.svg)
@@ -93,34 +88,39 @@ Diuretics increase urine output (**diuresis**) primarily by inhibiting renal tub
 ## 5 High-Yield GPAT Active-Recall MCQs
 
 **1. Which loop diuretic lacks a sulfonamide moiety and is preferred in patients with severe sulfonamide allergy?**
-A. Bumetanide
-B. Torsemide
-C. Ethacrynic acid
-D. Furosemide
+
+- **A.** Bumetanide
+- **B.** Torsemide
+- **C.** Ethacrynic acid
+- **D.** Furosemide
 
 **2. Which diuretic is used prophylactically to reduce recurrent calcium oxalate kidney stones due to its hypocalciuric action?**
-A. Furosemide
-B. Hydrochlorothiazide
-C. Acetazolamide
-D. Mannitol
+
+- **A.** Furosemide
+- **B.** Hydrochlorothiazide
+- **C.** Acetazolamide
+- **D.** Mannitol
 
 **3. A bipolar patient develops lithium-induced nephrogenic diabetes insipidus. Which diuretic specifically blocks lithium entry into collecting duct principal cells?**
-A. Spironolactone
-B. Amiloride
-C. Chlorthalidone
-D. Acetazolamide
+
+- **A.** Spironolactone
+- **B.** Amiloride
+- **C.** Chlorthalidone
+- **D.** Acetazolamide
 
 **4. Which pair of diuretics BOTH cause metabolic acidosis?**
-A. Furosemide and Hydrochlorothiazide
-B. Acetazolamide and Spironolactone
-C. Torsemide and Chlorthalidone
-D. Bumetanide and Indapamide
+
+- **A.** Furosemide and Hydrochlorothiazide
+- **B.** Acetazolamide and Spironolactone
+- **C.** Torsemide and Chlorthalidone
+- **D.** Bumetanide and Indapamide
 
 **5. Why is intravenous Mannitol strictly contraindicated in acute pulmonary edema with decompensated heart failure?**
-A. It causes severe hyperkalemia triggering ventricular arrhythmias
-B. It inhibits renal prostaglandin synthesis and collapses GFR
-C. It acutely expands extracellular intravascular volume, worsening pulmonary congestion
-D. It produces severe metabolic alkalosis and respiratory depression
+
+- **A.** It causes severe hyperkalemia triggering ventricular arrhythmias
+- **B.** It inhibits renal prostaglandin synthesis and collapses GFR
+- **C.** It acutely expands extracellular intravascular volume, worsening pulmonary congestion
+- **D.** It produces severe metabolic alkalosis and respiratory depression
 
 <details>
 <summary><strong>Reveal Answer Key & 1-Line Explanations</strong></summary>

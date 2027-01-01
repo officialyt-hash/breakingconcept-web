@@ -58,6 +58,7 @@ const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { 
       <div class="bc-art-meta-bar">
         <div class="bc-art-meta-left">
           <span class="bc-stat-pill" id="bc-read-time">Study Guide</span>
+          <span class="bc-stat-pill">BreakingConcept Editorial Team</span>
           {formattedDate && <span class="bc-stat-pill">Updated {formattedDate}</span>}
           {subject && <span class="bc-stat-pill">{subject}</span>}
         </div>
@@ -105,6 +106,209 @@ const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { 
     (function () {
       var body = document.getElementById('bc-article-body');
       if (!body) return;
+
+      /* 1. Enhance Quick Exam Takeaway card */
+      var firstBq = body.querySelector('blockquote');
+      if (firstBq && /quick exam takeaway/i.test(firstBq.textContent || '')) {
+        firstBq.classList.add('bc-takeaway-card');
+      }
+
+      /* 2. Enhance Clinical & GPAT Traps into scannable alert cards */
+      body.querySelectorAll('h2').forEach(function (h2) {
+        if (/clinical\s*&\s*gpat\s*traps|gpat\s*traps/i.test(h2.textContent || '')) {
+          var next = h2.nextElementSibling;
+          if (next && next.tagName === 'UL') {
+            next.classList.add('bc-traps-grid');
+            next.querySelectorAll('li').forEach(function (li) {
+              var badge = document.createElement('span');
+              badge.className = 'bc-trap-badge';
+              badge.textContent = 'TRAP';
+              li.insertBefore(badge, li.firstChild);
+            });
+          }
+        }
+        /* 3. Enhance Visual Concept Map image container */
+        if (/visual concept map/i.test(h2.textContent || '')) {
+          var figP = h2.nextElementSibling;
+          if (figP && figP.querySelector('img')) {
+            var img = figP.querySelector('img');
+            var wrap = document.createElement('figure');
+            wrap.className = 'bc-figure-card';
+            wrap.appendChild(img);
+            if (img.alt) {
+              var cap = document.createElement('figcaption');
+              cap.className = 'bc-figure-cap';
+              cap.textContent = img.alt;
+              wrap.appendChild(cap);
+            }
+            figP.replaceWith(wrap);
+          }
+        }
+      });
+
+      /* 4. Enhance Disclaimer note */
+      body.querySelectorAll('p').forEach(function (p) {
+        if (/for b\.pharm\s*&\s*gpat educational use only/i.test(p.textContent || '')) {
+          p.classList.add('bc-disclaimer-note');
+        }
+      });
+
+      /* 5. Transform GPAT Active-Recall MCQs into a live interactive quiz */
+      var mcqHeading = Array.prototype.find.call(body.querySelectorAll('h2'), function (h) {
+        return /gpat active-recall mcqs|practice mcqs/i.test(h.textContent || '');
+      });
+      if (mcqHeading) {
+        var nodes = [];
+        var cur = mcqHeading.nextElementSibling;
+        var detailsNode = null;
+        while (cur && cur.tagName !== 'H2' && !cur.classList.contains('bc-art-end') && !cur.classList.contains('bc-disclaimer-note')) {
+          nodes.push(cur);
+          if (cur.tagName === 'DETAILS') {
+            detailsNode = cur;
+            break;
+          }
+          cur = cur.nextElementSibling;
+        }
+        var answers = [];
+        if (detailsNode) {
+          detailsNode.querySelectorAll('li').forEach(function (li) {
+            var txt = (li.textContent || '').trim();
+            var m = txt.match(/^([A-D])\s*[—–\-:]/i);
+            answers.push({
+              letter: m ? m[1].toUpperCase() : '',
+              html: li.innerHTML
+            });
+          });
+        }
+        var questions = [];
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (el.tagName === 'P' && /^\s*\d+\.\s+/.test(el.textContent || '')) {
+            var qText = (el.querySelector('strong') ? el.querySelector('strong').textContent : el.textContent).replace(/^\s*\d+\.\s*/, '').trim();
+            var opts = [];
+            var nextEl = nodes[i + 1];
+            if (nextEl && nextEl.tagName === 'UL') {
+              nextEl.querySelectorAll('li').forEach(function (li) {
+                var t = (li.textContent || '').trim();
+                var om = t.match(/^([A-D])[\.\):]\s*(.*)$/i);
+                if (om) opts.push({ letter: om[1].toUpperCase(), text: om[2].trim() });
+              });
+            } else {
+              var raw = (el.textContent || '').replace(/^\s*\d+\.\s*/, '');
+              var lines = raw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+              lines.forEach(function (ln) {
+                var om = ln.match(/^([A-D])[\.\)]\s*(.*)$/i);
+                if (om) opts.push({ letter: om[1].toUpperCase(), text: om[2].trim() });
+              });
+            }
+            if (opts.length >= 2) {
+              questions.push({ q: qText, opts: opts });
+            }
+          }
+        }
+        if (questions.length > 0 && answers.length === questions.length) {
+          var shell = document.createElement('div');
+          shell.className = 'bc-quiz-shell';
+          var bar = document.createElement('div');
+          bar.className = 'bc-quiz-bar';
+          var scoreEl = document.createElement('div');
+          scoreEl.className = 'bc-quiz-score';
+          scoreEl.textContent = 'Interactive Quiz · Score: 0 / ' + questions.length;
+          var actWrap = document.createElement('div');
+          actWrap.className = 'bc-quiz-actions';
+          var revealBtn = document.createElement('button');
+          revealBtn.type = 'button';
+          revealBtn.className = 'bc-quiz-btn';
+          revealBtn.textContent = 'Reveal All';
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'bc-quiz-btn';
+          resetBtn.textContent = 'Reset';
+          actWrap.appendChild(revealBtn);
+          actWrap.appendChild(resetBtn);
+          bar.appendChild(scoreEl);
+          bar.appendChild(actWrap);
+          shell.appendChild(bar);
+
+          var state = questions.map(function () { return null; });
+          function updateScore() {
+            var correct = state.filter(function (s) { return s === true; }).length;
+            var attempted = state.filter(function (s) { return s !== null; }).length;
+            scoreEl.textContent = 'Interactive Quiz · Score: ' + correct + ' / ' + questions.length + (attempted ? ' (' + attempted + ' answered)' : '');
+          }
+
+          var cardRefs = [];
+          questions.forEach(function (item, idx) {
+            var ans = answers[idx];
+            var card = document.createElement('div');
+            card.className = 'bc-mcq-card';
+            var qRow = document.createElement('div');
+            qRow.className = 'bc-mcq-q';
+            qRow.innerHTML = '<span class="bc-mcq-num">Q' + (idx + 1) + '</span><span>' + item.q + '</span>';
+            card.appendChild(qRow);
+
+            var optGrid = document.createElement('div');
+            optGrid.className = 'bc-mcq-opts';
+            var exp = document.createElement('div');
+            exp.className = 'bc-mcq-exp';
+            exp.innerHTML = ans.html;
+
+            var btns = [];
+            item.opts.forEach(function (op) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'bc-mcq-opt';
+              b.setAttribute('data-letter', op.letter);
+              b.innerHTML = '<span class="bc-mcq-letter">' + op.letter + '</span><span>' + op.text + '</span>';
+              b.addEventListener('click', function () {
+                if (state[idx] !== null) return;
+                var isRight = op.letter === ans.letter;
+                state[idx] = isRight;
+                btns.forEach(function (ob) {
+                  ob.disabled = true;
+                  var l = ob.getAttribute('data-letter');
+                  if (l === ans.letter) ob.classList.add('is-correct');
+                  else if (ob === b && !isRight) ob.classList.add('is-wrong');
+                });
+                exp.classList.add('is-open');
+                updateScore();
+              });
+              btns.push(b);
+              optGrid.appendChild(b);
+            });
+            card.appendChild(optGrid);
+            card.appendChild(exp);
+            shell.appendChild(card);
+            cardRefs.push({ btns: btns, exp: exp, ans: ans });
+          });
+
+          revealBtn.addEventListener('click', function () {
+            cardRefs.forEach(function (c, idx) {
+              if (state[idx] === null) state[idx] = false;
+              c.btns.forEach(function (ob) {
+                ob.disabled = true;
+                if (ob.getAttribute('data-letter') === c.ans.letter) ob.classList.add('is-correct');
+              });
+              c.exp.classList.add('is-open');
+            });
+            updateScore();
+          });
+          resetBtn.addEventListener('click', function () {
+            state = questions.map(function () { return null; });
+            cardRefs.forEach(function (c) {
+              c.btns.forEach(function (ob) {
+                ob.disabled = false;
+                ob.classList.remove('is-correct', 'is-wrong');
+              });
+              c.exp.classList.remove('is-open');
+            });
+            updateScore();
+          });
+
+          mcqHeading.parentNode.insertBefore(shell, nodes[0]);
+          nodes.forEach(function (n) { n.remove(); });
+        }
+      }
 
       var words = (body.innerText || '').trim().split(/\s+/).filter(Boolean).length;
       var mins = Math.max(1, Math.ceil(words / 200));

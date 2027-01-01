@@ -5,10 +5,8 @@ category: "Pharmacology"
 pubDate: 2027-01-01
 ---
 
-*By BreakingConcept Editorial Team · Concept Library: Pharmacology*
-
 > **Quick Exam Takeaway Box**
-> - **Receptor Split:** **Muscarinic (M₁–M₅)** are GPCRs (M₁, M₃, M₅ = **Gq** → ↑IP₃/DAG; M₂, M₄ = **Gi** → ↓cAMP). **Nicotinic (N_N, N_M)** are ligand-gated **Na⁺/K⁺ ion channels**.
+> - **Receptor Split:** **Muscarinic (M₁–M₅)** are GPCRs (M₁, M₃, M₅ = **Gq** → ↑IP₃/DAG; M₂, M₄ = **Gi** → ↓cAMP). **Nicotinic (Nₙ, Nₘ)** are ligand-gated **Na⁺/K⁺ ion channels**.
 > - **Rest & Digest vs Dry as a Bone:** Cholinomimetics cause **DUMBBELLS** (Diarrhea, Urination, Miosis, Bradycardia, Bronchospasm, Emesis, Lacrimation, Lethargy, Salivation); Atropine reverses all muscarinic effects—**not** nicotinic NMJ paralysis.
 > - **Organophosphate (OP) Antidote Duo:** **Atropine** (competitive muscarinic blocker, given first until secretions dry) + **Pralidoxime / 2-PAM** (regenerates AChE **before enzyme aging**).
 > - **BBB Penetration Rule:** **Tertiary amines** (Physostigmine, Atropine, Scopolamine) cross the blood-brain barrier; **quaternary amines** (Neostigmine, Pyridostigmine, Glycopyrrolate, Ipratropium) do **not**.
@@ -25,8 +23,8 @@ Acetylcholine (ACh) is the universal neurotransmitter at all **autonomic ganglia
    - **M₁ (CNS, Gastric Parietal/ECL cells — Gq):** Acid secretion, memory/cognition.
    - **M₂ (Heart SA/AV nodes — Gi):** Opens K⁺ channels → hyperpolarization → ↓ heart rate & ↓ AV conduction.
    - **M₃ (Smooth muscle, Glands, Eye, Endothelium — Gq):** Bronchoconstriction, GI peristalsis, bladder detrusor contraction, **miosis + accommodation**, exocrine secretions, and endothelial NO-mediated vasodilation.
-   - **N_M (Skeletal Muscle NMJ):** Depolarization and skeletal muscle contraction.
-   - **N_N (Autonomic Ganglia & Adrenal Medulla):** Ganglionic transmission and catecholamine release.
+   - **Nₘ (Skeletal Muscle NMJ):** Depolarization and skeletal muscle contraction.
+   - **Nₙ (Autonomic Ganglia & Adrenal Medulla):** Ganglionic transmission and catecholamine release.
 5. **Termination:** Rapid hydrolysis by **Acetylcholinesterase (AChE)** into choline + acetate.
 
 ### How Cholinergic & Anticholinergic Drugs Act
@@ -70,9 +68,6 @@ Acetylcholine (ACh) is the universal neurotransmitter at all **autonomic ganglia
 - **Myasthenia Gravis vs Cholinergic Crisis:** Both present with severe muscle weakness. **Edrophonium** (short-acting) transiently **improves** strength in Myasthenia Gravis (under-dosed) but **worsens** weakness in Cholinergic Crisis (over-dosed).
 - **Mushroom Poisoning Split:** Early-onset muscarinic poisoning (*Inocybe* / *Clitocybe* containing **muscarine**) is treated with **Atropine**; delayed-onset *Amanita phalloides* (amatoxin) causes fatal hepatic necrosis and is **not** reversed by Atropine.
 
-## Interactive 3D Anatomy Lab Callout
-> **Trace Autonomic Pathways in 3D:** Inspect central and peripheral autonomic structures in the **Nervous System** model and visualize the iris/ciliary muscle anatomy (miosis vs mydriasis) in the **Eye** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/).
-
 ## Visual Concept Map
 
 ![Cholinergic vs Anticholinergic Organ Effects](/uploads/ans-cholinergic-synapse.svg)
@@ -80,34 +75,39 @@ Acetylcholine (ACh) is the universal neurotransmitter at all **autonomic ganglia
 ## 5 High-Yield GPAT Active-Recall MCQs
 
 **1. Which drug is the specific antidote for central nervous system delirium caused by Atropine or Datura (Belladonna) poisoning?**
-A. Neostigmine
-B. Pyridostigmine
-C. Physostigmine
-D. Pralidoxime
+
+- **A.** Neostigmine
+- **B.** Pyridostigmine
+- **C.** Physostigmine
+- **D.** Pralidoxime
 
 **2. Which of the following anticholinergic drugs does NOT cross the blood-brain barrier and is preferred as a pre-anesthetic agent to reduce salivary secretions without causing sedation?**
-A. Atropine
-B. Scopolamine
-C. Glycopyrrolate
-D. Benztropine
+
+- **A.** Atropine
+- **B.** Scopolamine
+- **C.** Glycopyrrolate
+- **D.** Benztropine
 
 **3. Pralidoxime (2-PAM) is CONTRAINDICATED or ineffective in poisoning caused by which class of insecticides?**
-A. Malathion (Organophosphate)
-B. Parathion (Organophosphate)
-C. Carbaryl (Carbamate)
-D. Chlorpyrifos (Organophosphate)
+
+- **A.** Malathion (Organophosphate)
+- **B.** Parathion (Organophosphate)
+- **C.** Carbaryl (Carbamate)
+- **D.** Chlorpyrifos (Organophosphate)
 
 **4. Which muscarinic receptor subtype is coupled to a Gi protein and mediates vagal slowing of the sinoatrial (SA) node?**
-A. M₁
-B. M₂
-C. M₃
-D. M₅
+
+- **A.** M₁
+- **B.** M₂
+- **C.** M₃
+- **D.** M₅
 
 **5. Botulinum toxin produces flaccid paralysis by:**
-A. Competitively blocking nicotinic N_M receptors at the motor end-plate
-B. Inhibiting choline uptake into the presynaptic nerve terminal
-C. Cleaving SNARE proteins to prevent exocytotic release of acetylcholine
-D. Irreversibly phosphorylating acetylcholinesterase in the synaptic cleft
+
+- **A.** Competitively blocking nicotinic Nₘ receptors at the motor end-plate
+- **B.** Inhibiting choline uptake into the presynaptic nerve terminal
+- **C.** Cleaving SNARE proteins to prevent exocytotic release of acetylcholine
+- **D.** Irreversibly phosphorylating acetylcholinesterase in the synaptic cleft
 
 <details>
 <summary><strong>Reveal Answer Key & 1-Line Explanations</strong></summary>

@@ -5,8 +5,6 @@ category: "Pharmacology"
 pubDate: 2027-01-01
 ---
 
-*By BreakingConcept Editorial Team · Concept Library: Pharmacology*
-
 > **Quick Exam Takeaway Box**
 > - **Core Enzymatic Target:** NSAIDs inhibit **cyclooxygenase (COX / PGH₂ synthase)**, blocking conversion of **arachidonic acid** into prostaglandins (PGE₂, PGI₂) and thromboxane A₂ (TXA₂).
 > - **Aspirin's Unique Mechanism:** Unlike all other NSAIDs (reversible inhibitors), **Aspirin irreversibly acetylates a serine residue** in COX-1/COX-2. Because platelets lack nuclei, a low dose (75–150 mg/day) blocks TXA₂ for the platelet's entire **7–10 day lifespan**.
@@ -65,9 +63,6 @@ When cell membranes experience tissue injury or inflammatory cytokines, **phosph
 - **Patent Ductus Arteriosus (PDA):** **Indomethacin** or IV **Ibuprofen** closes a patent ductus arteriosus in premature neonates by blocking vasodilatory PGE₂; conversely, **Alprostadil (PGE₁)** keeps it open when needed.
 - **Salicylate Poisoning Acid-Base Pattern:** Early toxicity stimulates the medullary respiratory center (**respiratory alkalosis**), followed by uncoupling of oxidative phosphorylation and organic acid buildup (**high-anion-gap metabolic acidosis**). Treat with **IV Sodium Bicarbonate** (alkalinizes urine to trap ionized salicylate for excretion).
 
-## Interactive 3D Anatomy Lab Callout
-> **Visualize NSAID Target Organs in 3D:** Inspect the gastric mucosa layers in the **Stomach** model (where COX-1 protects against acid) and renal vascular anatomy in the **Kidney** model inside the [BreakingConcept 3D Anatomy Lab](/3d-lab/).
-
 ## Visual Concept Map
 
 ![Arachidonic Acid Cascade: COX-1 vs COX-2](/uploads/nsaids-cox-pathway.svg)
@@ -75,34 +70,39 @@ When cell membranes experience tissue injury or inflammatory cytokines, **phosph
 ## 5 High-Yield GPAT Active-Recall MCQs
 
 **1. Why does a single low dose of Aspirin (75 mg) inhibit platelet aggregation for 7–10 days despite its plasma half-life being only 15–20 minutes?**
-A. Aspirin accumulates in bone marrow megakaryocytes
-B. Aspirin irreversibly acetylates COX-1 in anucleate platelets that cannot synthesize new enzyme
-C. Aspirin permanently blocks platelet ADP (P2Y12) receptors
-D. Aspirin is converted into long-acting salicylic acid that blocks COX-2
+
+- **A.** Aspirin accumulates in bone marrow megakaryocytes
+- **B.** Aspirin irreversibly acetylates COX-1 in anucleate platelets that cannot synthesize new enzyme
+- **C.** Aspirin permanently blocks platelet ADP (P2Y12) receptors
+- **D.** Aspirin is converted into long-acting salicylic acid that blocks COX-2
 
 **2. Which NSAID is contraindicated in a patient with a documented severe sulfonamide allergy?**
-A. Naproxen
-B. Indomethacin
-C. Celecoxib
-D. Ketorolac
+
+- **A.** Naproxen
+- **B.** Indomethacin
+- **C.** Celecoxib
+- **D.** Ketorolac
 
 **3. Aspirin-exacerbated respiratory disease (aspirin-induced asthma) is primarily mediated by:**
-A. IgE-mediated mast cell degranulation
-B. Shunting of arachidonic acid toward 5-lipoxygenase and overproduction of leukotrienes
-C. Direct vagal stimulation of bronchial M₃ receptors
-D. Excessive bradykinin accumulation in pulmonary endothelium
+
+- **A.** IgE-mediated mast cell degranulation
+- **B.** Shunting of arachidonic acid toward 5-lipoxygenase and overproduction of leukotrienes
+- **C.** Direct vagal stimulation of bronchial M₃ receptors
+- **D.** Excessive bradykinin accumulation in pulmonary endothelium
 
 **4. Which prostaglandin analog is specifically approved for preventing NSAID-induced gastric ulcers but is strictly contraindicated in pregnancy?**
-A. Latanoprost
-B. Alprostadil
-C. Misoprostol
-D. Carboprost
+
+- **A.** Latanoprost
+- **B.** Alprostadil
+- **C.** Misoprostol
+- **D.** Carboprost
 
 **5. Why do selective COX-2 inhibitors increase the risk of myocardial infarction and stroke compared with non-selective NSAIDs?**
-A. They directly activate platelet GP IIb/IIIa receptors
-B. They inhibit endothelial vasodilatory PGI₂ while leaving platelet prothrombotic TXA₂ unopposed
-C. They irreversibly acetylate hepatic antithrombin III
-D. They cause severe hypokalemia and coronary vasospasm
+
+- **A.** They directly activate platelet GP IIb/IIIa receptors
+- **B.** They inhibit endothelial vasodilatory PGI₂ while leaving platelet prothrombotic TXA₂ unopposed
+- **C.** They irreversibly acetylate hepatic antithrombin III
+- **D.** They cause severe hypokalemia and coronary vasospasm
 
 <details>
 <summary><strong>Reveal Answer Key & 1-Line Explanations</strong></summary>
