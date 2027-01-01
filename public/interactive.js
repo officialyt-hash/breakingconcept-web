@@ -283,14 +283,9 @@
     items.forEach(function (item) {
       var key = item.getAttribute('data-match');
       item.classList.toggle('is-active', key === activeKey);
-      item.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || item.classList.contains('is-active')) return;
-        var href = item.getAttribute('href');
-        if (!href) return;
-        e.preventDefault();
+      item.addEventListener('pointerdown', function () {
         items.forEach(function (el) { el.classList.remove('is-active'); });
         item.classList.add('is-active');
-        setTimeout(function () { window.location.href = href; }, 170);
       });
     });
   }
