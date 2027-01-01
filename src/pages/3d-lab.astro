@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { anatomyModels } from '../data/anatomyModels';
+const first = anatomyModels[0];
+---
+<BaseLayout
+  title="3D Human Anatomy Studio | BreakingConcept"
+  description="Interactive 3D Human Anatomy Lab for B.Pharm and GPAT students with rotatable GLB organ models, drug receptor targets, and viva points."
+>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+  <section class="bc-page-band bc-band-teal">
+    <div class="bc-container">
+      <div class="bc-eyebrow"><span class="bc-dot"></span>Native 3D Anatomy Studio</div>
+      <h1 class="bc-page-title">3D Human Anatomy Lab</h1>
+      <p class="bc-page-sub">Inspect rotatable 3D organ models paired directly with B.Pharm drug targets and high-yield HAP viva notes. Fast on mobile, zero iframe lag.</p>
+    </div>
+  </section>
+
+  <section class="bc-main-band">
+    <div class="bc-container">
+      <div class="bc-organ-grid" id="bc-organ-grid">
+        {anatomyModels.map((m, idx) => (
+          <button type="button" class={idx === 0 ? "bc-organ-btn bc-on" : "bc-organ-btn"} data-id={m.id}>
+            <span class="bc-organ-sys">{m.system}</span>
+            <span class="bc-organ-name">{m.name}</span>
+            <span class="bc-organ-course">{m.course}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="bc-lab-grid">
+        <div class="bc-stage-card">
+          <div class="bc-stage-bar">
+            <div class="bc-stage-title" id="bc-stage-label">{first.name} &middot; 3D Viewport</div>
+            <div class="bc-stage-controls">
+              <button type="button" class="bc-tool-btn" id="bc-btn-rotate">Auto-Rotate: On</button>
+              <button type="button" class="bc-tool-btn" id="bc-btn-reset">Reset View</button>
+              <button type="button" class="bc-tool-btn" id="bc-btn-bg">Stage: Dark</button>
+              <label class="bc-tool-btn bc-file-btn">
+                Preview Local .GLB
+                <input type="file" id="bc-local-glb" accept=".glb,.gltf" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="bc-viewer-wrap bc-stage-dark" id="bc-viewer-wrap">
+            <model-viewer
+              id="bc-model-viewer"
+              src={first.modelUrl}
+              alt={first.name + " 3D Model"}
+              camera-controls
+              auto-rotate
+              shadow-intensity="1"
+              exposure="1.05"
+              interaction-prompt="auto"
+              style="width: 100%; height: 100%; display: none;"
+            ></model-viewer>
+
+            <div class="bc-model-empty" id="bc-model-empty">
+              <div class="bc-cube-badge">3D</div>
+              <h3 id="bc-empty-title">Ready for {first.name} 3D Mesh</h3>
+              <p id="bc-empty-path">Upload <code>public{first.modelUrl}</code> (or set a Cloudflare R2 URL in <code>src/data/anatomyModels.ts</code>) to activate this organ.</p>
+              <label class="bc-btn-solid" style="cursor: pointer;">
+                Test a .GLB File From This PC
+                <input type="file" id="bc-local-glb-2" accept=".glb,.gltf" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bc-inspector-card" id="bc-inspector">
+          <div class="bc-bcard-kicker" id="bc-ins-course">{first.course} &middot; {first.system}</div>
+          <h2 class="bc-ins-title" id="bc-ins-name">{first.name}</h2>
+          <p class="bc-ins-summary" id="bc-ins-summary">{first.summary}</p>
+
+          <div class="bc-ins-block">
+            <h4>Key Pharmacology Drug Targets</h4>
+            <div class="bc-target-pills" id="bc-ins-targets">
+              {first.drugTargets.map((t) => (
+                <span class="bc-target-pill">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="bc-ins-block">
+            <h4>High-Yield HAP &amp; Viva Points</h4>
+            <ul class="bc-viva-list" id="bc-ins-viva">
+              {first.vivaPoints.map((v) => (
+                <li>{v}</li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ anatomyModels }}>
+    (function () {
+      var viewer = document.getElementById('bc-model-viewer');
+      var emptyBox = document.getElementById('bc-model-empty');
+      var wrap = document.getElementById('bc-viewer-wrap');
+      var stageLabel = document.getElementById('bc-stage-label');
+      var emptyTitle = document.getElementById('bc-empty-title');
+      var emptyPath = document.getElementById('bc-empty-path');
+      var insCourse = document.getElementById('bc-ins-course');
+      var insName = document.getElementById('bc-ins-name');
+      var insSummary = document.getElementById('bc-ins-summary');
+      var insTargets = document.getElementById('bc-ins-targets');
+      var insViva = document.getElementById('bc-ins-viva');
+      var localObjectUrl = null;
+
+      function showViewer(url, label) {
+        if (!viewer || !emptyBox) return;
+        viewer.setAttribute('src', url);
+        viewer.setAttribute('alt', label + ' 3D Model');
+        viewer.style.display = 'block';
+        emptyBox.style.display = 'none';
+      }
+
+      function showEmpty(m) {
+        if (!viewer || !emptyBox) return;
+        viewer.style.display = 'none';
+        emptyBox.style.display = 'flex';
+        if (emptyTitle) emptyTitle.textContent = 'Ready for ' + m.name + ' 3D Mesh';
+        if (emptyPath) emptyPath.innerHTML = 'Upload <code>public' + m.modelUrl + '</code> (or set a Cloudflare R2 URL in <code>src/data/anatomyModels.ts</code>) to activate this organ.';
+      }
+
+      function loadOrgan(m) {
+        if (stageLabel) stageLabel.textContent = m.name + ' | 3D Viewport';
+        if (insCourse) insCourse.textContent = m.course + ' | ' + m.system;
+        if (insName) insName.textContent = m.name;
+        if (insSummary) insSummary.textContent = m.summary;
+        if (insTargets) {
+          insTargets.innerHTML = m.drugTargets.map(function (t) { return '<span class="bc-target-pill">' + t + '</span>'; }).join('');
+        }
+        if (insViva) {
+          insViva.innerHTML = m.vivaPoints.map(function (v) { return '<li>' + v + '</li>'; }).join('');
+        }
+        fetch(m.modelUrl, { method: 'HEAD' }).then(function (res) {
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && !ct.includes('text/html')) {
+            showViewer(m.modelUrl, m.name);
+          } else {
+            showEmpty(m);
+          }
+        }).catch(function () {
+          showEmpty(m);
+        });
+      }
+
+      var btns = document.querySelectorAll('#bc-organ-grid .bc-organ-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-id');
+          var found = anatomyModels.find(function (x) { return x.id === id; });
+          if (!found) return;
+          btns.forEach(function (b) { b.classList.remove('bc-on'); });
+          btn.classList.add('bc-on');
+          loadOrgan(found);
+        });
+      });
+
+      var rotating = true;
+      var rotBtn = document.getElementById('bc-btn-rotate');
+      if (rotBtn && viewer) {
+        rotBtn.addEventListener('click', function () {
+          rotating = !rotating;
+          if (rotating) viewer.setAttribute('auto-rotate', '');
+          else viewer.removeAttribute('auto-rotate');
+          rotBtn.textContent = 'Auto-Rotate: ' + (rotating ? 'On' : 'Off');
+        });
+      }
+
+      var resetBtn = document.getElementById('bc-btn-reset');
+      if (resetBtn && viewer) {
+        resetBtn.addEventListener('click', function () {
+          viewer.cameraOrbit = 'auto auto auto';
+          viewer.fieldOfView = 'auto';
+        });
+      }
+
+      var darkStage = true;
+      var bgBtn = document.getElementById('bc-btn-bg');
+      if (bgBtn && wrap) {
+        bgBtn.addEventListener('click', function () {
+          darkStage = !darkStage;
+          wrap.classList.toggle('bc-stage-dark', darkStage);
+          wrap.classList.toggle('bc-stage-light', !darkStage);
+          bgBtn.textContent = 'Stage: ' + (darkStage ? 'Dark' : 'Light');
+        });
+      }
+
+      function handleLocalFile(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+        localObjectUrl = URL.createObjectURL(file);
+        if (stageLabel) stageLabel.textContent = file.name + ' (Local Preview)';
+        showViewer(localObjectUrl, file.name);
+      }
+      var f1 = document.getElementById('bc-local-glb');
+      var f2 = document.getElementById('bc-local-glb-2');
+      if (f1) f1.addEventListener('change', handleLocalFile);
+      if (f2) f2.addEventListener('change', handleLocalFile);
+
+      loadOrgan(anatomyModels[0]);
+    })();
+  </script>
+</BaseLayout>
