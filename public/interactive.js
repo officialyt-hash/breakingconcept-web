@@ -161,3 +161,109 @@
     }
   });
 })();
+
+/* === BC PRO UI POLISH PACK JS v1 === */
+(function () {
+  function initFloatingNavPill() {
+    const nav = document.querySelector("header nav, .nav-links, .site-nav");
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll(":scope > a"));
+    if (links.length < 2) return;
+    nav.classList.add("bc-pill-nav");
+    let pill = nav.querySelector(".bc-nav-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "bc-nav-pill";
+      pill.setAttribute("aria-hidden", "true");
+      nav.prepend(pill);
+    }
+    const pathNow = window.location.pathname.replace(/\/+$/, "") || "/";
+    let activeLink = links.find((a) => {
+      const href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+      return href === pathNow || (href !== "/" && pathNow.startsWith(href));
+    }) || null;
+
+    function movePill(el) {
+      if (!el || window.innerWidth <= 768) {
+        pill.style.opacity = "0";
+        return;
+      }
+      const navRect = nav.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      const padX = 12;
+      const x = rect.left - navRect.left - padX;
+      const w = rect.width + padX * 2;
+      pill.style.width = w.toFixed(1) + "px";
+      pill.style.transform = "translate3d(" + x.toFixed(1) + "px, -50%, 0)";
+      pill.style.opacity = "1";
+    }
+
+    links.forEach((a) => {
+      a.addEventListener("mouseenter", () => movePill(a));
+      a.addEventListener("focus", () => movePill(a));
+    });
+    nav.addEventListener("mouseleave", () => movePill(activeLink));
+    window.addEventListener("resize", () => movePill(activeLink));
+    setTimeout(() => movePill(activeLink), 60);
+  }
+
+  function initHeroSequence() {
+    const hero = document.querySelector(".bc-hero, .hero, main > section:first-of-type");
+    if (!hero || hero.classList.contains("lab-hero")) return;
+    const targets = hero.querySelectorAll("h1, p, .hero-badge, .bc-badge, .hero-actions, .bc-hero-actions");
+    targets.forEach((el, idx) => {
+      if (idx < 4) el.classList.add("bc-hero-anim-" + (idx + 1));
+    });
+  }
+
+  function burstConfetti(x, y) {
+    const colors = ["#0f766e", "#14b8a6", "#4338ca", "#f59e0b", "#e11d48", "#38bdf8"];
+    for (let i = 0; i < 22; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "bc-confetti-dot";
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      dot.style.background = colors[i % colors.length];
+      document.body.appendChild(dot);
+      const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.35;
+      const dist = 42 + Math.random() * 68;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 22;
+      const rot = (Math.random() - 0.5) * 320;
+      dot.animate(
+        [
+          { transform: "translate(0, 0) scale(1) rotate(0deg)", opacity: 1 },
+          { transform: "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px) scale(0.4) rotate(" + rot.toFixed(0) + "deg)", opacity: 0 }
+        ],
+        { duration: 680 + Math.random() * 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+      );
+      setTimeout(() => dot.remove(), 980);
+    }
+  }
+
+  function initMcqConfetti() {
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+      setTimeout(() => {
+        const cls = (btn.className || "").toLowerCase();
+        if (cls.includes("correct") && !cls.includes("incorrect") && !cls.includes("wrong")) {
+          const r = btn.getBoundingClientRect();
+          burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+        }
+      }, 45);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      initFloatingNavPill();
+      initHeroSequence();
+      initMcqConfetti();
+    });
+  } else {
+    initFloatingNavPill();
+    initHeroSequence();
+    initMcqConfetti();
+  }
+})();

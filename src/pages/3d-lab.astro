@@ -58,7 +58,13 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
             </div>
 
             <div class="lab-loader" id="labLoader">
-              <div class="lab-spinner"></div>
+              <div class="lab-count-ring">
+                <svg viewBox="0 0 88 88" width="84" height="84">
+                  <circle class="ring-track" cx="44" cy="44" r="36" />
+                  <circle id="loaderRingBar" class="ring-bar" cx="44" cy="44" r="36" />
+                </svg>
+                <span id="loaderPct" class="ring-pct">0%</span>
+              </div>
               <div id="loaderText">Initializing 3D Dissection Engine...</div>
             </div>
 
@@ -179,6 +185,9 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     const viewportShell = document.getElementById("viewportShell");
     const loaderEl = document.getElementById("labLoader");
     const loaderText = document.getElementById("loaderText");
+    const loaderRingBar = document.getElementById("loaderRingBar");
+    const loaderPct = document.getElementById("loaderPct");
+    const RING_CIRC = 226.2;
     const statusBanner = document.getElementById("statusBanner");
     const statusBannerText = document.getElementById("statusBannerText");
 
@@ -288,9 +297,22 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
       statusBanner.hidden = false;
     }
 
-    function setLoading(isLoading, msg) {
+    function setLoaderProgress(pct) {
+      if (!loaderRingBar || !loaderPct) return;
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      const offset = RING_CIRC - (RING_CIRC * clamped) / 100;
+      loaderRingBar.style.strokeDashoffset = offset.toFixed(1);
+      loaderPct.textContent = clamped + "%";
+    }
+
+    function setLoading(isLoading, msg, pct) {
       loaderEl.style.display = isLoading ? "flex" : "none";
       if (msg) loaderText.textContent = msg;
+      if (typeof pct === "number") {
+        setLoaderProgress(pct);
+      } else if (isLoading) {
+        setLoaderProgress(12);
+      }
     }
 
     function disposeCurrentModel() {
@@ -644,7 +666,8 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
         (xhr) => {
           if (xhr.total > 0) {
             const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
-            loaderText.textContent = "Downloading " + meta.fileName + " (" + pct + "%)...";
+            setLoaderProgress(pct);
+            loaderText.textContent = "Downloading " + meta.fileName + "...";
           }
         },
         () => {
@@ -1247,6 +1270,36 @@ const modelsJson = JSON.stringify(ANATOMY_MODELS);
     .co-btn:hover { background: #1e293b; border-color: #2dd4bf; }
     .co-btn-warn { border-color: rgba(244, 63, 94, 0.6); color: #fda4af; }
     .co-btn-warn:hover { background: #be123c; color: #ffffff; border-color: #e11d48; }
+    .lab-count-ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+    }
+    .lab-count-ring svg { transform: rotate(-90deg); }
+    .lab-count-ring .ring-track {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 5;
+    }
+    .lab-count-ring .ring-bar {
+      fill: none;
+      stroke: #2dd4bf;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 226.2;
+      stroke-dashoffset: 198;
+      transition: stroke-dashoffset 0.18s ease-out;
+      filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.55));
+    }
+    .lab-count-ring .ring-pct {
+      position: absolute;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </BaseLayout>
 
