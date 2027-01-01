@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Structured B.Pharm notes, practical journals, 3D anatomy labs, and GPAT preparation built for pharmacy students.'
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const saved = localStorage.getItem('bc-theme');
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          BreakingConcept <span class="brand-tag">Pharma</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/bpharm/">B.Pharm Notes</a>
+          <a href="/labs/3d-body/">3D Body Lab</a>
+          <a href="/toolkit/">Toolkit</a>
+          <a href="/books/">eBooks</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle theme">
+            Dark
+          </button>
+          <a href="/books/" class="btn-primary">eBooks</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--ink);">BreakingConcept</strong> — PCI B.Pharm &amp; GPAT Study Platform
+        </div>
+        <div class="footer-links">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/disclaimer/">Disclaimer</a>
+          <a href="/terms-conditions/">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="/bpharm/">Notes</a>
+      <a href="/labs/3d-body/">3D Lab</a>
+      <a href="/toolkit/">Toolkit</a>
+      <a href="/books/">eBooks</a>
+    </nav>
+
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      const syncLabel = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) btn.textContent = isDark ? 'Light' : 'Dark';
+      };
+      syncLabel();
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('bc-theme', next);
+        syncLabel();
+      });
+    </script>
+  </body>
+</html>

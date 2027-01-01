@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const semesters = [
+  { num: 'Sem 1', code: 'BP101T–BP112P', href: '/bpharm/sem-1/' },
+  { num: 'Sem 2', code: 'BP201T–BP210P', href: '/bpharm/sem-2/' },
+  { num: 'Sem 3', code: 'BP301T–BP308P', href: '/bpharm/sem-3/' },
+  { num: 'Sem 4', code: 'BP401T–BP409P', href: '/bpharm/sem-4/' },
+  { num: 'Sem 5', code: 'BP501T–BP508P', href: '/bpharm/sem-5/' },
+  { num: 'Sem 6', code: 'BP601T–BP609P', href: '/bpharm/sem-6/' },
+  { num: 'Sem 7', code: 'BP701T–BP706P', href: '/bpharm/sem-7/' },
+  { num: 'Sem 8', code: 'BP801T–BP813P', href: '/bpharm/sem-8/' },
+];
+
+const hubs = [
+  {
+    meta: 'PCI SYLLABUS',
+    title: 'B.Pharm Study Notes & Practicals',
+    desc: 'Unit-wise notes, IP limit tests, balanced reactions, and external viva questions.',
+    href: '/bpharm/',
+  },
+  {
+    meta: '20 INTERACTIVE STUDIOS',
+    title: '3D Human Body Lab',
+    desc: 'Full male and female anatomy with Peel, Split, and MRI cross-section controls.',
+    href: '/labs/3d-body/',
+  },
+  {
+    meta: '1,098 MCQS + CALCULATORS',
+    title: 'Pharmacy Toolkit',
+    desc: 'GPAT subject-wise quizzes, PCI SGPA/CGPA calculator, and pediatric dose tools.',
+    href: '/toolkit/',
+  },
+  {
+    meta: 'DIRECT PDF • FROM ₹29',
+    title: 'Exam Revision eBooks',
+    desc: 'HAP-I (BP101T) solved Q&A guide and GPAT 2021–2024 verified PYQ bank.',
+    href: '/books/',
+  },
+];
+---
+
+<BaseLayout title="BreakingConcept — B.Pharm Notes, 3D Practicals & GPAT Prep">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">PCI B.PHARM • PRACTICALS • GPAT PREP</p>
+      <h1>Structured pharmacy notes, 3D practicals, and exam prep—built for fast revision.</h1>
+      <p class="lead">
+        Textbook-grade B.Pharm semester notes, IP practical journals, interactive 3D anatomy, and
+        GPAT question banks—fast on any phone, zero clutter.
+      </p>
+      <div class="hero-actions">
+        <a href="/bpharm/" class="btn-primary">Browse B.Pharm Notes</a>
+        <a href="/labs/3d-body/" class="btn-ghost">Open 3D Body Lab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Explore by Hub</h2>
+      </div>
+      <div class="hub-grid">
+        {hubs.map((hub) => (
+          <a href={hub.href} class="hub-card">
+            <span class="mono-meta">{hub.meta}</span>
+            <h3>{hub.title}</h3>
+            <p>{hub.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>B.Pharm Semesters (PCI Syllabus)</h2>
+      </div>
+      <div class="sem-grid">
+        {semesters.map((sem) => (
+          <a href={sem.href} class="sem-card">
+            <strong>{sem.num}</strong>
+            <span class="mono-meta">{sem.code}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 760px;
+    margin: 0 0 16px;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin: 0 0 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section {
+    padding: 44px 0 0;
+  }
+
+  .section-head h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .hub-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color 0.15s ease;
+  }
+
+  .hub-card:hover { border-color: var(--accent); }
+
+  .mono-meta {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .hub-card h3 {
+    font-size: 1.02rem;
+    margin: 0 0 8px;
+  }
+
+  .hub-card p {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .sem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .sem-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .sem-card:hover { border-color: var(--accent); }
+  .sem-card .mono-meta { margin-bottom: 0; color: var(--ink-muted); }
+</style>
