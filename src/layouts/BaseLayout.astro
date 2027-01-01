@@ -44,6 +44,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       const saved = localStorage.getItem('bc-theme');
       if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     </script>
+      <link rel="stylesheet" href="/interactive.css" />
   </head>
   <body>
     <header class="site-header">
@@ -109,5 +110,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         syncLabel();
       });
     </script>
+      <script src="/interactive.js" defer></script>
   </body>
 </html>

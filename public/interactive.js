@@ -1,0 +1,163 @@
+(function () {
+  if (window.__bcInteractiveInit) return;
+  window.__bcInteractiveInit = true;
+
+  // 1. Progress bar
+  var bar = document.createElement('div');
+  bar.id = 'bc-progress';
+  document.body.appendChild(bar);
+
+  // 2. Floating Jump + Back-to-Top buttons
+  var fabWrap = document.createElement('div');
+  fabWrap.id = 'bc-fab-wrap';
+  fabWrap.innerHTML =
+    '<button id="bc-top-btn" class="bc-fab" type="button" aria-label="Back to top">Top</button>' +
+    '<button id="bc-jump-btn" class="bc-fab" type="button" aria-label="Quick Jump">Jump</button>';
+  document.body.appendChild(fabWrap);
+
+  var topBtn = document.getElementById('bc-top-btn');
+  var jumpBtn = document.getElementById('bc-jump-btn');
+  var header = document.querySelector('header');
+
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    bar.style.width = pct + '%';
+    if (header) header.classList.toggle('bc-scrolled', scrollTop > 16);
+    if (topBtn) topBtn.classList.toggle('bc-show', scrollTop > 320);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 3. Card spotlight & hover lift
+  var cardSelectors = 'main article, main .card, main .sem-card, main .book-card, main .hub-card, main .note-card, main .concept-card';
+  var cards = document.querySelectorAll(cardSelectors);
+  cards.forEach(function (card) {
+    card.classList.add('bc-card-fx');
+    card.addEventListener('pointermove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  // 4. Scroll-reveal observer
+  var revealTargets = document.querySelectorAll('main section, main article');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('bc-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+    revealTargets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.92) {
+        el.classList.add('bc-reveal');
+        io.observe(el);
+      }
+    });
+  }
+
+  // 5. Quick-Jump Palette (Ctrl+K or / or Jump button)
+  var routes = [
+    { label: 'Home', url: '/', tag: 'Main' },
+    { label: 'Concept Library', url: '/concepts/', tag: 'Hub' },
+    { label: 'B.Pharm Semester Notes (Sem 1-8)', url: '/bpharm/', tag: 'Hub' },
+    { label: 'B.Pharm Practicals & Viva', url: '/bpharm/practicals/', tag: 'Lab' },
+    { label: 'eBooks Store', url: '/books/', tag: 'Store' },
+    { label: 'Semester 1 Notes', url: '/bpharm/#sem-1', tag: 'B.Pharm' },
+    { label: 'Semester 2 Notes', url: '/bpharm/#sem-2', tag: 'B.Pharm' },
+    { label: 'Semester 3 Notes', url: '/bpharm/#sem-3', tag: 'B.Pharm' },
+    { label: 'Semester 4 Notes', url: '/bpharm/#sem-4', tag: 'B.Pharm' },
+    { label: 'Semester 5 Notes', url: '/bpharm/#sem-5', tag: 'B.Pharm' },
+    { label: 'Semester 6 Notes', url: '/bpharm/#sem-6', tag: 'B.Pharm' },
+    { label: 'Semester 7 Notes', url: '/bpharm/#sem-7', tag: 'B.Pharm' },
+    { label: 'Semester 8 Notes', url: '/bpharm/#sem-8', tag: 'B.Pharm' },
+    { label: 'About BreakingConcept', url: '/about/', tag: 'Info' },
+    { label: 'Contact', url: '/contact/', tag: 'Info' }
+  ];
+
+  var backdrop = document.createElement('div');
+  backdrop.id = 'bc-cmd-backdrop';
+  backdrop.innerHTML =
+    '<div id="bc-cmd-box" role="dialog" aria-modal="true" aria-label="Quick Jump">' +
+      '<input id="bc-cmd-input" type="text" placeholder="Jump to semester, concepts, practicals, eBooks..." autocomplete="off" />' +
+      '<div id="bc-cmd-list"></div>' +
+    '</div>';
+  document.body.appendChild(backdrop);
+
+  var input = document.getElementById('bc-cmd-input');
+  var list = document.getElementById('bc-cmd-list');
+  var activeIdx = 0;
+
+  function renderList(query) {
+    var q = (query || '').toLowerCase().trim();
+    var filtered = routes.filter(function (r) {
+      return !q || r.label.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q);
+    });
+    activeIdx = 0;
+    list.innerHTML = filtered.length
+      ? filtered.map(function (r, idx) {
+          return '<a class="bc-cmd-item' + (idx === 0 ? ' bc-active' : '') + '" href="' + r.url + '">' +
+            '<span>' + r.label + '</span><span class="bc-cmd-tag">' + r.tag + '</span></a>';
+        }).join('')
+      : '<div style="padding:14px 12px;opacity:0.65;font-size:14px;">No matching section found.</div>';
+  }
+
+  function openCmd() {
+    backdrop.classList.add('bc-open');
+    input.value = '';
+    renderList('');
+    setTimeout(function () { input.focus(); }, 20);
+  }
+  function closeCmd() {
+    backdrop.classList.remove('bc-open');
+  }
+
+  jumpBtn.addEventListener('click', openCmd);
+  backdrop.addEventListener('click', function (e) {
+    if (e.target === backdrop) closeCmd();
+  });
+  input.addEventListener('input', function () { renderList(input.value); });
+  input.addEventListener('keydown', function (e) {
+    var items = list.querySelectorAll('.bc-cmd-item');
+    if (e.key === 'Escape') { closeCmd(); return; }
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[activeIdx].classList.remove('bc-active');
+      activeIdx = (activeIdx + 1) % items.length;
+      items[activeIdx].classList.add('bc-active');
+      items[activeIdx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[activeIdx].classList.remove('bc-active');
+      activeIdx = (activeIdx - 1 + items.length) % items.length;
+      items[activeIdx].classList.add('bc-active');
+      items[activeIdx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      items[activeIdx].click();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      backdrop.classList.contains('bc-open') ? closeCmd() : openCmd();
+    } else if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !backdrop.classList.contains('bc-open')) {
+      e.preventDefault();
+      openCmd();
+    }
+  });
+})();
