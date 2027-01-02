@@ -1,4 +1,2 @@
 https://*.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
 https://*.workers.dev/*
-  X-Robots-Tag: noindex, nofollow
