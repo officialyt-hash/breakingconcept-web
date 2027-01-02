@@ -9,7 +9,10 @@ const practicals = allBpharm
     const sa = Number(a.data.semester || 99);
     const sb = Number(b.data.semester || 99);
     if (sa !== sb) return sa - sb;
-    return String(a.data.subjectCode || a.data.title).localeCompare(String(b.data.subjectCode || b.data.title));
+    const ca = String(a.data.subjectCode || a.data.subject || "");
+    const cb = String(b.data.subjectCode || b.data.subject || "");
+    if (ca !== cb) return ca.localeCompare(cb);
+    return String(a.data.title || "").localeCompare(String(b.data.title || ""));
   });
 
 const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -20,6 +23,12 @@ const semCounts = Object.fromEntries(
 function slugOf(p) {
   return String(p.slug || p.id || "").replace(/\.mdx?$/i, "");
 }
+function subjectLabel(p) {
+  const code = String(p.data.subjectCode || "").trim();
+  const sub = String(p.data.subject || "").trim();
+  if (code && sub) return code + " - " + sub;
+  return sub || code || "General Practical";
+}
 function fmtDate(d) {
   if (!d) return '';
   try { return new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
@@ -27,12 +36,12 @@ function fmtDate(d) {
 }
 ---
 
-<BaseLayout title="B.Pharm Practicals & IP Viva Guides (Sem 1-8) | BreakingConcept" description="Semester-wise PCI B.Pharm practical manuals, IP assays, limit tests, labeled apparatus diagrams, calculations, and viva questions.">
+<BaseLayout title="B.Pharm Practicals & IP Viva Guides (Sem 1-8) | BreakingConcept" description="Semester-wise and subject-wise PCI B.Pharm practical manuals, IP assays, limit tests, labeled apparatus diagrams, calculations, and viva questions.">
   <section class="bc-page-band bc-band-amber">
     <div class="bc-container">
       <div class="bc-eyebrow bc-ey-amber"><span class="bc-dot"></span>PCI B.Pharm Lab &amp; Viva Hub</div>
-      <h1 class="bc-page-title">Practicals &amp; Viva Manuals (Sem 1-8)</h1>
-      <p class="bc-page-sub">Semester-wise IP assays, limit tests, preparations, and pharmacology practicals with labeled apparatus diagrams, calculations, and viva traps.</p>
+      <h1 class="bc-page-title">Practicals &amp; Viva Manuals (Sem 1?8)</h1>
+      <p class="bc-page-sub">Browse semester-wise and subject-wise IP assays, limit tests, preparations, and pharmacology practicals with labeled apparatus diagrams, calculations, and viva traps.</p>
     </div>
   </section>
 
@@ -45,17 +54,20 @@ function fmtDate(d) {
         ))}
       </div>
 
+      <div class="bc-sub-bar" id="bc-sub-bar" style="display:none;" role="tablist" aria-label="Filter practicals by subject"></div>
+
       {practicals.length === 0 ? (
-        <div class="bc-empty-box">Semester-wise IP Practical &amp; Viva guides are being added now. Check back shortly.</div>
+        <div class="bc-empty-box">Semester-wise &amp; subject-wise IP Practical &amp; Viva guides are being added now. Check back shortly.</div>
       ) : (
         <div class="bc-post-grid" id="bc-prac-grid">
           {practicals.map((p) => {
             const sem = Number(p.data.semester || 1);
+            const subLbl = subjectLabel(p);
             const badge = p.data.practicalType || p.data.subjectCode || ("Sem " + sem);
             const dateStr = fmtDate(p.data.pubDate);
             const href = '/bpharm/' + slugOf(p) + '/';
             return (
-              <a class="bc-post-card bc-has-cover" data-sem={String(sem)} href={href}>
+              <a class="bc-post-card bc-has-cover" data-sem={String(sem)} data-subject={subLbl} href={href}>
                 <div class="bc-card-cover-wrap">
                   {p.data.cover ? (
                     <img src={p.data.cover} alt={p.data.title} loading="lazy" decoding="async" class="bc-card-cover-img" />
@@ -72,6 +84,7 @@ function fmtDate(d) {
                     <span class="bc-card-sem-tag">Sem {sem}</span>
                     {dateStr && <span class="bc-card-date">{dateStr}</span>}
                   </div>
+                  <div class="bc-card-subject-line">{subLbl}</div>
                   <h3>{p.data.title}</h3>
                   <p>{p.data.description}</p>
                 </div>
@@ -80,29 +93,75 @@ function fmtDate(d) {
           })}
         </div>
       )}
-      <div class="bc-empty-box" id="bc-sem-empty" style="display:none;margin-top:1rem;">No practicals added for this semester yet.</div>
+      <div class="bc-empty-box" id="bc-sem-empty" style="display:none;margin-top:1rem;">No practicals added for this selection yet.</div>
     </div>
   </section>
 
   <script is:inline>
     (() => {
-      const chips = Array.from(document.querySelectorAll(".bc-sem-chip"));
+      const semChips = Array.from(document.querySelectorAll(".bc-sem-chip"));
+      const subBar = document.getElementById("bc-sub-bar");
       const cards = Array.from(document.querySelectorAll("#bc-prac-grid .bc-post-card"));
       const empty = document.getElementById("bc-sem-empty");
-      if (!chips.length) return;
-      chips.forEach((btn) => {
+      if (!semChips.length) return;
+      let activeSem = "all";
+      let activeSub = "all";
+
+      function rebuildSubjects() {
+        if (!subBar) return;
+        const counts = new Map();
+        cards.forEach((card) => {
+          if (activeSem !== "all" && card.getAttribute("data-sem") !== activeSem) return;
+          const sub = card.getAttribute("data-subject") || "General Practical";
+          counts.set(sub, (counts.get(sub) || 0) + 1);
+        });
+        const entries = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+        if (entries.length === 0) {
+          subBar.style.display = "none";
+          subBar.innerHTML = "";
+          return;
+        }
+        subBar.style.display = "flex";
+        subBar.innerHTML = "";
+        const total = entries.reduce((sum, e) => sum + e[1], 0);
+        const allBtn = document.createElement('button');
+        allBtn.type = "button";
+        allBtn.className = "bc-sub-chip" + (activeSub === "all" ? " is-active" : "");
+        allBtn.textContent = "All Subjects (" + total + ")";
+        allBtn.addEventListener("click", () => { activeSub = "all"; applyFilter(); rebuildSubjects(); });
+        subBar.appendChild(allBtn);
+        entries.forEach(([sub, cnt]) => {
+          const b = document.createElement('button');
+          b.type = "button";
+          b.className = "bc-sub-chip" + (activeSub === sub ? " is-active" : "");
+          b.textContent = sub + " (" + cnt + ")";
+          b.addEventListener("click", () => { activeSub = sub; applyFilter(); rebuildSubjects(); });
+          subBar.appendChild(b);
+        });
+      }
+
+      function applyFilter() {
+        let shown = 0;
+        cards.forEach((card) => {
+          const okSem = activeSem === "all" || card.getAttribute("data-sem") === activeSem;
+          const okSub = activeSub === "all" || card.getAttribute("data-subject") === activeSub;
+          const ok = okSem && okSub;
+          card.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        if (empty) empty.style.display = (cards.length > 0 && shown === 0) ? "block" : "none";
+      }
+
+      semChips.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const sem = btn.getAttribute("data-sem");
-          chips.forEach((c) => c.classList.toggle("is-active", c === btn));
-          let shown = 0;
-          cards.forEach((card) => {
-            const ok = sem === "all" || card.getAttribute("data-sem") === sem;
-            card.style.display = ok ? "" : "none";
-            if (ok) shown++;
-          });
-          if (empty) empty.style.display = (cards.length > 0 && shown === 0) ? "block" : "none";
+          activeSem = btn.getAttribute("data-sem") || "all";
+          activeSub = "all";
+          semChips.forEach((c) => c.classList.toggle("is-active", c === btn));
+          rebuildSubjects();
+          applyFilter();
         });
       });
+      rebuildSubjects();
     })();
   </script>
 </BaseLayout>

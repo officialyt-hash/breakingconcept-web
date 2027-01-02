@@ -894,3 +894,10 @@ main > :not(.bc-hero-band):not(.bc-page-band):not(.bc-main-band) {
 .bc-card-body p { margin: 0; font-size: 0.88rem; line-height: 1.52; color: var(--bc-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .bc-diagram-card { margin: 1.4rem 0; padding: 14px 12px; border-radius: 14px; background: #FFFFFF !important; border: 1.5px solid rgba(15, 23, 42, 0.14); box-shadow: 0 10px 26px -20px rgba(15, 23, 42, 0.25); overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .bc-diagram-card svg { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
+
+/* BC-PRAC-SUBJECT-FILTER-v1 */
+.bc-sub-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: -4px 0 1.35rem; }
+.bc-sub-chip { border: 1px solid var(--bc-border); background: var(--bc-surface-2); color: var(--bc-muted); border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.bc-sub-chip:hover { border-color: var(--bc-indigo); color: var(--bc-indigo); }
+.bc-sub-chip.is-active { background: #4338CA; border-color: #4338CA; color: #FFFFFF; }
+.bc-card-subject-line { font-size: 0.76rem; font-weight: 600; color: var(--bc-indigo); line-height: 1.3; }
