@@ -396,3 +396,17 @@
     if (e.key === "Escape") closeModal();
   });
 })();
+
+/* BC-DESKTOP-ACTIVE-NAV-v1 */
+(() => {
+  const p = window.location.pathname;
+  const links = Array.from(document.querySelectorAll("nav.desktop-nav a"));
+  let best = null;
+  links.forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    if (href && p.startsWith(href)) {
+      if (!best || href.length > (best.getAttribute("href") || "").length) best = a;
+    }
+  });
+  if (best) best.classList.add("is-active");
+})();
