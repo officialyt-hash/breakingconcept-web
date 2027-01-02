@@ -627,3 +627,74 @@ a:hover .bc-arrow, a:hover .card-arrow, a:hover .arrow, button:hover .bc-arrow {
   color: #5eead4 !important;
   border-color: rgba(45, 212, 191, 0.32) !important;
 }
+
+/* BC-MOBILE-COMFORT-v1 */
+@media (max-width: 767px) {
+  .header-inner { height: 52px !important; padding: 0 12px !important; gap: 8px !important; }
+  .brand { font-size: 0.96rem !important; gap: 5px !important; }
+  .brand-tag { font-size: 0.64rem !important; }
+  .header-actions { gap: 6px !important; }
+  .header-actions .btn-ghost, .header-actions .btn-primary { padding: 6px 11px !important; font-size: 0.78rem !important; }
+
+  #bc-jump-btn { display: none !important; }
+  #bc-fab-wrap { bottom: 72px !important; right: 10px !important; gap: 6px !important; }
+  #bc-top-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    font-size: 0.7rem !important;
+    opacity: 0.78;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+  }
+
+  .bc-art-header { padding: 20px 0 18px !important; }
+  .bc-art-header .bc-container { padding: 0 14px !important; }
+  .bc-art-title { font-size: 1.5rem !important; line-height: 1.25 !important; }
+  .bc-art-sub { font-size: 0.92rem !important; }
+  .bc-art-shell { padding: 14px 0 28px !important; }
+  .bc-art-shell .bc-container { padding: 0 8px !important; }
+  .bc-art-grid { gap: 16px !important; }
+  .bc-prose {
+    padding: 18px 14px !important;
+    border-radius: 14px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+  }
+  .bc-prose h2 {
+    font-size: 1.22rem !important;
+    line-height: 1.3 !important;
+    padding: 11px 13px !important;
+    margin: 22px 0 12px !important;
+  }
+  .bc-prose h3 { font-size: 1.05rem !important; margin: 18px 0 8px !important; }
+  .bc-prose ul, .bc-prose ol { padding-left: 18px !important; margin: 10px 0 14px !important; }
+  .bc-prose li { margin-bottom: 7px !important; }
+
+  .bc-prose table {
+    display: block;
+    width: 100% !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.8rem !important;
+    margin: 14px 0 !important;
+  }
+  .bc-prose th, .bc-prose td {
+    padding: 8px 9px !important;
+    line-height: 1.4 !important;
+    min-width: 86px;
+  }
+  .bc-prose th { font-size: 0.7rem !important; letter-spacing: 0.03em !important; }
+
+  .bc-mcq-card {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+    margin: 14px 0 !important;
+  }
+  .bc-mcq-q { font-size: 0.94rem !important; line-height: 1.48 !important; gap: 8px !important; }
+  .bc-mcq-num { padding: 3px 8px !important; font-size: 0.72rem !important; }
+  .bc-mcq-opts { gap: 8px !important; margin-top: 12px !important; }
+  .bc-mcq-opt { padding: 10px 12px !important; font-size: 0.88rem !important; gap: 10px !important; }
+  .bc-mcq-letter { width: 24px !important; height: 24px !important; font-size: 0.74rem !important; }
+  .bc-mcq-exp { font-size: 0.84rem !important; padding: 10px 12px !important; }
+}
