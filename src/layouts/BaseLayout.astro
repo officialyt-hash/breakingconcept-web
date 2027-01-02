@@ -9,7 +9,7 @@ interface Props {
 const {
   title,
   description = 'Structured B.Pharm notes, practical journals, 3D anatomy labs, and GPAT preparation built for pharmacy students.'
-} = Astro.props;
+, ogImage } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -46,7 +46,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </script>
       <link rel="stylesheet" href="/interactive.css" />
       <link rel="stylesheet" href="/design-v2.css" />
-  </head>
+    <meta name="theme-color" content="#F6FAF8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C2E22" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BreakingConcept" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {ogImage && <meta property="og:image" content={String(ogImage).startsWith("http") ? ogImage : "https://www.breakingconcept.com" + ogImage} />}
+  <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+</head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
@@ -62,6 +70,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 </nav>
 
         <div class="header-actions">
+        <button id="bc-search-open" class="btn-ghost bc-search-btn" type="button" aria-label="Search guides">Search</button>
           <button id="theme-toggle" class="btn-ghost" type="button" aria-label="Toggle theme">
             Dark
           </button>

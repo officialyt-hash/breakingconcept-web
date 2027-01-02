@@ -345,3 +345,54 @@
     requestAnimationFrame(move);
   }
 })();
+
+/* BC-SEARCH-MODAL-v1 */
+(() => {
+  const openBtn = document.getElementById("bc-search-open");
+  let modal = null, input = null, list = null, data = null;
+  function ensureModal() {
+    if (modal) return;
+    modal = document.createElement("div");
+    modal.id = "bc-search-modal";
+    modal.innerHTML = '<div class="bc-search-dialog" role="dialog" aria-modal="true" aria-label="Search BreakingConcept"><div class="bc-search-head"><input id="bc-search-input" type="search" placeholder="Search drugs, BP107P, assays, Schedule M..." autocomplete="off" /><button type="button" class="bc-search-close" id="bc-search-close">Esc</button></div><div class="bc-search-results" id="bc-search-results"></div></div>';
+    document.body.appendChild(modal);
+    input = modal.querySelector("#bc-search-input");
+    list = modal.querySelector("#bc-search-results");
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    modal.querySelector("#bc-search-close").addEventListener("click", closeModal);
+    input.addEventListener("input", () => render(input.value));
+  }
+  function render(q) {
+    if (!list || !data) return;
+    const terms = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = terms.length === 0 ? data.slice(0, 8) : data.filter((it) => {
+      const hay = (it.title + " " + it.desc + " " + it.tag).toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    }).slice(0, 12);
+    list.innerHTML = "";
+    if (!hits.length) { list.innerHTML = '<div class="bc-sr-empty">No matching guides found.</div>'; return; }
+    hits.forEach((it) => {
+      const a = document.createElement("a"); a.className = "bc-sr-item"; a.href = it.url;
+      const tg = document.createElement("span"); tg.className = "bc-sr-tag"; tg.textContent = it.tag;
+      const tt = document.createElement("span"); tt.className = "bc-sr-title"; tt.textContent = it.title;
+      const ds = document.createElement("span"); ds.className = "bc-sr-desc"; ds.textContent = it.desc;
+      a.append(tg, tt, ds); list.appendChild(a);
+    });
+  }
+  async function openModal() {
+    ensureModal();
+    modal.classList.add("is-open");
+    input.focus();
+    if (!data) {
+      list.innerHTML = '<div class="bc-sr-empty">Loading guides...</div>';
+      try { const res = await fetch("/search-index.json"); data = await res.json(); } catch { data = []; }
+    }
+    render(input.value);
+  }
+  function closeModal() { if (modal) modal.classList.remove("is-open"); }
+  if (openBtn) openBtn.addEventListener("click", openModal);
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openModal(); }
+    if (e.key === "Escape") closeModal();
+  });
+})();

@@ -1,0 +1,102 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+  collection: "concepts" | "bpharm";
+  entry: any;
+}
+const { collection, entry } = Astro.props;
+const clean = (p: any) => String(p?.slug || p?.id || '').replace(/\.mdx?$/i, '');
+const curSlug = clean(entry);
+const data = entry?.data || {};
+const baseUrl = "https://www.breakingconcept.com";
+const pageUrl = baseUrl + '/' + collection + '/' + curSlug + '/';
+const coverUrl = data.cover ? (String(data.cover).startsWith('http') ? data.cover : baseUrl + data.cover) : undefined;
+const pubIso = data.pubDate ? new Date(data.pubDate).toISOString() : new Date().toISOString();
+
+const allItems = await getCollection(collection);
+const others = allItems.filter((item) => clean(item) !== curSlug);
+
+let prevItem: any = null;
+let nextItem: any = null;
+let related: any[] = [];
+
+if (collection === "bpharm") {
+  const sameGroup = allItems
+    .filter((i) => Number(i.data.semester) === Number(data.semester) && String(i.data.subjectCode || i.data.subject || '') === String(data.subjectCode || data.subject || ''))
+    .sort((a, b) => clean(a).localeCompare(clean(b)));
+  const idx = sameGroup.findIndex((i) => clean(i) === curSlug);
+  if (idx > 0) prevItem = sameGroup[idx - 1];
+  if (idx >= 0 && idx < sameGroup.length - 1) nextItem = sameGroup[idx + 1];
+  const sameSem = others.filter((i) => Number(i.data.semester) === Number(data.semester) && clean(i) !== clean(prevItem) && clean(i) !== clean(nextItem));
+  const rest = others.filter((i) => Number(i.data.semester) !== Number(data.semester));
+  related = [...sameSem, ...rest].slice(0, 3);
+} else {
+  const sameCat = others.filter((i) => String(i.data.category || '') === String(data.category || ''));
+  const rest = others.filter((i) => String(i.data.category || '') !== String(data.category || ''));
+  related = [...sameCat, ...rest].slice(0, 3);
+}
+
+const isPractical = collection === "bpharm" && String(data.type || "").toLowerCase() === "practical";
+const parentName = collection === "concepts" ? "Concept Library" : (isPractical ? "Practicals & Viva" : "B.Pharm Notes");
+const parentUrl = collection === "concepts" ? (baseUrl + "/concepts/") : (isPractical ? (baseUrl + "/bpharm/practicals/") : (baseUrl + "/bpharm/"));
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: data.title,
+      description: data.description,
+      datePublished: pubIso,
+      dateModified: pubIso,
+      mainEntityOfPage: pageUrl,
+      ...(coverUrl ? { image: [coverUrl] } : {}),
+      author: { "@type": "Organization", name: "BreakingConcept Editorial Team", url: baseUrl + "/about/" },
+      publisher: { "@type": "Organization", name: "BreakingConcept", url: baseUrl }
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: baseUrl + "/" },
+        { "@type": "ListItem", position: 2, name: parentName, item: parentUrl },
+        { "@type": "ListItem", position: 3, name: data.title, item: pageUrl }
+      ]
+    }
+  ]
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+{(prevItem || nextItem) && (
+  <nav class="bc-prevnext" aria-label="Adjacent practicals">
+    {prevItem ? (
+      <a class="bc-pn-card" href={"/" + collection + "/" + clean(prevItem) + "/"}>
+        <span class="bc-pn-label">&larr; Previous</span>
+        <strong>{prevItem.data.title}</strong>
+      </a>
+    ) : <div />}
+    {nextItem && (
+      <a class="bc-pn-card bc-pn-next" href={"/" + collection + "/" + clean(nextItem) + "/"}>
+        <span class="bc-pn-label">Next &rarr;</span>
+        <strong>{nextItem.data.title}</strong>
+      </a>
+    )}
+  </nav>
+)}
+
+{related.length > 0 && (
+  <section class="bc-related-wrap" aria-label="Related study guides">
+    <h2 class="bc-related-title">Continue Studying</h2>
+    <div class="bc-related-grid">
+      {related.map((r) => (
+        <a class="bc-related-card" href={"/" + collection + "/" + clean(r) + "/"}>
+          <span class="bc-related-tag">{r.data.category || r.data.subjectCode || ("Sem " + (r.data.semester || 1))}</span>
+          <strong>{r.data.title}</strong>
+          <p>{r.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
