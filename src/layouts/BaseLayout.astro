@@ -4,12 +4,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
   title,
-  description = 'Structured B.Pharm notes, practical journals, 3D anatomy labs, and GPAT preparation built for pharmacy students.'
-, ogImage } = Astro.props;
+  description = 'Structured B.Pharm notes, practical journals, 3D anatomy labs, and GPAT preparation built for pharmacy students.',
+  ogImage = '/logo.png'
+} = Astro.props;
+
+const resolvedOgImage = String(ogImage).startsWith('http') ? ogImage : 'https://www.breakingconcept.com' + ogImage;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -52,8 +56,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:site_name" content="BreakingConcept" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  {ogImage && <meta property="og:image" content={String(ogImage).startsWith("http") ? ogImage : "https://www.breakingconcept.com" + ogImage} />}
-  <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+  <meta property="og:image" content={resolvedOgImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={resolvedOgImage} />
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
 </head>

@@ -20,6 +20,7 @@ const { Content, headings } = await render(entry);
   youtubeId={entry.data.youtubeId}
   backHref="/concepts/"
   backLabel="Back to Concept Library"
+  ogImage={entry.data.cover}
   headings={headings}
 >
   <Content />

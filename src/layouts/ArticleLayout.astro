@@ -15,6 +15,7 @@ interface Props {
   updatedDate?: string | Date;
   backHref?: string;
   backLabel?: string;
+  ogImage?: string;
 }
 const {
   title,
@@ -30,7 +31,8 @@ const {
   pubDate,
   updatedDate,
   backHref,
-  backLabel
+  backLabel,
+  ogImage
 } = Astro.props;
 
 const isPractical = type === 'Practical';
@@ -48,7 +50,7 @@ const resolvedKicker = kicker || badge || (parts.length ? parts.join(" | ") : (c
 const rawDate = updatedDate || pubDate || date;
 const formattedDate = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 ---
-<BaseLayout title={title + " | BreakingConcept"} description={description}>
+<BaseLayout title={title + " | BreakingConcept"} description={description} ogImage={ogImage}>
   <section class={"bc-page-band bc-art-header " + bandClass}>
     <div class="bc-container">
       <a class="bc-back-link" href={resolvedBackHref}>&#8592; {resolvedBackLabel}</a>

@@ -20,6 +20,7 @@ const { Content, headings } = await render(entry);
   pubDate={entry.data.pubDate}
   backHref="/bpharm/"
   backLabel="All B.Pharm Notes"
+  ogImage={entry.data.cover}
   headings={headings}
 >
   <Content />

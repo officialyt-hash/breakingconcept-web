@@ -11,7 +11,7 @@ const curSlug = clean(entry);
 const data = entry?.data || {};
 const baseUrl = "https://www.breakingconcept.com";
 const pageUrl = baseUrl + '/' + collection + '/' + curSlug + '/';
-const coverUrl = data.cover ? (String(data.cover).startsWith('http') ? data.cover : baseUrl + data.cover) : undefined;
+const coverUrl = data.cover ? (String(data.cover).startsWith('http') ? data.cover : baseUrl + data.cover) : (baseUrl + '/logo.png');
 const pubIso = data.pubDate ? new Date(data.pubDate).toISOString() : new Date().toISOString();
 
 const allItems = await getCollection(collection);
