@@ -1,13 +1,13 @@
 ---
-title: "BP207P Blood Group & Bleeding / Clotting Time"
-description: "PCI B.Pharm Sem 2 BP207P manual: ABO & Rh blood grouping slide test, Duke's Bleeding Time, Wright's Capillary Clotting Time, diagram & 8 viva Q&As."
-semester: 2
+title: "BP107P Blood Group & Bleeding / Clotting Time"
+description: "PCI B.Pharm Sem 1 BP107P manual: ABO & Rh blood grouping slide test, Duke's Bleeding Time, Wright's Capillary Clotting Time, diagram & 8 viva Q&As."
+semester: 1
 type: "Practical"
 practicalType: "Pharmacology"
-subjectCode: "BP207P"
-subjectName: "Human Anatomy and Physiology II"
-subject: "Human Anatomy and Physiology II"
-cover: "/uploads/bp207p-blood-group-bt-ct-cover.png"
+subjectCode: "BP107P"
+subjectName: "Human Anatomy and Physiology I"
+subject: "Human Anatomy and Physiology I"
+cover: "/uploads/BP107P-blood-group-bt-ct-cover.png"
 pubDate: 2027-01-02
 ---
 
