@@ -10,7 +10,7 @@ export interface AnatomyModel {
   vivaPoints: string[];
 }
 
-export const R2_BASE = "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev";
+export const R2_BASE = "https://models.breakingconcept.com";
 
 export const ANATOMY_MODELS: AnatomyModel[] = [
   {
@@ -19,7 +19,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "body",
     "system": "Skeletal & Bone Remodeling",
     "fileName": "skeletal-system.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/skeletal-system.glb",
+    "modelUrl": "https://models.breakingconcept.com/skeletal-system.glb",
     "summary": "Axial and appendicular skeleton (28 clickable bones) for studying bone mineral homeostasis, osteoclast/osteoblast drug targets, and joint pharmacology.",
     "drugTargets": [
       "Osteoclasts: Bisphosphonates (Alendronate, Zoledronate) inhibit farnesyl pyrophosphate synthase",
@@ -38,7 +38,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "body",
     "system": "Neuromuscular & Smooth Muscle",
     "fileName": "muscular-system.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/muscular-system.glb",
+    "modelUrl": "https://models.breakingconcept.com/muscular-system.glb",
     "summary": "Skeletal muscle groups (41 clickable regions) for visualizing neuromuscular junction (NMJ) transmission, excitation-contraction coupling, and muscle relaxants.",
     "drugTargets": [
       "Nicotinic NM Receptors (NMJ): Depolarizing (Succinylcholine) vs Non-depolarizing (Vecuronium, Atracurium)",
@@ -57,7 +57,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "body",
     "system": "Central & Peripheral Nervous System",
     "fileName": "nervous-system.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/nervous-system.glb",
+    "modelUrl": "https://models.breakingconcept.com/nervous-system.glb",
     "summary": "Brain, cerebellum, brainstem, pituitary, spinal cord, and cranial nerves for mapping autonomic (SNS/PNS) transmission, local anesthetics, and neuropharmacology.",
     "drugTargets": [
       "Voltage-Gated Na+ Channels: Local anesthetics (Lignocaine, Bupivacaine) & Antiepileptics (Phenytoin, Carbamazepine)",
@@ -76,7 +76,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Cardiovascular System",
     "fileName": "heart.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/heart.glb",
+    "modelUrl": "https://models.breakingconcept.com/heart.glb",
     "summary": "Four-chambered muscular pump. Split chambers or apply MRI slice to inspect valves, septum, myocardium, and great vessels.",
     "drugTargets": [
       "SA/AV Node & Myocardium: Beta-1 adrenergic receptors (Metoprolol, Atenolol)",
@@ -95,7 +95,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Central Nervous System",
     "fileName": "brain.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/brain.glb",
+    "modelUrl": "https://models.breakingconcept.com/brain.glb",
     "summary": "Cerebral hemispheres, brainstem, and deep subcortical nuclei. Slice along sagittal or axial planes to inspect internal structures.",
     "drugTargets": [
       "GABA-A Receptor Cl- Channel: Benzodiazepines (frequency) vs Barbiturates (duration)",
@@ -114,7 +114,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Renal System",
     "fileName": "kidney.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/kidney.glb",
+    "modelUrl": "https://models.breakingconcept.com/kidney.glb",
     "summary": "Cortex, renal pyramids, pelvis, and vasculature. Cutaway view highlights nephron site-specific diuretic targets.",
     "drugTargets": [
       "Thick Ascending Loop of Henle: Na+-K+-2Cl- cotransporter (Furosemide)",
@@ -133,7 +133,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Respiratory System",
     "fileName": "lungs.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/lungs.glb",
+    "modelUrl": "https://models.breakingconcept.com/lungs.glb",
     "summary": "Tracheobronchial tree and pulmonary lobes. Inspect airway branching where bronchodilators and inhaled steroids act.",
     "drugTargets": [
       "Bronchial Smooth Muscle: Beta-2 receptors (Salbutamol, Formoterol)",
@@ -152,7 +152,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Hepatobiliary System",
     "fileName": "liver.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/liver.glb",
+    "modelUrl": "https://models.breakingconcept.com/liver.glb",
     "summary": "Primary site of Phase I/II biotransformation, bile synthesis, and lipid regulation.",
     "drugTargets": [
       "Hepatocyte Cholesterol Synthesis: HMG-CoA reductase (Atorvastatin, Rosuvastatin)",
@@ -171,7 +171,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Gastrointestinal System",
     "fileName": "stomach.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/stomach.glb",
+    "modelUrl": "https://models.breakingconcept.com/stomach.glb",
     "summary": "Fundus, body, antrum, and pylorus. Key site of parietal cell acid secretion and gastric drug absorption.",
     "drugTargets": [
       "Parietal Cell Apical Membrane: H+/K+-ATPase proton pump (Omeprazole, Pantoprazole)",
@@ -190,7 +190,7 @@ export const ANATOMY_MODELS: AnatomyModel[] = [
     "category": "organ",
     "system": "Ocular System",
     "fileName": "eye.glb",
-    "modelUrl": "https://pub-9ac4fb331658461db50b2a03e10689c0.r2.dev/eye.glb",
+    "modelUrl": "https://models.breakingconcept.com/eye.glb",
     "summary": "Cornea, iris, lens, ciliary body, and retina. Explore anterior chamber aqueous humor dynamics and glaucoma pharmacology.",
     "drugTargets": [
       "Uveoscleral Outflow: Prostaglandin F2-alpha receptors (Latanoprost)",
