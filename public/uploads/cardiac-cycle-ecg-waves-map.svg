@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgB4_3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="arrRose3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="808" height="388" rx="16" fill="url(#bgB4_3)" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="772" height="44" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="42" y="47" font-size="16" font-weight="700" fill="#0f172a">Cardiac Conducting System, 0.8s Cycle &amp; ECG Waveform Reference Map</text>
+  <text x="778" y="46" font-size="11" font-weight="600" fill="#be123c" text-anchor="end">BREAKINGCONCEPT</text>
+
+  <!-- Top Left: Conducting Pathway -->
+  <rect x="24" y="76" width="380" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="96" font-size="11.5" font-weight="700" fill="#0f172a">1. Electrical Conduction Hierarchy</text>
+
+  <rect x="38" y="106" width="80" height="52" rx="7" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="78" y="124" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">SA Node</text>
+  <text x="78" y="138" font-size="9" fill="#334155" text-anchor="middle">60–100 bpm</text>
+  <text x="78" y="150" font-size="8.5" font-weight="600" fill="#0d9488" text-anchor="middle">I_f + L-Ca²⁺</text>
+
+  <line x1="120" y1="132" x2="132" y2="132" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose3)"/>
+
+  <rect x="136" y="106" width="82" height="52" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="177" y="124" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">AV Node</text>
+  <text x="177" y="138" font-size="9" fill="#334155" text-anchor="middle">0.1s DELAY</text>
+  <text x="177" y="150" font-size="8.5" font-weight="600" fill="#b45309" text-anchor="middle">Slowest (0.05)</text>
+
+  <line x1="220" y1="132" x2="232" y2="132" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose3)"/>
+
+  <rect x="236" y="106" width="66" height="52" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="269" y="124" font-size="10" font-weight="700" fill="#4338ca" text-anchor="middle">His / BB</text>
+  <text x="269" y="138" font-size="8.8" fill="#334155" text-anchor="middle">Septum</text>
+  <text x="269" y="150" font-size="8.5" fill="#475569" text-anchor="middle">Fast Na⁺</text>
+
+  <line x1="304" y1="132" x2="316" y2="132" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRose3)"/>
+
+  <rect x="320" y="106" width="72" height="52" rx="7" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="356" y="124" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">Purkinje</text>
+  <text x="356" y="138" font-size="9" fill="#334155" text-anchor="middle">FASTEST</text>
+  <text x="356" y="150" font-size="8.5" font-weight="600" fill="#be123c" text-anchor="middle">2–4 m/s</text>
+
+  <rect x="38" y="168" width="354" height="46" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="48" y="185" font-size="9.8" font-weight="700" fill="#0f172a">0.8s Cycle (75 bpm): Systole 0.3s • Diastole 0.5s</text>
+  <text x="48" y="201" font-size="9.3" fill="#475569">EDV 120 mL − ESV 50 mL = SV 70 mL (EF ≈ 58%) • Coronary fill = Diastole!</text>
+
+  <!-- Top Right: Clean Vector ECG Trace -->
+  <rect x="416" y="76" width="380" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="432" y="96" font-size="11.5" font-weight="700" fill="#0f172a">2. Normal ECG Trace &amp; Wave Meaning</text>
+
+  <!-- Subtle Grid -->
+  <line x1="432" y1="158" x2="780" y2="158" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- ECG Path -->
+  <path d="M 436 158 L 468 158 Q 482 138 496 158 L 534 158 L 544 170 L 558 106 L 572 178 L 584 158 L 636 158 Q 664 126 692 158 L 774 158" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ECG Labels -->
+  <text x="482" y="132" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">P</text>
+  <text x="542" y="186" font-size="10" font-weight="700" fill="#4338ca" text-anchor="middle">Q</text>
+  <text x="558" y="102" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">R</text>
+  <text x="574" y="192" font-size="10" font-weight="700" fill="#4338ca" text-anchor="middle">S</text>
+  <text x="664" y="124" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">T</text>
+
+  <!-- Interval Brackets -->
+  <line x1="468" y1="200" x2="540" y2="200" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="504" y="213" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">PR: 0.12–0.20s</text>
+
+  <line x1="544" y1="200" x2="584" y2="200" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="564" y="213" font-size="9" font-weight="700" fill="#4338ca" text-anchor="middle">QRS &lt;0.12s</text>
+
+  <line x1="594" y1="200" x2="692" y2="200" stroke="#d97706" stroke-width="1.8"/>
+  <text x="643" y="213" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">QT: 0.35–0.44s</text>
+
+  <!-- Bottom Row: Heart Sounds + Drug/Electrolyte ECG Traps -->
+  <rect x="24" y="236" width="380" height="144" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="40" y="257" font-size="11.5" font-weight="700" fill="#0f766e">3. Heart Sounds (S1–S4) &amp; Valve Events</text>
+  <text x="40" y="278" font-size="10" fill="#1e293b">• <tspan font-weight="700">S1 ("Lub"):</tspan> Mitral &amp; Tricuspid (AV) closure (Start Systole)</text>
+  <text x="40" y="298" font-size="10" fill="#1e293b">• <tspan font-weight="700">S2 ("Dub"):</tspan> Aortic &amp; Pulmonary closure (Start Diastole)</text>
+  <text x="40" y="318" font-size="10" fill="#1e293b">• <tspan font-weight="700">S3 Gallop:</tspan> Rapid fill into dilated LV (Systolic HF / HFrEF)</text>
+  <text x="40" y="338" font-size="10" fill="#1e293b">• <tspan font-weight="700">S4 Gallop:</tspan> Atrial kick into stiff LV (LVH, HTN; absent AFib)</text>
+  <text x="40" y="362" font-size="9.5" font-weight="700" fill="#0f766e">Passive filling = 80% • Atrial kick = 20% of ventricular filling</text>
+
+  <rect x="416" y="236" width="380" height="144" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="432" y="257" font-size="11.5" font-weight="700" fill="#b45309">4. Electrolyte &amp; Antiarrhythmic ECG Links</text>
+  <text x="432" y="278" font-size="10" fill="#1e293b">• <tspan font-weight="700" fill="#be123c">Hyperkalemia:</tspan> Tall peaked T waves → wide QRS → arrest</text>
+  <text x="432" y="298" font-size="10" fill="#1e293b">• <tspan font-weight="700" fill="#4338ca">Hypokalemia:</tspan> Flattened T + <tspan font-weight="700">prominent U wave</tspan></text>
+  <text x="432" y="318" font-size="10" fill="#1e293b">• <tspan font-weight="700">Long QT:</tspan> Class IA/III, Macrolides → <tspan font-weight="700" fill="#be123c">Torsades de Pointes</tspan></text>
+  <text x="432" y="338" font-size="10" fill="#1e293b">• <tspan font-weight="700">Class I:</tspan> Phase 0 Na⁺ • <tspan font-weight="700">Class II/IV:</tspan> ↑ PR (AV node)</text>
+  <text x="432" y="362" font-size="9.5" font-weight="700" fill="#b45309">Digoxin Effect: Scooped ST depression + ↑ PR + ↓ QT</text>
+</svg>
