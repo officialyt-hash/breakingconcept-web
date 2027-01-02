@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="6" y="6" width="808" height="388" rx="16" fill="url(#bgGrad1)" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="772" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="42" y="47" font-size="16" font-weight="700" fill="#0f172a">Revised Schedule M &amp; WHO GMP: Cleanroom Grades &amp; HVAC Cascade</text>
+  <text x="778" y="46" font-size="11" font-weight="600" fill="#0f766e" text-anchor="end">BREAKINGCONCEPT</text>
+
+  <!-- Grade A -->
+  <rect x="24" y="80" width="180" height="206" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="36" y="92" width="156" height="28" rx="6" fill="#0d9488"/>
+  <text x="114" y="111" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">GRADE A (ISO 5)</text>
+  <text x="114" y="138" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Critical Aseptic Zone</text>
+  <text x="36" y="158" font-size="10.5" fill="#1e293b">• ≥0.5 µm: 3,520 / m³</text>
+  <text x="36" y="175" font-size="10.5" fill="#1e293b">• ≥5.0 µm: 20 / m³ (max)</text>
+  <text x="36" y="192" font-size="10.5" fill="#1e293b">• Unidirectional LAF:</text>
+  <text x="44" y="207" font-size="10.5" font-weight="700" fill="#0f766e">0.36 – 0.54 m/s</text>
+  <text x="36" y="226" font-size="10.5" fill="#1e293b">• Microbes: &lt;1 CFU</text>
+  <text x="36" y="245" font-size="10" fill="#475569">Aseptic filling, stoppering,</text>
+  <text x="36" y="259" font-size="10" fill="#475569">open ampoule connections</text>
+  <rect x="44" y="267" width="140" height="14" rx="4" fill="#ccfbf1"/>
+  <text x="114" y="278" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">HIGHEST PRESSURE (+45 Pa)</text>
+
+  <!-- Arrow A -> B -->
+  <line x1="205" y1="183" x2="219" y2="183" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Grade B -->
+  <rect x="222" y="80" width="180" height="206" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <rect x="234" y="92" width="156" height="28" rx="6" fill="#4f46e5"/>
+  <text x="312" y="111" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">GRADE B (ISO 5/7)</text>
+  <text x="312" y="138" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">Aseptic Background</text>
+  <text x="234" y="158" font-size="10.5" fill="#1e293b">• At Rest: 3,520 / m³</text>
+  <text x="234" y="175" font-size="10.5" fill="#1e293b">• In Op: 352,000 / m³</text>
+  <text x="234" y="192" font-size="10.5" fill="#1e293b">• Settle Plate: 5 CFU</text>
+  <text x="234" y="209" font-size="10.5" fill="#1e293b">• Air Sample: 10 CFU/m³</text>
+  <text x="234" y="226" font-size="10.5" fill="#1e293b">• HEPA H14 (≥99.995%)</text>
+  <text x="234" y="245" font-size="10" fill="#475569">Background room for Grade A</text>
+  <text x="234" y="259" font-size="10" fill="#475569">aseptic filling &amp; gowning</text>
+  <rect x="242" y="267" width="140" height="14" rx="4" fill="#e0e7ff"/>
+  <text x="312" y="278" font-size="9.5" font-weight="700" fill="#4338ca" text-anchor="middle">CASCADE (+30 Pa)</text>
+
+  <!-- Arrow B -> C -->
+  <line x1="403" y1="183" x2="417" y2="183" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Grade C -->
+  <rect x="420" y="80" width="180" height="206" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="432" y="92" width="156" height="28" rx="6" fill="#d97706"/>
+  <text x="510" y="111" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">GRADE C (ISO 7/8)</text>
+  <text x="510" y="138" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Clean Prep &amp; Compounding</text>
+  <text x="432" y="158" font-size="10.5" fill="#1e293b">• At Rest: 352,000 / m³</text>
+  <text x="432" y="175" font-size="10.5" fill="#1e293b">• In Op: 3,520,000 / m³</text>
+  <text x="432" y="192" font-size="10.5" fill="#1e293b">• Settle Plate: 50 CFU</text>
+  <text x="432" y="209" font-size="10.5" fill="#1e293b">• Air Sample: 100 CFU/m³</text>
+  <text x="432" y="226" font-size="10.5" fill="#1e293b">• ACH: ≥20–30 / hour</text>
+  <text x="432" y="245" font-size="10" fill="#475569">Solution prep before sterile</text>
+  <text x="432" y="259" font-size="10" fill="#475569">filtration; terminal fill</text>
+  <rect x="440" y="267" width="140" height="14" rx="4" fill="#fef3c7"/>
+  <text x="510" y="278" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">CASCADE (+15 Pa)</text>
+
+  <!-- Arrow C -> D -->
+  <line x1="601" y1="183" x2="615" y2="183" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Grade D -->
+  <rect x="618" y="80" width="178" height="206" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.8"/>
+  <rect x="630" y="92" width="154" height="28" rx="6" fill="#e11d48"/>
+  <text x="707" y="111" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">GRADE D (ISO 8)</text>
+  <text x="707" y="138" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">Support &amp; Component Wash</text>
+  <text x="630" y="158" font-size="10.5" fill="#1e293b">• At Rest: 3,520,000 / m³</text>
+  <text x="630" y="175" font-size="10.5" fill="#1e293b">• In Op: Not defined</text>
+  <text x="630" y="192" font-size="10.5" fill="#1e293b">• Settle Plate: 100 CFU</text>
+  <text x="630" y="209" font-size="10.5" fill="#1e293b">• Air Sample: 200 CFU/m³</text>
+  <text x="630" y="226" font-size="10.5" fill="#1e293b">• HEPA H13 (≥99.95%)</text>
+  <text x="630" y="245" font-size="10" fill="#475569">Vial/stopper washing,</text>
+  <text x="630" y="259" font-size="10" fill="#475569">non-sterile OSD areas</text>
+  <rect x="638" y="267" width="138" height="14" rx="4" fill="#ffe4e6"/>
+  <text x="707" y="278" font-size="9.5" font-weight="700" fill="#be123c" text-anchor="middle">ENTRY (+5 to +10 Pa)</text>
+
+  <!-- Bottom Bar: Revised Schedule M Core Rules -->
+  <rect x="24" y="302" width="772" height="78" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="323" font-size="12" font-weight="700" fill="#0f172a">Key Revised Schedule M (Dec 2023) &amp; HVAC Compliance Anchors</text>
+
+  <rect x="40" y="333" width="232" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="50" y="348" font-size="10.5" font-weight="700" fill="#0f766e">Pressure Differential (ΔP)</text>
+  <text x="50" y="362" font-size="9.8" fill="#475569">10–15 Pa between adjacent grades</text>
+
+  <rect x="288" y="333" width="236" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="298" y="348" font-size="10.5" font-weight="700" fill="#4338ca">Dedicated Facilities Mandatory</text>
+  <text x="298" y="362" font-size="9.8" fill="#475569">β-Lactams, Cytotoxics, Sex Hormones</text>
+
+  <rect x="540" y="333" width="242" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="550" y="348" font-size="10.5" font-weight="700" fill="#be123c">Airlock Direction Rules</text>
+  <text x="550" y="362" font-size="9.8" fill="#475569">Sterile: Positive (Bubble) • Potent: Sink</text>
+</svg>
