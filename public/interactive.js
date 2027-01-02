@@ -313,3 +313,35 @@
     });
   });
 })();
+
+/* BC-PRO-TRANSITIONS-JS-v1 */
+(() => {
+  document.querySelectorAll(".bc-card-cover-img").forEach((img) => {
+    const done = () => {
+      img.classList.add("is-loaded");
+      if (img.parentElement) img.parentElement.classList.add("is-loaded");
+    };
+    if (img.complete) done();
+    else {
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+  });
+  const tabBar = document.querySelector(".bc-widget-tabs");
+  if (tabBar) {
+    const tabs = Array.from(tabBar.querySelectorAll(".bc-wtab"));
+    const glider = document.createElement("div");
+    glider.className = "bc-tab-glider";
+    tabBar.insertBefore(glider, tabBar.firstChild);
+    tabBar.classList.add("has-glider");
+    const move = () => {
+      const active = tabBar.querySelector('.bc-wtab[aria-selected="true"]') || tabs[0];
+      if (!active) return;
+      glider.style.width = active.offsetWidth + "px";
+      glider.style.transform = "translateX(" + active.offsetLeft + "px)";
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => requestAnimationFrame(move)));
+    window.addEventListener("resize", move, { passive: true });
+    requestAnimationFrame(move);
+  }
+})();
