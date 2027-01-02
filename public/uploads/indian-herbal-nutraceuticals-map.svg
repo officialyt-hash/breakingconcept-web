@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgB5_5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="808" height="388" rx="16" fill="url(#bgB5_5)" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="772" height="44" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="42" y="47" font-size="16" font-weight="700" fill="#0f172a">Indian Herbal Nutraceuticals: Standardized Markers &amp; Herb-Drug Traps</text>
+  <text x="778" y="46" font-size="11" font-weight="600" fill="#b45309" text-anchor="end">BREAKINGCONCEPT</text>
+
+  <!-- Top Row: 4 Core Indian Botanicals -->
+  <rect x="24" y="76" width="182" height="148" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+  <rect x="34" y="85" width="162" height="24" rx="5" fill="#0d9488"/>
+  <text x="115" y="101" font-size="10.8" font-weight="700" fill="#ffffff" text-anchor="middle">ASHWAGANDHA</text>
+  <text x="115" y="122" font-size="9.2" font-style="italic" fill="#0f766e" text-anchor="middle">Withania somnifera</text>
+  <text x="34" y="140" font-size="9.4" fill="#1e293b">• Marker: <tspan font-weight="700">Withanolides</tspan></text>
+  <text x="34" y="155" font-size="9.4" fill="#1e293b">• MOA: ↓ Cortisol, GABA</text>
+  <rect x="34" y="166" width="162" height="48" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="42" y="180" font-size="8.8" font-weight="700" fill="#be123c">HERB-DRUG TRAP:</text>
+  <text x="42" y="193" font-size="8.8" fill="#334155">↑ T3/T4 (Hyperthyroid)</text>
+  <text x="42" y="206" font-size="8.8" fill="#334155">Rare DILI + Sedation</text>
+
+  <rect x="220" y="76" width="182" height="148" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="230" y="85" width="162" height="24" rx="5" fill="#d97706"/>
+  <text x="311" y="101" font-size="10.8" font-weight="700" fill="#ffffff" text-anchor="middle">CURCUMIN + PIPERINE</text>
+  <text x="311" y="122" font-size="9.2" font-style="italic" fill="#b45309" text-anchor="middle">Curcuma longa</text>
+  <text x="230" y="140" font-size="9.4" fill="#1e293b">• Marker: <tspan font-weight="700">Curcuminoids</tspan></text>
+  <text x="230" y="155" font-size="9.4" fill="#1e293b">• MOA: ↓ NF-κB, COX-2</text>
+  <rect x="230" y="166" width="162" height="48" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="238" y="180" font-size="8.8" font-weight="700" fill="#be123c">PIPERINE TRAP (20×):</text>
+  <text x="238" y="193" font-size="8.8" fill="#334155">Blocks UGT/CYP3A4/P-gp</text>
+  <text x="238" y="206" font-size="8.8" fill="#334155">↑ Warfarin/NTI drug levels!</text>
+
+  <rect x="416" y="76" width="182" height="148" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+  <rect x="426" y="85" width="162" height="24" rx="5" fill="#4f46e5"/>
+  <text x="507" y="101" font-size="10.8" font-weight="700" fill="#ffffff" text-anchor="middle">BRAHMI (IP Official)</text>
+  <text x="507" y="122" font-size="9.2" font-style="italic" fill="#4338ca" text-anchor="middle">Bacopa monnieri</text>
+  <text x="426" y="140" font-size="9.4" fill="#1e293b">• Marker: <tspan font-weight="700">Bacosides A/B</tspan></text>
+  <text x="426" y="155" font-size="9.4" fill="#1e293b">• MOA: ↑ ACh, Memory</text>
+  <rect x="426" y="166" width="162" height="48" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="434" y="180" font-size="8.8" font-weight="700" fill="#4338ca">PHARMACOGNOSY NOTE:</text>
+  <text x="434" y="193" font-size="8.8" fill="#334155">Distinct from Centella</text>
+  <text x="434" y="206" font-size="8.8" fill="#334155">(Mandukaparni/Asiatic.)</text>
+
+  <rect x="612" y="76" width="184" height="148" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="622" y="85" width="164" height="24" rx="5" fill="#334155"/>
+  <text x="704" y="101" font-size="10.8" font-weight="700" fill="#ffffff" text-anchor="middle">BERBERINE</text>
+  <text x="704" y="122" font-size="9.2" font-style="italic" fill="#334155" text-anchor="middle">Berberis aristata</text>
+  <text x="622" y="140" font-size="9.4" fill="#1e293b">• MOA: <tspan font-weight="700">↑ AMPK</tspan> + ↓ PCSK9</text>
+  <text x="622" y="155" font-size="9.4" fill="#1e293b">• Lowers HbA1c &amp; LDL-C</text>
+  <rect x="622" y="166" width="164" height="48" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="630" y="180" font-size="8.8" font-weight="700" fill="#be123c">HERB-DRUG TRAP:</text>
+  <text x="630" y="193" font-size="8.8" fill="#334155">Inhibits CYP3A4/P-gp</text>
+  <text x="630" y="206" font-size="8.8" fill="#334155">↑ Cyclosporine + ↓ Glucose</text>
+
+  <!-- Bottom Danger Panel: Top 3 Lethal Clinical Herb-Drug Traps -->
+  <rect x="24" y="238" width="772" height="142" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="40" y="259" font-size="12" font-weight="700" fill="#be123c">Top 3 High-Alert Clinical Herb-Drug Traps (GPAT &amp; Hospital Pharmacy Must-Know)</text>
+
+  <rect x="38" y="270" width="238" height="98" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="48" y="287" font-size="10.5" font-weight="700" fill="#be123c">1. St. John's Wort (Hypericum)</text>
+  <text x="48" y="303" font-size="9.3" fill="#1e293b">• Potent <tspan font-weight="700">CYP3A4 &amp; P-gp Inducer</tspan></text>
+  <text x="48" y="318" font-size="9.3" fill="#334155">• Transplant rejection (CSA/Tac)</text>
+  <text x="48" y="333" font-size="9.3" fill="#334155">• Oral contraceptive failure</text>
+  <text x="48" y="348" font-size="9.3" font-weight="700" fill="#be123c">• + SSRIs → Serotonin Syndrome!</text>
+
+  <rect x="290" y="270" width="240" height="98" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="300" y="287" font-size="10.5" font-weight="700" fill="#be123c">2. Licorice (Mulethi / Glycyrrhiza)</text>
+  <text x="300" y="303" font-size="9.3" fill="#1e293b">• Blocks renal <tspan font-weight="700">11β-HSD2</tspan></text>
+  <text x="300" y="318" font-size="9.3" fill="#334155">• Pseudo-aldosteronism (↑BP)</text>
+  <text x="300" y="333" font-size="9.3" fill="#334155">• <tspan font-weight="700">Severe Hypokalemia</tspan> →</text>
+  <text x="300" y="348" font-size="9.3" font-weight="700" fill="#be123c">• Triggers Digoxin Arrhythmia!</text>
+
+  <rect x="544" y="270" width="238" height="98" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="554" y="287" font-size="10.5" font-weight="700" fill="#be123c">3. The "3 Gs" + Pre-Surgery Rule</text>
+  <text x="554" y="303" font-size="9.3" fill="#1e293b">• <tspan font-weight="700">Ginkgo, Garlic, Ginseng</tspan> (+Ginger)</text>
+  <text x="554" y="318" font-size="9.3" fill="#334155">• Antiplatelet (PAF / TXA₂ block)</text>
+  <text x="554" y="333" font-size="9.3" fill="#334155">• Bleed risk with Warfarin/DOACs</text>
+  <text x="554" y="348" font-size="9.3" font-weight="700" fill="#0f766e">• STOP 7–14 days before surgery!</text>
+</svg>

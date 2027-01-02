@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgB5_4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="arrTeal4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="808" height="388" rx="16" fill="url(#bgB5_4)" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="772" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="42" y="47" font-size="16" font-weight="700" fill="#0f172a">Calcium, Vitamin D₃ &amp; Magnesium: Bone Axis &amp; Absorption Traps</text>
+  <text x="778" y="46" font-size="11" font-weight="600" fill="#0f766e" text-anchor="end">BREAKINGCONCEPT</text>
+
+  <!-- Top Flow: Vitamin D3 Activation + Mg2+ Dependency -->
+  <text x="26" y="83" font-size="11.5" font-weight="700" fill="#334155">1. VITAMIN D₃ ACTIVATION CASCADE (BOTH STEPS REQUIRE MAGNESIUM!)</text>
+
+  <rect x="24" y="92" width="160" height="66" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="104" y="111" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Skin (UV-B) / Oral</text>
+  <text x="104" y="127" font-size="9.5" fill="#334155" text-anchor="middle">Cholecalciferol (D₃)</text>
+  <text x="104" y="143" font-size="9" fill="#64748b" text-anchor="middle">Inactive Prohormone</text>
+
+  <line x1="186" y1="125" x2="216" y2="125" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrTeal4b)"/>
+
+  <rect x="220" y="92" width="174" height="66" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="307" y="111" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">Liver (CYP2R1 + Mg²⁺)</text>
+  <text x="307" y="127" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">25(OH)D (Calcidiol)</text>
+  <text x="307" y="143" font-size="9" fill="#4338ca" text-anchor="middle">Blood test form (30–100)</text>
+
+  <line x1="396" y1="125" x2="426" y2="125" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrTeal4b)"/>
+
+  <rect x="430" y="92" width="180" height="66" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="520" y="111" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Kidney (1α-OH + Mg²⁺)</text>
+  <text x="520" y="127" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">1,25-(OH)₂D₃ (Calcitriol)</text>
+  <text x="520" y="143" font-size="9" fill="#be123c" text-anchor="middle">CKD 4–5 fails → give Calcitriol!</text>
+
+  <line x1="612" y1="125" x2="642" y2="125" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrTeal4b)"/>
+
+  <rect x="646" y="92" width="150" height="66" rx="9" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="721" y="111" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">Bone Mineralization</text>
+  <text x="721" y="127" font-size="9.3" fill="#334155" text-anchor="middle">↑ Gut Ca²⁺ (Calbindin)</text>
+  <text x="721" y="143" font-size="9" font-weight="600" fill="#0f766e" text-anchor="middle">+ Vit K₂ (MK-7) → Bone</text>
+
+  <!-- Bottom Left: Calcium Salt Showdown -->
+  <rect x="24" y="174" width="380" height="206" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="195" font-size="11.5" font-weight="700" fill="#0f172a">2. Calcium Salt Showdown &amp; 500 mg Ceiling</text>
+
+  <rect x="38" y="206" width="170" height="96" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="123" y="223" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Calcium Carbonate</text>
+  <text x="46" y="239" font-size="9.5" fill="#1e293b">• <tspan font-weight="700">40% Elemental Ca²⁺</tspan></text>
+  <text x="46" y="255" font-size="9.5" fill="#be123c">• NEEDS Stomach Acid!</text>
+  <text x="46" y="271" font-size="9.4" fill="#334155">• Take WITH meals</text>
+  <text x="46" y="287" font-size="9.2" fill="#475569">• Avoid with PPIs</text>
+
+  <rect x="220" y="206" width="170" height="96" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="305" y="223" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">Calcium Citrate</text>
+  <text x="228" y="239" font-size="9.5" fill="#1e293b">• <tspan font-weight="700">21% Elemental Ca²⁺</tspan></text>
+  <text x="228" y="255" font-size="9.5" font-weight="700" fill="#0d9488">• Acid-INDEPENDENT</text>
+  <text x="228" y="271" font-size="9.4" fill="#334155">• Best for PPIs &amp; Elderly</text>
+  <text x="228" y="287" font-size="9.2" fill="#0f766e">• Inhibits Ca-Ox stones</text>
+
+  <rect x="38" y="312" width="352" height="56" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="48" y="329" font-size="10" font-weight="700" fill="#4338ca">500 mg Saturation Rule &amp; Chelation Spacing (≥ 2–4 h)</text>
+  <text x="48" y="344" font-size="9.3" fill="#334155">Split doses &gt; 500 mg elemental Ca²⁺. Space away from:</text>
+  <text x="48" y="358" font-size="9.3" font-weight="700" fill="#be123c">Levothyroxine • Alendronate • Iron • Cipro • Tetracyclines</text>
+
+  <!-- Bottom Right: Magnesium Salts & Toxicity Traps -->
+  <rect x="416" y="174" width="380" height="206" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="432" y="195" font-size="11.5" font-weight="700" fill="#0f172a">3. Magnesium Salt Selection &amp; Clinical Traps</text>
+
+  <rect x="430" y="206" width="352" height="36" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="440" y="221" font-size="10" font-weight="700" fill="#0f766e">Mg Glycinate (High Bioavail. • Gentlest)</text>
+  <text x="440" y="235" font-size="9.2" fill="#334155">Top choice for chronic repletion, sleep, anxiety &amp; migraine</text>
+
+  <rect x="430" y="248" width="352" height="36" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="440" y="263" font-size="10" font-weight="700" fill="#b45309">Mg Oxide (~4% Uptake) vs Mg Sulfate (IV)</text>
+  <text x="440" y="277" font-size="9.2" fill="#334155">MgO = laxative/antacid • IV MgSO₄ = Eclampsia &amp; Torsades</text>
+
+  <rect x="430" y="292" width="352" height="76" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="440" y="309" font-size="10" font-weight="700" fill="#be123c">High-Yield India &amp; GPAT Safety Traps:</text>
+  <text x="440" y="325" font-size="9.3" fill="#334155">• <tspan font-weight="700">60,000 IU D₃ Sachet = WEEKLY</tspan> (Daily → Hypercalcemia AKI!)</text>
+  <text x="440" y="341" font-size="9.3" fill="#334155">• <tspan font-weight="700">Refractory ↓K⁺ or ↓Ca²⁺:</tspan> Always replace <tspan font-weight="700">Magnesium</tspan> first!</text>
+  <text x="440" y="357" font-size="9.3" fill="#334155">• <tspan font-weight="700">IV MgSO₄ Toxicity Antidote:</tspan> IV Calcium Gluconate</text>
+</svg>
