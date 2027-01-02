@@ -7,7 +7,7 @@ practicalType: "Pharmacology"
 subjectCode: "BP107P"
 subjectName: "Human Anatomy and Physiology I"
 subject: "Human Anatomy and Physiology I"
-cover: "/uploads/BP107P-blood-group-bt-ct-cover.png"
+cover: "/uploads/bp107p-blood-group-bt-ct-cover.png"
 pubDate: 2027-01-02
 ---
 
