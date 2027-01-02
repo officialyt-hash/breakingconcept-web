@@ -54,11 +54,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description} />
   {ogImage && <meta property="og:image" content={String(ogImage).startsWith("http") ? ogImage : "https://www.breakingconcept.com" + ogImage} />}
   <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
 </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand">
+        <a href="/" class="brand"><img src="/logo.png" alt="BreakingConcept logo" class="bc-brand-logo" width="36" height="36" />
           BreakingConcept <span class="brand-tag">Pharma</span>
         </a>
 
