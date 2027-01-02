@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-label="CDSCO NDCT Rules 2019 New Drug Approval and Clinical Trial Phases Concept Map">
+  <rect x="0" y="0" width="820" height="400" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="20" y="16" width="780" height="44" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="410" y="36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">CDSCO New Drug Approval &amp; NDCT Rules 2019 Workflow</text>
+  <text x="410" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">SUGAM Portal · Subject Expert Committee (SEC) · Ethics Committee (Rule 8) · SAE Timelines</text>
+
+  <rect x="20" y="76" width="144" height="122" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="92" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e1b4b">Pre-Clinical &amp; IND</text>
+  <text x="92" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">GLP Toxicity &amp; PK/PD</text>
+  <text x="92" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Apply: Form CT-04</text>
+  <text x="92" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Grant: Form CT-06</text>
+  <rect x="32" y="162" width="120" height="24" rx="6" fill="#e0e7ff"/>
+  <text x="92" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#3730a3">30d India / 90d Global</text>
+
+  <line x1="164" y1="137" x2="180" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="180,132 188,137 180,142" fill="#64748b"/>
+
+  <rect x="188" y="76" width="140" height="122" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="258" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#134e4a">Phase I (Human PK)</text>
+  <text x="258" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">20–80 Healthy Vols*</text>
+  <text x="258" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Goal: Safety &amp; MTD</text>
+  <text x="258" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">ADME &amp; Dose Range</text>
+  <rect x="200" y="162" width="116" height="24" rx="6" fill="#ccfbf1"/>
+  <text x="258" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0f766e">*Patients in Oncology</text>
+
+  <line x1="328" y1="137" x2="344" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="344,132 352,137 344,142" fill="#64748b"/>
+
+  <rect x="352" y="76" width="140" height="122" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="422" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">Phase II (Exploratory)</text>
+  <text x="422" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">100–300 Patients</text>
+  <text x="422" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Goal: Proof of Efficacy</text>
+  <text x="422" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Optimal Dose Finding</text>
+  <rect x="364" y="162" width="116" height="24" rx="6" fill="#fef3c7"/>
+  <text x="422" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#92400e">Highest Attrition Rate</text>
+
+  <line x1="492" y1="137" x2="508" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="508,132 516,137 508,142" fill="#64748b"/>
+
+  <rect x="516" y="76" width="140" height="122" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="586" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#7f1d1d">Phase III (Confirmatory)</text>
+  <text x="586" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">500–3,000+ Patients</text>
+  <text x="586" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Multi-Center RCTs</text>
+  <text x="586" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Apply: Form CT-21</text>
+  <rect x="528" y="162" width="116" height="24" rx="6" fill="#fee2e2"/>
+  <text x="586" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">Grant: Form CT-23</text>
+
+  <line x1="656" y1="137" x2="672" y2="137" stroke="#64748b" stroke-width="2"/>
+  <polygon points="672,132 680,137 672,142" fill="#64748b"/>
+
+  <rect x="680" y="76" width="120" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="740" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Phase IV (PMS)</text>
+  <text x="740" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Post-Marketing</text>
+  <text x="740" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Rare ADRs &amp; PvPI</text>
+  <text x="740" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">PSUR: 6m × 2y</text>
+  <rect x="690" y="162" width="100" height="24" rx="6" fill="#e2e8f0"/>
+  <text x="740" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Then Annual × 2y</text>
+
+  <rect x="20" y="216" width="250" height="164" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="145" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">NDCT 2019 Timelines &amp; Waivers</text>
+  <text x="34" y="260" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• India-discovered drug: 30 working days</text>
+  <text x="42" y="276" font-family="system-ui, sans-serif" font-size="10.5" fill="#0f766e">→ Deemed approved if no CDSCO reply</text>
+  <text x="34" y="297" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• Global/imported drug: 90 working days</text>
+  <text x="34" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• Local Phase III waiver (Rule 75/80):</text>
+  <text x="42" y="334" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Approved in US/UK/EU/JP/AU/CA +</text>
+  <text x="42" y="349" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">no ethnic difference + unmet need</text>
+  <text x="34" y="369" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#3730a3">New Drug status persists for 4 years</text>
+
+  <rect x="285" y="216" width="250" height="164" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="410" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#7f1d1d">SAE Reporting &amp; Compensation</text>
+  <text x="299" y="260" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• 24 Hours: Investigator reports SAE to</text>
+  <text x="307" y="276" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Sponsor, Ethics Committee &amp; CLA</text>
+  <text x="299" y="297" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• 14 Calendar Days: Due analysis by</text>
+  <text x="307" y="313" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Investigator &amp; Sponsor to CLA + EC</text>
+  <text x="299" y="334" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• 30 Days: EC forwards causality +</text>
+  <text x="307" y="350" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">compensation opinion to CLA (CDSCO)</text>
+  <text x="299" y="369" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">Free medical management for trial injury</text>
+
+  <rect x="550" y="216" width="250" height="164" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="675" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e1b4b">Key Statutory Bodies &amp; Forms</text>
+  <text x="564" y="260" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• CLA: DCGI (Head of CDSCO, MoHFW)</text>
+  <text x="564" y="280" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• Ethics Committee: Registered via CT-01</text>
+  <text x="572" y="295" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Grant CT-02 (valid 5 years, ≥7 members)</text>
+  <text x="564" y="316" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• Academic Trials: Only EC approval if</text>
+  <text x="572" y="331" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">approved drug &amp; non-commercial use</text>
+  <text x="564" y="352" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• Orphan Drug: &lt;5 lakh Indian patients</text>
+  <text x="564" y="369" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#3730a3">Fee waiver + expedited review</text>
+</svg>

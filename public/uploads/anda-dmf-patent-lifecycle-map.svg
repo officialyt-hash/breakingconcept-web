@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-label="ANDA DMF and Patent Exclusivity Generic Drug Lifecycle Concept Map">
+  <rect x="0" y="0" width="820" height="400" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="20" y="16" width="780" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="410" y="36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">ANDA, Drug Master File (DMF) &amp; Patent Exclusivity Lifecycle</text>
+  <text x="410" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Hatch-Waxman Act (1984) · Paragraph I–IV Certifications · DMF Types II–V · Indian Patents Act §3(d)</text>
+
+  <rect x="20" y="76" width="178" height="114" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="109" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#134e4a">1. Innovator NDA</text>
+  <text x="109" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">505(b)(1) Full Safety/Efficacy</text>
+  <text x="109" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">20-Yr Patent from Filing</text>
+  <text x="109" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Listed in Orange Book (RLD)</text>
+  <rect x="34" y="160" width="150" height="22" rx="5" fill="#ccfbf1"/>
+  <text x="109" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f766e">NCE Exclusivity: 5 Years</text>
+
+  <line x1="198" y1="133" x2="214" y2="133" stroke="#64748b" stroke-width="2"/>
+  <polygon points="214,128 222,133 214,138" fill="#64748b"/>
+
+  <rect x="222" y="76" width="178" height="114" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="311" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#78350f">2. API DMF + LOA</text>
+  <text x="311" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Type II: Drug Substance (API)</text>
+  <text x="311" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Type III: Packaging Material</text>
+  <text x="311" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Type IV: Excipient / Colorant</text>
+  <rect x="236" y="160" width="150" height="22" rx="5" fill="#fef3c7"/>
+  <text x="311" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#92400e">Linked via LOA (Not Approved)</text>
+
+  <line x1="400" y1="133" x2="416" y2="133" stroke="#64748b" stroke-width="2"/>
+  <polygon points="416,128 424,133 416,138" fill="#64748b"/>
+
+  <rect x="424" y="76" width="178" height="114" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="513" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e1b4b">3. Generic ANDA 505(j)</text>
+  <text x="513" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">No Pre-Clinical / Phase I–III</text>
+  <text x="513" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Proves BE + CMC Quality</text>
+  <text x="513" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Para I, II, III, or IV Cert.</text>
+  <rect x="438" y="160" width="150" height="22" rx="5" fill="#e0e7ff"/>
+  <text x="513" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#3730a3">Para IV → 180-Day Exclusivity</text>
+
+  <line x1="602" y1="133" x2="618" y2="133" stroke="#64748b" stroke-width="2"/>
+  <polygon points="618,128 626,133 618,138" fill="#64748b"/>
+
+  <rect x="626" y="76" width="174" height="114" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="713" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">4. Patent Challenge</text>
+  <text x="713" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Innovator sues within 45 days</text>
+  <text x="713" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Triggers 30-Month FDA Stay</text>
+  <text x="713" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">NCE-1 Filing: At Year 4</text>
+  <rect x="640" y="160" width="146" height="22" rx="5" fill="#fee2e2"/>
+  <text x="713" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#991b1b">First-to-File Wins 180d</text>
+
+  <rect x="20" y="208" width="380" height="172" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="210" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">USFDA Statutory Exclusivities (Separate from Patents)</text>
+  <text x="34" y="253" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f766e">Orphan Drug (ODE):</tspan> 7 years (rare disease &lt;200k US pts)</text>
+  <text x="34" y="274" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#3730a3">New Chemical Entity (NCE):</tspan> 5 years (Para IV at Yr 4)</text>
+  <text x="34" y="295" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#92400e">GAIN / QIDP (Antibiotics):</tspan> +5 years added to existing</text>
+  <text x="34" y="316" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f172a">New Clinical Investigation (NCI):</tspan> 3 years (new dose/use)</text>
+  <text x="34" y="337" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#991b1b">Pediatric Exclusivity (PED):</tspan> +6 months added on top</text>
+  <text x="34" y="358" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f766e">Biologics (BPCIA):</tspan> 12 years data/market exclusivity</text>
+
+  <rect x="416" y="208" width="384" height="172" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="608" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#134e4a">Indian Patents Act 1970 (2005 Product Patent Era)</text>
+  <text x="430" y="253" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f172a">20-Year Term:</tspan> From date of filing (TRIPS compliant)</text>
+  <text x="430" y="274" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#991b1b">Section 3(d) Anti-Evergreening:</tspan> New salt/polymorph</text>
+  <text x="438" y="290" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">rejected unless proven enhanced therapeutic efficacy (Glivec)</text>
+  <text x="430" y="312" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#3730a3">Section 84 Compulsory License:</tspan> After 3 years if</text>
+  <text x="438" y="328" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">unaffordable / not worked in India (Natco–Sorafenib 2012)</text>
+  <text x="430" y="350" font-family="system-ui, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0f766e">Section 107A (Bolar Exemption):</tspan> Allows generic R&amp;D</text>
+  <text x="438" y="366" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">and BE studies during patent term for regulatory filing</text>
+</svg>
