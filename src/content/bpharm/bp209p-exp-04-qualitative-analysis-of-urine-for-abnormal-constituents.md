@@ -5,7 +5,7 @@ semester: 2
 type: "Practical"
 practicalType: "Assay"
 subjectCode: "BP209P"
-subjectName: "Biochemistry – Practical"
+subjectName: "Biochemistry"
 subject: "Biochemistry"
 author: "BreakingConcept Editorial Team"
 cover: "/uploads/bp209p-exp-04-qualitative-analysis-of-urine-for-abnormal-constituents-cover.png"

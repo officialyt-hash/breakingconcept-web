@@ -5,7 +5,7 @@ semester: 1
 type: "Practical"
 practicalType: "Pharmacology"
 subjectCode: "BP107P"
-subjectName: "Human Anatomy and Physiology I – Practical"
+subjectName: "Human Anatomy and Physiology I"
 subject: "Human Anatomy and Physiology I"
 author: "BreakingConcept Editorial Team"
 cover: "/uploads/bp107p-exp-02-microscopic-study-of-epithelial-and-connective-tissue-cover.png"
