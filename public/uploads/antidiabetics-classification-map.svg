@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img" aria-label="Oral Hypoglycemic Agents and Insulins 6 Targets Diagram">
+  <defs>
+    <linearGradient id="b2g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="400" rx="16" fill="url(#b2g3)" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="410" y="38" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Antidiabetic Drugs — 6 Organ Targets</text>
+  <text x="410" y="60" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Hypoglycemia Risk, Weight Direction &amp; Insulin Action Profiles</text>
+
+  <rect x="34" y="84" width="238" height="124" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="50" y="108" fill="#0f766e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">1. Liver (AMPK)</text>
+  <text x="50" y="132" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Metformin (First-Line)</text>
+  <text x="50" y="152" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">↓Hepatic Gluconeogenesis</text>
+  <text x="50" y="176" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">No Hypoglycemia · ↓Vit B₁₂</text>
+  <text x="50" y="194" fill="#be123c" font-family="system-ui, sans-serif" font-size="10.5">Hold if eGFR &lt; 30 (Lactic Acidosis)</text>
+
+  <rect x="291" y="84" width="238" height="124" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="307" y="108" fill="#be123c" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">2. Pancreas (K-ATP)</text>
+  <text x="307" y="132" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Glimepiride · Repaglinide</text>
+  <text x="307" y="152" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Closes β-Cell K-ATP → ↑Insulin</text>
+  <text x="307" y="176" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">High Hypoglycemia · ↑Weight</text>
+  <text x="307" y="194" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Glucose-independent release</text>
+
+  <rect x="548" y="84" width="238" height="124" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="564" y="108" fill="#3730a3" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">3. Incretins (GLP-1/DPP-4)</text>
+  <text x="564" y="132" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Semaglutide · Linagliptin</text>
+  <text x="564" y="152" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Glucose-dep. ↑Insulin &amp; ↓Glucagon</text>
+  <text x="564" y="176" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">↓↓Weight (GLP-1) · No CKD adj.</text>
+  <text x="564" y="194" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">(Linagliptin = biliary clearance)</text>
+
+  <rect x="34" y="230" width="238" height="124" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="50" y="254" fill="#0369a1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">4. Kidney (SGLT2)</text>
+  <text x="50" y="278" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Empagliflozin · Dapagliflozin</text>
+  <text x="50" y="298" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Blocks PCT Glucose Reuptake</text>
+  <text x="50" y="322" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">↓Weight · Cardio-Renal Benefit</text>
+  <text x="50" y="340" fill="#be123c" font-family="system-ui, sans-serif" font-size="10.5">Trap: Euglycemic DKA &amp; UTI</text>
+
+  <rect x="291" y="230" width="238" height="124" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="307" y="254" fill="#b45309" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">5. Gut &amp; Fat (PPAR-γ)</text>
+  <text x="307" y="278" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Acarbose · Pioglitazone</text>
+  <text x="307" y="298" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Delays Carb Absorption / ↑GLUT-4</text>
+  <text x="307" y="322" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Acarbose Hypo → Pure Glucose!</text>
+  <text x="307" y="340" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Pioglitazone: Avoid in CHF</text>
+
+  <rect x="548" y="230" width="238" height="124" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+  <text x="564" y="254" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">6. Exogenous Insulins</text>
+  <text x="564" y="278" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Rapid: Lispro/Aspart (10–15 m)</text>
+  <text x="564" y="298" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Short: Regular (IV in DKA)</text>
+  <text x="564" y="320" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Peakless Basal: Glargine, Degludec</text>
+  <text x="564" y="338" fill="#be123c" font-family="system-ui, sans-serif" font-size="10.5">Never mix Glargine (pH 4)</text>
+
+  <text x="798" y="384" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
+</svg>

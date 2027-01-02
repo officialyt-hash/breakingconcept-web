@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" role="img" aria-label="Beta-Lactam Antibiotics and 5 Cephalosporin Generations Diagram">
+  <defs>
+    <linearGradient id="b2g4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="400" rx="16" fill="url(#b2g4)" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="410" y="38" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Beta-Lactam Antibiotics — Spectrum Ladder</text>
+  <text x="410" y="60" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">PBP Transpeptidase Blockade · 5 Cephalosporin Generations · Key Coverage Traps</text>
+
+  <rect x="34" y="82" width="238" height="106" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="50" y="106" fill="#0f766e" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Penicillins (6-APA)</text>
+  <text x="50" y="128" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Pen G · Cloxacillin (MSSA)</text>
+  <text x="50" y="146" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Amox-Clav · Pip-Tazo (Pseud.)</text>
+  <text x="50" y="170" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Pair with β-lactamase inhibitors</text>
+
+  <rect x="291" y="82" width="238" height="106" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="307" y="106" fill="#3730a3" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Carbapenems (Broadest)</text>
+  <text x="307" y="128" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Meropenem · Imipenem+Cilastatin</text>
+  <text x="307" y="146" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">ESBL Gram−, Gram+, Anaerobes</text>
+  <text x="307" y="170" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Trap: Ertapenem misses Pseud.</text>
+
+  <rect x="548" y="82" width="238" height="106" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="564" y="106" fill="#b45309" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Monobactam (Aztreonam)</text>
+  <text x="564" y="128" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Aerobic Gram− Rods ONLY</text>
+  <text x="564" y="146" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5">Covers Pseudomonas; zero Gram+</text>
+  <text x="564" y="170" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Safe in Severe Penicillin Allergy</text>
+
+  <rect x="34" y="210" width="752" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="410" y="236" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="700">5 Generations of Cephalosporins (7-ACA) · LAME Organisms Missed (1st–4th)</text>
+
+  <rect x="48" y="252" width="136" height="90" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="116" y="272" text-anchor="middle" fill="#0f766e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1st Gen</text>
+  <text x="116" y="292" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Cefazolin</text>
+  <text x="116" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Strong Gram+</text>
+  <text x="116" y="328" text-anchor="middle" fill="#0f766e" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Surgical Proph.</text>
+
+  <rect x="195" y="252" width="136" height="90" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="263" y="272" text-anchor="middle" fill="#0369a1" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2nd Gen</text>
+  <text x="263" y="292" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Cefuroxime / Foxitin</text>
+  <text x="263" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Better Gram−</text>
+  <text x="263" y="328" text-anchor="middle" fill="#0369a1" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Anaerobes (Foxitin)</text>
+
+  <rect x="342" y="252" width="136" height="90" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="410" y="272" text-anchor="middle" fill="#3730a3" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3rd Gen</text>
+  <text x="410" y="292" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Ceftriaxone / Tazidime</text>
+  <text x="410" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">High CSF Entry</text>
+  <text x="410" y="328" text-anchor="middle" fill="#3730a3" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Meningitis / Pseud.</text>
+
+  <rect x="489" y="252" width="136" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="557" y="272" text-anchor="middle" fill="#b45309" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4th Gen</text>
+  <text x="557" y="292" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Cefepime</text>
+  <text x="557" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Gram+ &amp; Pseud.</text>
+  <text x="557" y="328" text-anchor="middle" fill="#b45309" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Febrile Neutropenia</text>
+
+  <rect x="636" y="252" width="136" height="90" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4"/>
+  <text x="704" y="272" text-anchor="middle" fill="#be123c" font-family="system-ui, sans-serif" font-size="12" font-weight="700">5th Gen</text>
+  <text x="704" y="292" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Ceftaroline</text>
+  <text x="704" y="310" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="10.5">Binds PBP2a</text>
+  <text x="704" y="328" text-anchor="middle" fill="#be123c" font-family="system-ui, sans-serif" font-size="10" font-weight="700">COVERS MRSA!</text>
+
+  <text x="798" y="384" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
+</svg>

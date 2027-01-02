@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-label="Antiepileptic Drugs 4 Synaptic Targets Diagram">
+  <defs>
+    <linearGradient id="b2g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="390" rx="16" fill="url(#b2g2)" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="410" y="38" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Antiepileptic Drugs — 4 Synaptic Targets &amp; Seizure DOC</text>
+  <text x="410" y="60" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Balancing Glutamate Excitation &amp; GABA Inhibition for GPAT Revision</text>
+
+  <rect x="40" y="84" width="360" height="126" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="60" y="110" fill="#3730a3" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">1. Na⁺ Channel Inactivation</text>
+  <text x="60" y="135" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Phenytoin · Carbamazepine · Lamotrigine</text>
+  <text x="60" y="156" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Blocks rapid repetitive firing (Focal &amp; GTCS)</text>
+  <text x="60" y="182" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Trap: Worsens Absence · Phenytoin = Zero-Order</text>
+
+  <rect x="420" y="84" width="360" height="126" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="440" y="110" fill="#0f766e" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">2. Thalamic T-Type Ca²⁺ Block</text>
+  <text x="440" y="135" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Ethosuximide · Sodium Valproate (broad)</text>
+  <text x="440" y="156" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Halts 3 Hz spike-and-wave Absence Seizures</text>
+  <text x="440" y="182" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">DOC: Ethosuximide (Absence) · Valproate (JME)</text>
+
+  <rect x="40" y="230" width="360" height="126" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="60" y="256" fill="#b45309" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">3. GABA Enhancement (↑Cl⁻ Influx)</text>
+  <text x="60" y="281" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Lorazepam (Freq) · Phenobarbital (Dur) · Vigabatrin</text>
+  <text x="60" y="302" fill="#334155" font-family="system-ui, sans-serif" font-size="12">IV Lorazepam = Status Epilepticus First-Line</text>
+  <text x="60" y="328" fill="#be123c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Trap: Vigabatrin → Irreversible Visual Field Loss</text>
+
+  <rect x="420" y="230" width="360" height="126" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="440" y="256" fill="#be123c" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">4. Presynaptic SV2A &amp; Ca²⁺ α₂δ</text>
+  <text x="440" y="281" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Levetiracetam (SV2A) · Pregabalin / Gabapentin</text>
+  <text x="440" y="302" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Lowers excitatory glutamate vesicle release</text>
+  <text x="440" y="328" fill="#0f766e" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Safest in Pregnancy: Lamotrigine &amp; Levetiracetam</text>
+
+  <text x="798" y="376" text-anchor="end" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">breakingconcept.com</text>
+</svg>
