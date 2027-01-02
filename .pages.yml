@@ -31,6 +31,9 @@ content:
             - Body & Reactions
             - Nutraceuticals
             - Pharma Industry
+      - name: cover
+        label: Cover Image (16:9 Pastel Illustration)
+        type: image
       - name: pubDate
         label: Publish Date
         type: date
@@ -69,6 +72,9 @@ content:
           values:
             - Theory
             - Practical
+      - name: practicalType
+        label: Practical Badge (Assay, Limit Test, Preparation, Viva)
+        type: string
       - name: subjectCode
         label: Subject Code (e.g. BP101T or BP110P)
         type: string
@@ -76,6 +82,9 @@ content:
         label: Subject Name
         type: string
         required: true
+      - name: cover
+        label: Cover Image (16:9 Pastel Illustration)
+        type: image
       - name: pubDate
         label: Publish Date
         type: date

@@ -1,31 +1,108 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-const practicals = (await getCollection('bpharm')).filter((n) => n.data.type === 'Practical');
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const allBpharm = await getCollection("bpharm");
+const practicals = allBpharm
+  .filter((p) => String(p.data.type || "").toLowerCase() === "practical")
+  .sort((a, b) => {
+    const sa = Number(a.data.semester || 99);
+    const sb = Number(b.data.semester || 99);
+    if (sa !== sb) return sa - sb;
+    return String(a.data.subjectCode || a.data.title).localeCompare(String(b.data.subjectCode || b.data.title));
+  });
+
+const semesters = [1, 2, 3, 4, 5, 6, 7, 8];
+const semCounts = Object.fromEntries(
+  semesters.map((s) => [s, practicals.filter((p) => Number(p.data.semester) === s).length])
+);
+
+function slugOf(p) {
+  return String(p.slug || p.id || "").replace(/\.mdx?$/i, "");
+}
+function fmtDate(d) {
+  if (!d) return '';
+  try { return new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  catch { return ''; }
+}
 ---
-<BaseLayout title="B.Pharm Practicals & Viva | BreakingConcept" description="Step-by-step IP lab practical procedures, balanced reactions, and viva questions.">
+
+<BaseLayout title="B.Pharm Practicals & IP Viva Guides (Sem 1-8) | BreakingConcept" description="Semester-wise PCI B.Pharm practical manuals, IP assays, limit tests, labeled apparatus diagrams, calculations, and viva questions.">
   <section class="bc-page-band bc-band-amber">
     <div class="bc-container">
-      <div class="bc-eyebrow bc-ey-amber"><span class="bc-dot"></span>Lab &amp; Viva Hub</div>
-      <h1 class="bc-page-title">B.Pharm Practicals &amp; Viva</h1>
-      <p class="bc-page-sub">Exam-ready IP procedures, chemical reactions, calculation steps, and common viva questions.</p>
+      <div class="bc-eyebrow bc-ey-amber"><span class="bc-dot"></span>PCI B.Pharm Lab &amp; Viva Hub</div>
+      <h1 class="bc-page-title">Practicals &amp; Viva Manuals (Sem 1-8)</h1>
+      <p class="bc-page-sub">Semester-wise IP assays, limit tests, preparations, and pharmacology practicals with labeled apparatus diagrams, calculations, and viva traps.</p>
     </div>
   </section>
+
   <section class="bc-main-band">
     <div class="bc-container">
-      {practicals.length > 0 ? (
-        <div class="bc-list-grid">
-          {practicals.map((p) => (
-            <a class="bc-post-card" href={"/bpharm/" + p.id + "/"}>
-              <div class="bc-post-meta" style="color: var(--bc-amber);">Sem {p.data.semester} &middot; {p.data.subjectCode || p.data.subject}</div>
-              <h3>{p.data.title}</h3>
-              <p>{p.data.description}</p>
-            </a>
-          ))}
-        </div>
+      <div class="bc-sem-bar" role="tablist" aria-label="Filter practicals by semester">
+        <button type="button" class="bc-sem-chip is-active" data-sem="all">All Semesters ({practicals.length})</button>
+        {semesters.map((s) => (
+          <button type="button" class="bc-sem-chip" data-sem={String(s)}>Sem {s} ({semCounts[s]})</button>
+        ))}
+      </div>
+
+      {practicals.length === 0 ? (
+        <div class="bc-empty-box">Semester-wise IP Practical &amp; Viva guides are being added now. Check back shortly.</div>
       ) : (
-        <div class="bc-empty-box">New IP Practical &amp; Viva guides are being added soon.</div>
+        <div class="bc-post-grid" id="bc-prac-grid">
+          {practicals.map((p) => {
+            const sem = Number(p.data.semester || 1);
+            const badge = p.data.practicalType || p.data.subjectCode || ("Sem " + sem);
+            const dateStr = fmtDate(p.data.pubDate);
+            const href = '/bpharm/' + slugOf(p) + '/';
+            return (
+              <a class="bc-post-card bc-has-cover" data-sem={String(sem)} href={href}>
+                <div class="bc-card-cover-wrap">
+                  {p.data.cover ? (
+                    <img src={p.data.cover} alt={p.data.title} loading="lazy" decoding="async" class="bc-card-cover-img" />
+                  ) : (
+                    <div class="bc-card-cover-fallback bc-fb-amber">
+                      <span class="bc-fb-code">{p.data.subjectCode || ("SEM " + sem)}</span>
+                      <span class="bc-fb-sub">{p.data.subject || "B.Pharm Practical"}</span>
+                    </div>
+                  )}
+                </div>
+                <div class="bc-card-body">
+                  <div class="bc-card-pill-row">
+                    <span class="bc-card-badge">{badge}</span>
+                    <span class="bc-card-sem-tag">Sem {sem}</span>
+                    {dateStr && <span class="bc-card-date">{dateStr}</span>}
+                  </div>
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.description}</p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
       )}
+      <div class="bc-empty-box" id="bc-sem-empty" style="display:none;margin-top:1rem;">No practicals added for this semester yet.</div>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const chips = Array.from(document.querySelectorAll(".bc-sem-chip"));
+      const cards = Array.from(document.querySelectorAll("#bc-prac-grid .bc-post-card"));
+      const empty = document.getElementById("bc-sem-empty");
+      if (!chips.length) return;
+      chips.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sem = btn.getAttribute("data-sem");
+          chips.forEach((c) => c.classList.toggle("is-active", c === btn));
+          let shown = 0;
+          cards.forEach((card) => {
+            const ok = sem === "all" || card.getAttribute("data-sem") === sem;
+            card.style.display = ok ? "" : "none";
+            if (ok) shown++;
+          });
+          if (empty) empty.style.display = (cards.length > 0 && shown === 0) ? "block" : "none";
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

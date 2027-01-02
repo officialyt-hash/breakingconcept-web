@@ -16,6 +16,8 @@ const concepts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    cover: z.string().optional(),
+    practicalType: z.string().optional(),
     category: z.enum(CONCEPT_CATEGORIES),
     pubDate: z.coerce.date(),
     youtubeId: z.string().optional(),
@@ -27,6 +29,8 @@ const bpharm = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    cover: z.string().optional(),
+    practicalType: z.string().optional(),
     type: z.enum(['Theory', 'Practical']).default('Theory'),
     semester: z.number().min(1).max(8),
     subjectCode: z.string(),

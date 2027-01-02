@@ -30,11 +30,25 @@ const categories = [
       {concepts.length > 0 ? (
         <div class="bc-list-grid" id="bc-concept-grid">
           {concepts.map((c) => (
-            <a class="bc-post-card" data-cat={c.data.category} href={"/concepts/" + c.id + "/"}>
-              <div class="bc-post-meta" style="color: var(--bc-indigo);">{c.data.category}</div>
-              <h3>{c.data.title}</h3>
-              <p>{c.data.description}</p>
-            </a>
+            <a class="bc-post-card bc-has-cover" data-cat={c.data.category} href={"/concepts/" + c.id + "/"}>
+  <div class="bc-card-cover-wrap">
+    {c.data.cover ? (
+      <img src={c.data.cover} alt={c.data.title} loading="lazy" decoding="async" class="bc-card-cover-img" />
+    ) : (
+      <div class="bc-card-cover-fallback bc-fb-teal">
+        <span class="bc-fb-code">{c.data.category || "Concept"}</span>
+        <span class="bc-fb-sub">BreakingConcept Guide</span>
+      </div>
+    )}
+  </div>
+  <div class="bc-card-body">
+    <div class="bc-card-pill-row">
+      <span class="bc-card-badge">{c.data.category}</span>
+    </div>
+    <h3>{c.data.title}</h3>
+    <p>{c.data.description}</p>
+  </div>
+</a>
           ))}
         </div>
       ) : (
