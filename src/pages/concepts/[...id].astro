@@ -23,4 +23,5 @@ const { Content, headings } = await render(entry);
   headings={headings}
 >
   <Content />
+  <ArticleEnhancer slot="after" collection="concepts" entry={entry} />
 </ArticleLayout>
